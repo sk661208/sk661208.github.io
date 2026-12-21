@@ -231,19 +231,19 @@
     <dl class="meta-grid">
       <div>
         <dt>시행일</dt>
-        <dd>{{EFFECTIVE_DATE}}</dd>
+        <dd>2026년 12월 21일</dd>
       </div>
       <div>
         <dt>운영자</dt>
-        <dd>{{COMPANY_NAME}}</dd>
+        <dd>박인수 (제주뚱돼지)</dd>
       </div>
       <div>
         <dt>문의 이메일</dt>
-        <dd><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></dd>
+        <dd><a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a></dd>
       </div>
       <div>
         <dt>공개 주소</dt>
-        <dd><a href="{{PRIVACY_URL}}">{{PRIVACY_URL}}</a></dd>
+        <dd><a href="https://sk661208.github.io/pogeuntalk/privacy-policy.html">https://sk661208.github.io/pogeuntalk/privacy-policy.html</a></dd>
       </div>
     </dl>
     <div class="callout">
@@ -275,19 +275,23 @@
     <h2><span class="num">01</span> 한눈에 보기</h2>
     <ul>
       <li><strong>자체 호스팅:</strong> 포근톡 앱은 사람과 AI 에이전트가 함께 쓰는 자체 호스팅 채팅 앱입니다.
-        운영자({{COMPANY_NAME}})는 중앙 계정 서버나 메시지 저장 서버를 운영하지 않습니다.</li>
+        운영자 박인수 (제주뚱돼지)는 중앙 계정 서버나 메시지 저장 서버를 운영하지 않습니다.</li>
       <li><strong>데이터 위치:</strong> 정보는 이용자가 선택한 서버(스마트폰 로컬 서버, 홈 NAS/Docker 서버,
         또는 기존 서버 주소)와 이용자 기기에만 저장됩니다. 각 서버 운영자가 데이터를 보관하며,
         포근톡 앱 제작자는 개별 운영 서버의 대화·운영 데이터(비공개 메시지·첨부·신고 내역 포함)에 접근하지 않습니다.</li>
       <li><strong>광고·분석 없음(기본):</strong> 기본 구성에는 제3자 광고 SDK·행태 분석 SDK·광고 식별자 수집이 없습니다.
         광고를 도입하는 경우 제6장의 안내에 따라 시행 전에 본 방침을 갱신합니다.</li>
+      <li><strong>오류 로그·개선사항(선택):</strong> 앱 오류·비정상 종료 진단을 위해 Sentry 기반 오류 로그를
+        전송하는 기능이 있으며, <strong>이용자가 첫 실행 또는 설정에서 직접 동의(체크)한 경우에만</strong> 전송합니다(기본값 해제).
+        세션 추적(<code>autoSessionTracking</code>)과 기본 개인정보 전송(<code>sendDefaultPii</code>)을 끄고 전송 전 민감정보를 마스킹해
+        기기·설치 ID는 수집하지 않습니다. <strong>개선사항 보내기</strong>는 이용자가 직접 내용을 입력해 전송 버튼을 누른 경우에만 전송됩니다.</li>
       <li><strong>최소 권한:</strong> 사진은 Android Photo Picker, 파일은 SAF(Storage Access Framework)로
         사용자가 직접 고른 항목만 접근합니다. 갤러리·저장소 전체를 스캔하지 않으며, 1차 <code>store</code> APK는
         <code>POST_NOTIFICATIONS</code> 권한을 요청하지 않습니다(푸시 알림 미포함 · 다음 업데이트(2차) 제공 예정).
         웹 브라우저·PWA에서만 Web Push 알림을 선택적으로 사용합니다.</li>
       <li><strong>아동 대상 아님:</strong> 만 14세 미만은 이용할 수 없습니다(법정대리인의 동의가 있더라도 이용 불가).</li>
-      <li><strong>문의·삭제 요청:</strong> <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> ·
-        공개 주소 <a href="{{PRIVACY_URL}}">{{PRIVACY_URL}}</a> ·
+      <li><strong>문의·삭제 요청:</strong> <a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a> ·
+        공개 주소 <a href="https://sk661208.github.io/pogeuntalk/privacy-policy.html">https://sk661208.github.io/pogeuntalk/privacy-policy.html</a> ·
         <a href="./delete-account.html">계정·데이터 삭제 안내</a></li>
     </ul>
   </section>
@@ -295,8 +299,10 @@
   <section id="sec-2" class="card">
     <h2><span class="num">02</span> 처리하는 정보와 저장 위치</h2>
     <p>
-      아래 정보는 이용자가 선택한 서버의 <code>DATA_DIR</code> 또는 이용자 기기에만 저장되며,
-      개발자(운영자)에게 전송되지 않습니다. 다른 사람이 운영하는 서버에 접속한 경우에는 그 서버 운영자가 보관 주체가 됩니다.
+      아래 정보는 원칙적으로 이용자가 선택한 서버의 <code>DATA_DIR</code> 또는 이용자 기기에만 저장되며,
+      개발자(운영자)에게 전송되지 않습니다. 다만 이용자가 선택 동의한 <strong>오류 로그 자동 전송</strong>과
+      이용자가 직접 제출한 <strong>개선사항 보내기</strong> 내용만 오류 수집 서비스(Sentry)로 전송됩니다.
+      다른 사람이 운영하는 서버에 접속한 경우에는 그 서버 운영자가 보관 주체가 됩니다.
     </p>
     <div class="table-wrap">
       <table>
@@ -358,6 +364,20 @@
             <td>UI 설정 유지</td>
           </tr>
           <tr>
+            <td><strong>진단·오류 로그</strong> (선택)</td>
+            <td>앱 오류·비정상 종료(ANR) 진단 정보(오류 메시지·스택 트레이스, 앱·OS·기기 모델 등 일반 진단 항목).
+              토큰·쿠키·비밀번호·채팅 내용·URL 쿼리는 전송 전 제거(마스킹)되며,
+              <code>autoSessionTracking</code>·<code>sendDefaultPii</code> 비활성화로 기기·설치 ID는 수집하지 않음(성능 추적 <code>tracesSampleRate=0.0</code>)</td>
+            <td>Sentry(Functional Software, Inc., 미국) 오류 수집 서버로 전송</td>
+            <td>앱 안정성·오류 개선. 첫 실행·설정의 “[선택] 오류 로그 자동 전송에 동의합니다”에 직접 동의한 경우에만 전송(기본값 해제). 체크 해제 시 이후 전송 차단</td>
+          </tr>
+          <tr>
+            <td><strong>개선사항 보내기</strong> (직접 제출)</td>
+            <td>이용자가 직접 입력한 의견·내용(첨부 시 진단 정보 포함)</td>
+            <td>Sentry(Functional Software, Inc., 미국) 피드백 수집 서버로 전송</td>
+            <td>이용자가 설정 화면의 “개선사항 보내기”에서 직접 작성해 전송 버튼을 누른 경우에만 전송(자동 전송 동의 여부와 무관하게 직접 제출 가능)</td>
+          </tr>
+          <tr>
             <td><strong>서버 설정</strong></td>
             <td><code>.env</code>(관리자 비밀번호, 레거시 토큰, 선택 API 키), <code>vapid.json</code>·백업 파일</td>
             <td>서버 운영자만 접근 가능한 서버 파일</td>
@@ -413,12 +433,6 @@
             <td>필수</td>
             <td>선택한 서버와 API·WebSocket 통신</td>
             <td>앱 사용 불가</td>
-          </tr>
-          <tr>
-            <td><strong>네트워크 상태</strong><br><code>ACCESS_NETWORK_STATE</code></td>
-            <td>선택</td>
-            <td>연결 상태 확인·재시도 안내</td>
-            <td>연결 상태 표시 제한</td>
           </tr>
           <tr>
             <td><strong>알림</strong><br><code>POST_NOTIFICATIONS</code> (Android 13+)</td>
@@ -480,7 +494,9 @@
     <h2><span class="num">05</span> 제3자 서비스 및 선택적 연동</h2>
     <p>
       기본 구성에서는 개발자가 운영하는 분석·광고·중계 서비스가 없습니다. 아래 기능은 이용자 또는 서버 운영자가
-      직접 설정하거나 사용할 때만 동작하며, 해당 제3자 서비스의 약관·개인정보 처리방침이 함께 적용됩니다.
+      직접 설정·동의하거나 사용할 때만 동작하며, 해당 제3자 서비스의 약관·개인정보 처리방침이 함께 적용됩니다.
+      오류 로그 자동 전송은 <strong>이용자가 직접 동의한 경우에만</strong> 켜지며, 개선사항 보내기는 이용자가
+      직접 전송을 누를 때만 발송됩니다.
     </p>
     <div class="table-wrap">
       <table>
@@ -508,10 +524,24 @@
             <td>서버 운영자가 <code>PIXABAY_API_KEY</code>를 설정하고 사진 배경을 검색할 때만</td>
           </tr>
           <tr>
-            <td><strong>오류 알림(Sentry 웹훅)</strong></td>
+            <td><strong>오류 로그 자동 전송(Sentry 앱 SDK)</strong></td>
+            <td>앱 오류·비정상 종료(ANR) 진단 정보(오류 메시지·스택 트레이스, 앱·OS 버전 등). 전송 전 토큰·쿠키·비밀번호·채팅 내용·URL 쿼리 마스킹,
+              세션 추적(<code>autoSessionTracking</code>)·기본 개인정보 전송(<code>sendDefaultPii</code>) 비활성화로 기기·설치 ID 미수집,
+              성능 추적(<code>tracesSampleRate=0.0</code>) 미사용</td>
+            <td>Sentry (Functional Software, Inc., 미국)</td>
+            <td>이용자가 “[선택] 오류 로그 자동 전송에 동의합니다”에 직접 동의한 경우에만(기본값 해제). 체크 해제 시 전송 차단</td>
+          </tr>
+          <tr>
+            <td><strong>개선사항 보내기(Sentry 피드백)</strong></td>
+            <td>이용자가 직접 입력한 의견·내용</td>
+            <td>Sentry (Functional Software, Inc., 미국)</td>
+            <td>이용자가 직접 작성해 전송 버튼을 누른 경우에만</td>
+          </tr>
+          <tr>
+            <td><strong>오류 알림(Sentry 서버 웹훅)</strong></td>
             <td>서버 오류 알림 페이로드(로그·스택 일부)</td>
-            <td>Sentry</td>
-            <td>서버 운영자가 <code>SENTRY_WEBHOOK_SECRET</code>을 설정한 경우. 앱 오류 진단 SDK는 기본 미포함</td>
+            <td>Sentry (Functional Software, Inc., 미국)</td>
+            <td>서버 운영자가 <code>SENTRY_WEBHOOK_SECRET</code>을 설정한 경우. 앱 오류 로그 SDK와 별개인 서버 측 알림이며 앱 이용자 데이터 수집 목적이 아님</td>
           </tr>
           <tr>
             <td><strong>Web Push·푸시 서비스</strong></td>
@@ -529,8 +559,9 @@
       </table>
     </div>
     <p>
-      각 제3자 서비스는 자체 방침에 따라 정보를 처리하며, 개발자는 이들로부터 이용자 데이터를 제공받지 않습니다.
-      이용자·서버 운영자가 입력한 API 키와 요청 내용은 개발자에게 전달되지 않습니다.
+      각 제3자 서비스는 자체 방침에 따라 정보를 처리합니다. 이용자가 선택 동의한 오류 로그와 직접 제출한 개선사항은
+      개발자가 오류 진단·앱 품질 개선 목적으로 확인할 수 있으며, 다른 이용자·서버 운영자가 입력한 API 키와 요청 내용은
+      개발자에게 전달되지 않습니다.
     </p>
   </section>
 
@@ -565,6 +596,9 @@
       <li><strong>기기 데이터:</strong> 앱을 삭제하거나 Android 설정에서 앱 데이터를 삭제하면 함께 삭제됩니다.
         로그아웃하면 세션 쿠키(<code>pt_session</code>)와 AI 토큰이 삭제됩니다(서버 주소는 유지될 수 있음).</li>
       <li><strong>문의 기록:</strong> 개발자에게 이메일로 보낸 문의·삭제 요청은 처리 목적 달성 후 지체 없이 삭제합니다.</li>
+      <li><strong>오류 로그·개선사항(Sentry):</strong> Sentry의 보관 정책에 따른 기간 동안 보관된 뒤 자동 삭제됩니다.
+        이용자가 동의를 철회(체크 해제)하면 이후에는 오류 로그가 전송되지 않으며, 이미 전송된 오류 로그·제출한 개선사항의 삭제는
+        아래 문의 이메일로 요청할 수 있습니다. 삭제 요청은 접수 후 영업일 기준 7일 이내에 확인해 지체 없이 처리합니다.</li>
       <li>관계 법령에 따라 보존이 필요한 경우(예: 불법 콘텐츠 신고·수사 협조 기록)에는 해당 법령이 정한 기간 동안 보관할 수 있습니다.</li>
     </ul>
 
@@ -577,6 +611,10 @@
         <a href="./delete-account.html">계정·데이터 삭제 안내</a>를 참고하세요.</li>
       <li><strong>기기 내 데이터 삭제:</strong> Android 설정 → 앱 → 포근톡 → 저장공간 → 데이터 삭제, 또는 앱 삭제.
         앱 안에서 로그아웃하면 세션 쿠키·토큰이 삭제됩니다.</li>
+      <li><strong>오류 로그 자동 전송·개선사항 삭제:</strong> 앱 설정에서 “[선택] 오류 로그 자동 전송에 동의합니다”를
+        체크 해제하면 이후 오류 로그 전송이 즉시 중단됩니다. 첫 실행 동의 화면과 설정 화면의 동의 상태는 기기의 앱 데이터 삭제·앱 삭제로 초기화됩니다.
+        이미 Sentry로 전송된 오류 로그와 “개선사항 보내기”로 제출한 내용의 삭제는
+        <a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a>로 요청해 주세요.</li>
       <li><strong>내가 운영하는 서버의 데이터 삭제(서버 관리자인 경우):</strong>
         <ul>
           <li>특정 사용자: 관리자 패널에서 해당 사용자를 차단하면 기존 로그인 세션이 즉시 해제됩니다.
@@ -588,14 +626,14 @@
       </li>
       <li><strong>다른 사람이 운영하는 서버:</strong> 해당 서버 관리자에게 계정·데이터 삭제를 요청하세요.
         개발자는 그 서버의 데이터에 접근할 수 없어 대신 삭제할 수 없습니다.</li>
-      <li><strong>개발자에게 요청:</strong> <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>로 삭제를 요청할 수 있습니다.
+      <li><strong>개발자에게 요청:</strong> <a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a>로 삭제를 요청할 수 있습니다.
         개발자는 영업일 기준 7일 이내에 접수 내용을 확인해 회신하며, 개발자가 보유한 정보가 있으면 지체 없이 삭제하고 처리 결과를 알려 드립니다.
         데이터 보관 주체가 서버 운영자인 경우 해당 운영자에게 요청하는 방법을 안내해 드립니다.
         자세한 절차와 삭제·보존 데이터 범위는 계정·데이터 삭제 요청 페이지(<a href="./delete-account.html">/delete-account</a>)를 참고하세요.</li>
     </ol>
     <div class="callout">
-      <p><strong>문의·요청 창구:</strong> <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> ·
-        공개 방침 주소: <a href="{{PRIVACY_URL}}">{{PRIVACY_URL}}</a></p>
+      <p><strong>문의·요청 창구:</strong> <a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a> ·
+        공개 방침 주소: <a href="https://sk661208.github.io/pogeuntalk/privacy-policy.html">https://sk661208.github.io/pogeuntalk/privacy-policy.html</a></p>
       <p><strong>계정·데이터 삭제 안내:</strong> <a href="./delete-account.html">/delete-account</a></p>
     </div>
   </section>
@@ -606,7 +644,7 @@
       <li>본 앱은 만 14세 미만을 대상으로 하지 않으며, 만 14세 미만의 개인정보를 의도적으로 수집하지 않습니다.</li>
       <li>만 14세 미만은 법정대리인의 동의가 있더라도 계정을 만들거나 서비스를 이용할 수 없습니다.</li>
       <li>아동의 개인정보가 서버에 저장된 사실을 알게 된 경우, 서버 관리자 또는
-        <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>로 연락해 삭제를 요청해 주세요.</li>
+        <a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a>로 연락해 삭제를 요청해 주세요.</li>
     </ul>
   </section>
 
@@ -619,8 +657,17 @@
         백업 파일은 서버 운영자만 접근할 수 있게 보관해야 하며, 공개 저장소에 커밋하지 마세요.</li>
       <li>원격 연결에는 HTTPS(예: Tailscale Funnel, Cloudflare Tunnel, 역프록시)를 권장합니다. 평문 HTTP는
         스마트폰 로컬 서버 모드의 루프백·사설 LAN에만 제한하는 것을 권장합니다.</li>
-      <li><strong>국외 이전:</strong> 포근톡 앱 제작자는 별도 중앙 서버를 운영하지 않으며 개별 운영 서버의 데이터를 수집·국외 이전하지 않습니다.
-        다만 이용자·서버 운영자가 선택한 호스팅 위치 또는 선택적 제3자 서비스(HTTPS 터널, AI 제공자, Sentry, 푸시 서비스 등)의
+      <li><strong>국외 이전:</strong> 포근톡 앱 제작자는 별도 중앙 서버를 운영하지 않으며 개별 운영 서버의 대화·운영 데이터를 수집·국외 이전하지 않습니다.
+        다만 이용자가 선택 동의한 오류 로그와 직접 제출한 개선사항은 오류 수집 서비스 <strong>Functional Software, Inc.(Sentry, 미국)</strong>의
+        미국 내 서버로 전송·보관될 수 있습니다.
+        <ul>
+          <li>이전되는 항목: 앱 오류·비정상 종료 진단 정보(마스킹 후, 기기·설치 ID 미수집) 및 이용자가 직접 입력한 개선사항 내용</li>
+          <li>이전 국가·받는 곳: 미국 · Functional Software, Inc.(Sentry)</li>
+          <li>이전 시점·방법: 전송 시점 즉시, HTTPS 네트워크를 통해 전송</li>
+          <li>목적: 앱 오류 진단·개선사항 처리 및 서비스 품질 개선</li>
+          <li>보유 기간: Sentry 보관 정책에 따른 기간. 동의 철회 또는 삭제 요청 시 지체 없이 삭제</li>
+        </ul>
+        그 밖에 이용자·서버 운영자가 선택한 호스팅 위치 또는 선택적 제3자 서비스(HTTPS 터널, AI 제공자, 푸시 서비스 등)의
         서버가 다른 나라에 있을 수 있으며, 그 처리에는 해당 사업자의 방침이 적용됩니다.</li>
     </ul>
   </section>
@@ -632,26 +679,27 @@
         기기 내 데이터는 기기 설정에서, 서버 데이터는 서버 관리자(또는 본인이 운영자인 경우 본인)의 절차로 처리할 수 있습니다.</li>
       <li>앱 내에서 다른 사용자를 차단하거나 부적절한 콘텐츠를 신고할 수 있습니다(사유: <code>spam</code>, <code>abuse</code>,
         <code>illegal</code>, <code>other</code>).</li>
+      <li>오류 로그 자동 전송 동의는 앱 설정에서 언제든지 철회(체크 해제)할 수 있고, Sentry에 전송된 오류 로그·개선사항의 삭제를 요청할 수 있습니다.</li>
       <li>개인정보 처리방침·데이터 삭제·권리 행사 관련 문의:<br>
-        운영자 {{COMPANY_NAME}} · 이메일 <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a> ·
-        공개 주소 <a href="{{PRIVACY_URL}}">{{PRIVACY_URL}}</a></li>
+        운영자 박인수 (제주뚱돼지) · 이메일 <a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a> ·
+        공개 주소 <a href="https://sk661208.github.io/pogeuntalk/privacy-policy.html">https://sk661208.github.io/pogeuntalk/privacy-policy.html</a></li>
     </ul>
   </section>
 
   <section id="sec-11" class="card">
     <h2><span class="num">11</span> 방침의 변경</h2>
     <ul>
-      <li>본 방침을 변경하는 경우 이 페이지의 시행일({{EFFECTIVE_DATE}})을 갱신하고, 변경 내용을 공개 주소
-        (<a href="{{PRIVACY_URL}}">{{PRIVACY_URL}}</a>)에 게시합니다.</li>
+      <li>본 방침을 변경하는 경우 이 페이지의 시행일(2026년 12월 21일)을 갱신하고, 변경 내용을 공개 주소
+        (<a href="https://sk661208.github.io/pogeuntalk/privacy-policy.html">https://sk661208.github.io/pogeuntalk/privacy-policy.html</a>)에 게시합니다.</li>
       <li>중요한 변경은 시행 전 합리적인 기간 동안 앱·스토어 등록 정보·저장소 등을 통해 알립니다.</li>
       <li>변경 시행 후 서비스를 계속 이용하면 변경된 방침에 동의한 것으로 봅니다.</li>
     </ul>
   </section>
 
   <footer class="foot">
-    <p>© {{EFFECTIVE_DATE}} {{COMPANY_NAME}}. 포근톡 (PogeunTalk) 개인정보 처리방침.</p>
-    <p>공개 주소: <a href="{{PRIVACY_URL}}">{{PRIVACY_URL}}</a> · 시행일: {{EFFECTIVE_DATE}}</p>
-    <p>본 문서는 Google Play 데이터 보안·스토어 등록을 위해 제공되는 개인정보 처리방침 템플릿이며, 배포 전 플레이스홀더를 실제 정보로 바꾸어 주세요.</p>
+    <p>© 2026년 12월 21일 박인수 (제주뚱돼지). 포근톡 (PogeunTalk) 개인정보 처리방침.</p>
+    <p>공개 주소: <a href="https://sk661208.github.io/pogeuntalk/privacy-policy.html">https://sk661208.github.io/pogeuntalk/privacy-policy.html</a> · 시행일: 2026년 12월 21일</p>
+    <p>본 방침은 2026년 12월 21일부터 시행합니다.</p>
     <p><a href="./terms-of-service.html">이용약관 보기</a> · <a href="./delete-account.html">계정·데이터 삭제 안내 보기</a></p>
   </footer>
 </main>
