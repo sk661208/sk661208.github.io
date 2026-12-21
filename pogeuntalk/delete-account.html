@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<meta name="description" content="포근톡 (PogeunTalk) 계정·데이터 삭제 요청 — 앱 내 삭제 방법, 웹·이메일 요청 절차, 삭제·보존 데이터 범위, 처리 기한 안내">
+<title>포근톡 (PogeunTalk) 계정·데이터 삭제 요청</title>
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #131823;
+    --surface-2: #192031;
+    --border: #2a3448;
+    --text: #e8edf7;
+    --muted: #a3afc4;
+    --accent: #4f9cff;
+    --accent-2: #34d399;
+    --warn: #fbbf24;
+    --danger: #f87171;
+    --code-bg: #0a0f18;
+    --radius: 14px;
+    --shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #eef2f9;
+      --border: #d7deea;
+      --text: #151b2a;
+      --muted: #56617a;
+      --accent: #2563eb;
+      --accent-2: #059669;
+      --warn: #b45309;
+      --danger: #dc2626;
+      --code-bg: #0f172a;
+      --shadow: 0 6px 18px rgba(15, 23, 42, .10);
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR",
+      "Apple SD Gothic Neo", "Malgun Gothic", Roboto, sans-serif;
+    line-height: 1.7;
+    font-size: 16px;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  a { color: var(--accent); text-underline-offset: 2px; }
+  a:hover { color: var(--accent-2); }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-size: 0.88em;
+    color: var(--text);
+    word-break: break-all;
+  }
+  .wrap { max-width: 940px; margin: 0 auto; padding: 0 18px 64px; }
+  .site-header {
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .header-inner {
+    max-width: 940px;
+    margin: 0 auto;
+    padding: 14px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .brand { font-weight: 800; letter-spacing: -.02em; font-size: 17px; }
+  .doc-type { color: var(--muted); font-size: 13px; font-weight: 600; }
+  .hero { padding: 30px 0 8px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: 999px;
+    padding: 4px 10px;
+  }
+  h1 { font-size: clamp(24px, 4.4vw, 34px); line-height: 1.28; margin: 8px 0 10px; letter-spacing: -.03em; }
+  .lead { color: var(--muted); margin: 0 0 18px; font-size: 15.5px; }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin: 0 0 18px;
+  }
+  .meta-grid > div {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    min-width: 0;
+  }
+  .meta-grid dt { color: var(--muted); font-size: 12px; font-weight: 700; margin: 0 0 2px; }
+  .meta-grid dd { margin: 0; font-size: 14px; font-weight: 600; overflow-wrap: anywhere; }
+  .callout {
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--accent);
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 16px 0;
+    font-size: 14.5px;
+  }
+  .callout.danger { border-left-color: var(--danger); background: color-mix(in srgb, var(--danger) 8%, var(--surface)); }
+  .callout.warn { border-left-color: var(--warn); background: color-mix(in srgb, var(--warn) 8%, var(--surface)); }
+  .callout p { margin: 0 0 6px; color: var(--text); }
+  .callout p:last-child { margin-bottom: 0; }
+  .callout strong { color: var(--text); }
+  .placeholder-box {
+    border: 2px dashed var(--warn);
+    background: color-mix(in srgb, var(--warn) 8%, var(--surface));
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin: 14px 0;
+  }
+  .placeholder-box h3 { margin-top: 0; color: var(--warn); }
+  .placeholder-box p, .placeholder-box li { color: var(--text); font-size: 14px; }
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    margin: 20px 0 24px;
+  }
+  nav.toc h2 { font-size: 15px; margin: 0 0 10px; }
+  nav.toc ol {
+    margin: 0;
+    padding-left: 20px;
+    columns: 2;
+    column-gap: 28px;
+  }
+  nav.toc li { margin: 4px 0; font-size: 14px; break-inside: avoid; }
+  nav.toc a { text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 22px 14px;
+    margin: 16px 0;
+    box-shadow: var(--shadow);
+    scroll-margin-top: 16px;
+  }
+  section.card h2 {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: 19px;
+    line-height: 1.35;
+    margin: 0 0 12px;
+    letter-spacing: -.01em;
+  }
+  .num {
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    font-size: 14px;
+    flex: none;
+  }
+  section.card h3 { font-size: 15.5px; margin: 18px 0 6px; color: var(--accent-2); }
+  p { margin: 8px 0 12px; }
+  p, li { color: var(--muted); font-size: 15px; }
+  strong { color: var(--text); font-weight: 700; }
+  ul, ol { margin: 6px 0 14px; padding-left: 22px; }
+  li { margin: 5px 0; }
+  .table-wrap { overflow-x: auto; margin: 10px 0 16px; -webkit-overflow-scrolling: touch; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 640px; }
+  caption { text-align: left; color: var(--muted); font-size: 13px; padding: 0 0 6px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--text); font-weight: 700; font-size: 13px; white-space: nowrap; background: var(--surface-2); }
+  td { color: var(--muted); }
+  td strong { color: var(--text); }
+  footer.foot {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+  }
+  footer.foot p { font-size: 13px; margin: 4px 0; }
+  @media (max-width: 640px) {
+    .wrap { padding: 0 14px 48px; }
+    nav.toc ol { columns: 1; }
+    section.card { padding: 18px 16px 10px; }
+    .header-inner { padding: 12px 14px; }
+  }
+  @media print {
+    body { background: #fff; color: #111; }
+    .site-header { background: #fff; }
+    section.card, .callout, nav.toc, .meta-grid > div, .placeholder-box { box-shadow: none; break-inside: avoid; }
+    a { color: #111; }
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">포근톡 (PogeunTalk)</div>
+    <div class="doc-type">계정·데이터 삭제 요청 · Account &amp; Data Deletion</div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">ACCOUNT &amp; DATA DELETION · GOOGLE PLAY DATA SAFETY</p>
+    <h1>포근톡 (PogeunTalk) 계정·데이터 삭제 요청</h1>
+    <p class="lead">
+      이 페이지는 포근톡 앱 이용자가 자신의 계정과 데이터를 삭제하는 방법을 안내합니다.
+      포근톡은 자체 호스팅 구조로, 각 서버 운영자가 데이터를 보관하며,
+      포근톡 앱 제작자는 개별 운영 서버의 대화·운영 데이터에 접근하지 않습니다.
+    </p>
+    <dl class="meta-grid">
+      <div>
+        <dt>시행일</dt>
+        <dd>{{EFFECTIVE_DATE}}</dd>
+      </div>
+      <div>
+        <dt>운영자</dt>
+        <dd>{{COMPANY_NAME}}</dd>
+      </div>
+      <div>
+        <dt>문의 이메일</dt>
+        <dd><a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></dd>
+      </div>
+      <div>
+        <dt>개인정보 처리방침</dt>
+        <dd><a href="{{PRIVACY_URL}}">{{PRIVACY_URL}}</a></dd>
+      </div>
+    </dl>
+    <div class="callout">
+      <p><strong>핵심 요약:</strong> 앱 안에서는 로그아웃(세션·토큰 삭제), 프로필 사진 삭제, 알림(푸시 구독) 해제,
+        방 나가기, 기기 앱 데이터 삭제로 내 정보를 정리할 수 있습니다. 서버가 지원하는 경우 로그인한 계정에서
+        <strong>인앱 계정 삭제 API</strong>(<code>POST /api/me/delete</code>·<code>DELETE /api/me</code>)로 계정과 데이터를 바로 삭제할 수 있고,
+        서버에 저장된 계정 자체의 삭제는 해당 서버 운영자가 처리하며, 앱에 접근할 수 없을 때는 문의 이메일
+        <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>로 아이디와 요청 내용을 보내 주세요.
+        접수 내용은 영업일 기준 7일 이내에 확인해 회신합니다.</p>
+    </div>
+  </section>
+
+  <nav class="toc" aria-label="목차">
+    <h2>목차</h2>
+    <ol>
+      <li><a href="#sec-1">삭제 요청 전에 알아두세요</a></li>
+      <li><a href="#sec-2">앱 안에서 삭제하는 방법</a></li>
+      <li><a href="#sec-3">앱에 접근할 수 없을 때 — 웹·이메일 요청</a></li>
+      <li><a href="#sec-4">삭제되는 데이터 범위</a></li>
+      <li><a href="#sec-5">보존되는 정보(예외)</a></li>
+      <li><a href="#sec-6">처리 기한과 결과 안내</a></li>
+      <li><a href="#sec-7">문의 및 관련 문서</a></li>
+    </ol>
+  </nav>
+
+  <section id="sec-1" class="card">
+    <h2><span class="num">01</span> 삭제 요청 전에 알아두세요</h2>
+    <ul>
+      <li><strong>보관 주체:</strong> 포근톡은 자체 호스팅 채팅 앱입니다. 계정·프로필·메시지·첨부·푸시 구독 등
+        모든 데이터는 이용자가 선택한 서버의 <code>DATA_DIR</code>(<code>chat.db</code>, <code>uploads/</code>,
+        <code>vapid.json</code>)과 기기에만 저장되며, <strong>각 서버 운영자가 데이터를 보관</strong>합니다.</li>
+      <li><strong>앱 제작자의 역할:</strong> 포근톡 앱 제작자는 별도의 중앙 계정 서버·메시지 서버를 운영하지 않으며,
+        개별 운영 서버의 대화·운영 데이터에 접근하지 않습니다. 따라서 앱 제작자가 다른 서버의 데이터를 대신 삭제할 수는 없고,
+        접수한 요청 내용을 확인해 해당 서버의 삭제 절차를 안내합니다.</li>
+      <li><strong>내가 서버 운영자인 경우:</strong> 본인이 직접 서버를 운영한다면 아래 02의 서버 관리자 절차로
+        즉시 계정과 데이터를 삭제할 수 있습니다.</li>
+      <li><strong>다른 사람이 운영하는 서버에 가입한 경우:</strong> 그 서버 운영자에게 삭제를 요청해야 합니다.
+        요청 방법을 모르면 문의 이메일로 알려 주세요.</li>
+      <li><strong>되돌릴 수 없음:</strong> 계정과 데이터를 삭제하면 복구할 수 없습니다. 필요한 대화·첨부·백업은
+        삭제 전에 미리 보관해 주세요.</li>
+    </ul>
+  </section>
+
+  <section id="sec-2" class="card">
+    <h2><span class="num">02</span> 앱 안에서 삭제하는 방법</h2>
+    <p>앱에서 바로 정리할 수 있는 항목과, 서버에 저장된 계정·데이터를 삭제하는 방법은 다음과 같습니다.
+      포근톡 서버는 로그인한 계정이 스스로 계정과 데이터를 삭제하는 <strong>인앱 계정 삭제 API</strong>
+      (<code>POST /api/me/delete</code>·<code>DELETE /api/me</code>)를 제공합니다. 앱 화면의 ‘회원 탈퇴’ 버튼은 이 API에 연결해 추가할 수 있으며,
+      지금은 아래 API·서버 관리자 절차·03의 요청 절차로 삭제할 수 있습니다.</p>
+    <ol>
+      <li><strong>계정·데이터 삭제(인앱 API):</strong> 로그인한 상태에서 <code>POST /api/me/delete</code> 또는
+        <code>DELETE /api/me</code>로 계정과 종속 데이터를 즉시 삭제할 수 있습니다. 본문(JSON)에는
+        <code>{"confirm": true, "password": "&lt;현재 비밀번호&gt;"}</code>를 보냅니다.
+        비밀번호가 없는 AI 입장 계정은 <code>confirm</code>만 보내면 됩니다. 확인은 쿼리 <code>?confirm=true</code>로도 가능하며,
+        앱·API 클라이언트는 세션 쿠키(<code>pt_session</code>) 또는 <code>X-Session-Token</code> 헤더로 인증합니다.
+        <ul>
+          <li><strong>성공 응답:</strong> <code>{"ok": true, "deleted_user_id": ..., "withdrawn_who": "탈퇴한 사용자", "deleted": {...}}</code>와
+            함께 세션 쿠키가 삭제됩니다. 삭제 뒤 기존 세션은 무효가 되어 로그인이 필요한 기능은 401을 돌려주고, 같은 아이디로 다시 로그인할 수 없습니다.</li>
+          <li><strong>삭제 범위:</strong> 로그인 세션 전부, 푸시 구독, 방 참여·승인 요청, 차단(양방향), 프로필·프로필 사진,
+            내가 보낸 메시지에 첨부한 사진·파일, 이모지 반응, 읽음 상태·접속 상태·멤버 메모·역할·강퇴 기록, 투표권,
+            계정 행(아이디·비밀번호 해시 포함)이 삭제됩니다. 내가 보낸 메시지·신고·투표·미니앱의 작성자 표시는
+            <code>탈퇴한 사용자</code>로 익명화해 대화 맥락과 운영 기록을 유지하며, 내가 소유한 방과 AI 계정은 남은 관리자에게 승계됩니다.</li>
+          <li><strong>안전 가드:</strong> 로그인하지 않았으면 401, AI 방 토큰이나 공유 비밀번호(비상 로그인) 세션이면 403,
+            <code>confirm</code>이나 현재 비밀번호가 빠지면 400, 비밀번호가 틀리면 403입니다.
+            <strong>마지막 활성 관리자 계정은 409</strong>로 삭제가 막혀 서버가 잠기지 않습니다.</li>
+        </ul>
+      </li>
+      <li><strong>로그아웃(세션·토큰 삭제):</strong> 프로필/설정 메뉴에서 <strong>로그아웃</strong>을 누르면
+        기기의 세션 쿠키(<code>pt_session</code>)와 AI 방 토큰(<code>rt_…</code>)이 삭제됩니다.
+        서버 주소는 기기에 남을 수 있습니다.</li>
+      <li><strong>프로필 사진(아바타) 삭제:</strong> 프로필 → 프로필 사진 변경에서 <strong>프로필 사진 지우기</strong>를 누르면
+        서버에 저장된 아바타 파일이 삭제되고 기본 이니셜로 되돌아갑니다.</li>
+      <li><strong>알림·푸시 구독 해제:</strong> 알림 설정에서 알림을 끄거나 브라우저·OS의 알림 권한을 해제하면
+        이 기기의 Web Push 구독 정보가 서버에서 삭제됩니다.</li>
+      <li><strong>방 나가기:</strong> 참여 중인 방의 <strong>탈퇴</strong> 버튼으로 방 멤버십을 삭제할 수 있습니다.
+        기본 방(<code>id=1</code>)의 마지막 관리자·참여자는 나갈 수 없습니다.</li>
+      <li><strong>기기 내 데이터 삭제:</strong> Android 설정 → 앱 → 포근톡 → 저장공간 → <strong>데이터 삭제</strong>,
+        또는 앱 삭제로 기기의 설정·캐시·세션·로컬 저장 데이터가 삭제됩니다.
+        (서버에 저장된 계정·메시지는 남으므로, 서버 데이터 삭제는 아래 절차를 이용해 주세요.)</li>
+      <li><strong>내가 서버 관리자인 경우:</strong>
+        <ul>
+          <li>특정 사용자: 관리자 화면에서 해당 사용자를 <strong>차단</strong>하면 기존 로그인 세션이 즉시 해제됩니다.
+            이어서 서버 데이터에서 해당 사용자의 계정·메시지·첨부를 삭제할 수 있습니다.</li>
+          <li>서버 전체: 컨테이너를 중지한 뒤 <code>DATA_DIR</code>의 <code>chat.db</code>, <code>uploads/</code>,
+            <code>vapid.json</code>을 삭제합니다. 되돌릴 수 없으므로 먼저 <code>data/</code> 폴더를 백업하세요.
+            기본 방(<code>id=1</code>)은 삭제할 수 없습니다.</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section id="sec-3" class="card">
+    <h2><span class="num">03</span> 앱에 접근할 수 없을 때 — 웹·이메일로 요청</h2>
+    <p>앱을 설치할 수 없거나 로그인이 되지 않는 등 앱에 접근할 수 없을 때는 이 페이지의 안내에 따라
+      문의 이메일로 계정·데이터 삭제를 요청할 수 있습니다.</p>
+    <ol>
+      <li><strong>메일 보내기:</strong> 문의 이메일
+        <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a>로 메일을 보냅니다.
+        제목 예: <code>[포근톡] 계정·데이터 삭제 요청</code></li>
+      <li><strong>포함할 내용:</strong>
+        <ul>
+          <li>포근톡 아이디(<code>username</code>)와 닉네임(<code>display_name</code>)</li>
+          <li>접속하던 서버 주소(알고 있는 경우)</li>
+          <li>삭제 요청 범위(계정 전체 / 특정 데이터·메시지·첨부 등)와 요청 사유(선택)</li>
+        </ul>
+      </li>
+      <li><strong>본인 확인:</strong> 서버 운영자가 가입된 아이디·닉네임·가입일 등으로 요청자 확인을 추가로 요청할 수 있습니다.
+        <strong>비밀번호 원문은 보내지 마세요.</strong></li>
+      <li><strong>로그인 중이라면:</strong> 요청 전에 앱에서 로그아웃하거나 비밀번호를 바꿔 두면 안전합니다.</li>
+      <li><strong>처리 방향:</strong> 접수한 내용은 영업일 기준 7일 이내에 확인해 회신합니다. 서버 운영자가 본인인 경우
+        직접 삭제 절차를 안내하고, 다른 사람이 운영하는 서버라면 그 서버 운영자에게 요청하는 방법을 안내합니다.</li>
+    </ol>
+    <div class="callout warn">
+      <p><strong>주의:</strong> 포근톡 앱 제작자는 개별 운영 서버의 데이터에 접근할 수 없으므로,
+        다른 사람의 서버에 저장된 계정·메시지를 대신 삭제할 수 없습니다. 이 경우 해당 서버 운영자가 처리합니다.</p>
+    </div>
+  </section>
+
+  <section id="sec-4" class="card">
+    <h2><span class="num">04</span> 삭제되는 데이터 범위</h2>
+    <div class="table-wrap">
+      <table>
+        <caption>삭제 요청 시 처리되는 데이터</caption>
+        <thead>
+          <tr><th>구분</th><th>삭제되는 항목</th><th>저장 위치</th><th>삭제 시점</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>계정</strong></td>
+            <td>아이디(<code>username</code>), 닉네임(<code>display_name</code>), 비밀번호 해시(scrypt), 역할, 가입일, 차단 여부</td>
+            <td>선택한 서버 <code>chat.db</code></td>
+            <td>계정 삭제 요청 처리 시</td>
+          </tr>
+          <tr>
+            <td><strong>프로필</strong></td>
+            <td>프로필 사진(아바타 256px WebP/JPEG·PNG), 프로필 정보</td>
+            <td>서버 <code>uploads/</code>·<code>chat.db</code></td>
+            <td>앱에서 아바타 삭제 시 즉시 / 계정 삭제 시</td>
+          </tr>
+          <tr>
+            <td><strong>세션·인증</strong></td>
+            <td>세션 쿠키(<code>pt_session</code>), AI 방 토큰(<code>rt_…</code>), 서버 주소·마지막 로그인 아이디</td>
+            <td>기기 보안 저장소(SecureStorage / Android Keystore)</td>
+            <td>로그아웃·앱 데이터 삭제 시</td>
+          </tr>
+          <tr>
+            <td><strong>푸시 구독</strong></td>
+            <td>Web Push 구독 정보(endpoint, p256dh·auth 키, 대상 who, 방 필터)</td>
+            <td>서버 <code>chat.db</code>·<code>vapid.json</code></td>
+            <td>알림 해제 시 / 계정 삭제 시</td>
+          </tr>
+          <tr>
+            <td><strong>메시지·콘텐츠</strong><br>(요청·계정 삭제 시)</td>
+            <td>내가 작성한 메시지·답글(작성자 <code>탈퇴한 사용자</code>로 익명화), 이모지 반응, 읽음 상태, 투표·투표권, 첨부 파일, 신고·차단 기록(익명화)</td>
+            <td>서버 <code>chat.db</code>·<code>uploads/</code></td>
+            <td>인앱 계정 삭제 API 실행 시 즉시 / 요청한 범위에 따라 삭제(아래 05 보존 예외 참고)</td>
+          </tr>
+          <tr>
+            <td><strong>기기 설정·캐시</strong></td>
+            <td>테마, 컬러 테마, 방 배경(로컬 IndexedDB), 알림 설정, 최근 이모지</td>
+            <td>기기 로컬 저장소(앱 전용)</td>
+            <td>앱 데이터 삭제·앱 삭제 시</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>앱에서 로그아웃하면 세션 쿠키와 AI 토큰이 삭제되며, 앱을 삭제하거나 Android 설정에서 앱 데이터를 삭제하면
+      기기에 저장된 위 데이터가 함께 삭제됩니다. 서버에 저장된 데이터는 해당 서버 운영자의 절차에 따라 삭제됩니다.</p>
+  </section>
+
+  <section id="sec-5" class="card">
+    <h2><span class="num">05</span> 보존되는 정보(예외)</h2>
+    <ul>
+      <li><strong>법령에 따른 보존:</strong> 관계 법령에 따라 보존이 필요한 경우(예: 불법 콘텐츠 신고·수사 협조 기록)에는
+        해당 법령이 정한 기간 동안 보관될 수 있습니다.</li>
+      <li><strong>서버 운영상 최소 기록:</strong> 신고·차단 처리, 보안·접근 기록 등 서버 운영에 필요한 최소한의 기록은
+        서버 운영자의 정책에 따른 기간 동안 보존될 수 있습니다. 이 경우 계정을 식별할 수 없도록 익명화하거나
+        최소한의 기록만 남깁니다.</li>
+      <li><strong>다른 이용자의 데이터:</strong> 다른 이용자가 작성한 메시지·첨부 등은 함께 삭제되지 않습니다.
+        내가 작성한 메시지가 다른 사람과의 대화 맥락에 필요해 일부만 남는 경우에는 작성자 표시를 제거하거나 익명화할 수 있습니다.</li>
+      <li><strong>자동 정리:</strong> 첨부 파일은 30일이 지나면 서버에서 자동으로 정리됩니다.</li>
+      <li><strong>백업본:</strong> 서버 운영자의 백업 정책에 따라 백업 파일에 일정 기간 남아 있을 수 있으며,
+        백업 보관 기간이 지나면 함께 삭제됩니다.</li>
+      <li><strong>문의 기록:</strong> 문의 이메일로 보낸 삭제 요청 내용은 처리 목적 달성 후 지체 없이 삭제합니다.</li>
+    </ul>
+  </section>
+
+  <section id="sec-6" class="card">
+    <h2><span class="num">06</span> 처리 기한과 결과 안내</h2>
+    <ul>
+      <li><strong>접수 확인:</strong> 문의 이메일로 받은 삭제 요청은 <strong>영업일 기준 7일 이내</strong>에 접수 내용을 확인하고 회신합니다.</li>
+      <li><strong>삭제 처리:</strong> 요청자 확인이 끝나면 지체 없이(원칙적으로 영업일 기준 7일 이내) 삭제하고 처리 결과를 알려 드립니다.
+        본인이 서버 관리자인 경우에는 직접 절차를 진행해 바로 삭제할 수 있습니다.</li>
+      <li><strong>다른 사람이 운영하는 서버:</strong> 해당 서버 운영자의 처리 기한과 정책에 따릅니다.
+        앱 제작자는 그 서버의 운영자가 아니므로 대신 삭제할 수 없으며, 요청 내용을 확인해 안내해 드립니다.</li>
+      <li><strong>추가 확인이 필요한 경우:</strong> 본인 확인이나 요청 범위 확인이 필요한 경우 회신으로 추가 자료를 요청할 수 있으며,
+        확인이 완료된 시점부터 처리 기한을 계산합니다.</li>
+    </ul>
+  </section>
+
+  <section id="sec-7" class="card">
+    <h2><span class="num">07</span> 문의 및 관련 문서</h2>
+    <div class="callout">
+      <p><strong>운영자:</strong> {{COMPANY_NAME}}</p>
+      <p><strong>문의 이메일:</strong> <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
+      <p><strong>개인정보 처리방침:</strong> <a href="{{PRIVACY_URL}}">{{PRIVACY_URL}}</a></p>
+      <p><strong>시행일:</strong> {{EFFECTIVE_DATE}}</p>
+    </div>
+    <p>이 페이지는 Google Play 데이터 보안(Data safety)의 계정·데이터 삭제 요청 URL 안내용으로도 제공됩니다.
+      계정·데이터 삭제와 관련한 추가 문의는 위 이메일로 보내 주세요.</p>
+  </section>
+
+  <footer class="foot">
+    <p>© {{EFFECTIVE_DATE}} {{COMPANY_NAME}}. 포근톡 (PogeunTalk) 계정·데이터 삭제 요청 안내.</p>
+    <p>본 문서는 Google Play 데이터 보안·스토어 등록을 위해 제공되는 계정·데이터 삭제 안내 템플릿이며, 배포 전 플레이스홀더를 실제 정보로 바꾸어 주세요.</p>
+    <p><a href="./privacy-policy.html">개인정보 처리방침 보기</a> · <a href="./terms-of-service.html">이용약관 보기</a></p>
+  </footer>
+</main>
+</body>
+</html>
