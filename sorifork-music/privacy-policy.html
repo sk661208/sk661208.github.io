@@ -4,17 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>소리포크 뮤직 개인정보 처리방침 · SoriFork Music Privacy Policy</title>
+<title>소리포크 뮤직 개인정보처리방침 · SoriFork Music Privacy Policy</title>
 <style>
   :root {
     --plum-bg: #120e19;
     --plum-surface: #1c1623;
-    --plum-surface-2: #251e2f;
     --plum-outline: #3d3349;
     --coral: #ff8a6b;
-    --coral-deep: #b8432b;
     --gold: #e6bc8a;
-    --gold-deep: #8a5a1c;
     --text: #f8f3f5;
     --text-2: #beb1c5;
     --text-3: #9c90a6;
@@ -23,10 +20,7 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; }
   body {
-    background:
-      radial-gradient(900px 420px at 12% -10%, rgba(255,138,107,.16), transparent 60%),
-      radial-gradient(760px 420px at 105% 8%, rgba(230,188,138,.10), transparent 60%),
-      var(--plum-bg);
+    background: var(--plum-bg);
     color: var(--text);
     font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
       system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -34,54 +28,39 @@
     -webkit-font-smoothing: antialiased;
   }
   a { color: var(--link); text-decoration: underline; text-underline-offset: 2px; }
-  a:hover { color: #ffd0bf; }
   header.top {
     position: sticky; top: 0; z-index: 10;
-    backdrop-filter: blur(14px);
-    background: rgba(18, 14, 25, .82);
+    background: rgba(18, 14, 25, .9);
     border-bottom: 1px solid var(--plum-outline);
   }
   .top-inner {
     max-width: 920px; margin: 0 auto; padding: 12px 20px;
     display: flex; align-items: center; gap: 12px;
   }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; }
-  .brand svg { width: 30px; height: 30px; flex: none; }
-  .brand small { color: var(--gold); font-weight: 600; letter-spacing: .02em; }
+  .brand { font-weight: 800; letter-spacing: -.02em; }
+  .brand small { color: var(--gold); font-weight: 600; }
   .toggle { margin-left: auto; display: inline-flex; border: 1px solid var(--plum-outline);
     border-radius: 999px; overflow: hidden; background: var(--plum-surface); }
   .toggle button {
     appearance: none; border: 0; background: transparent; color: var(--text-2);
-    padding: 7px 14px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    padding: 7px 12px; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
   }
   .toggle button[aria-pressed="true"] {
     background: linear-gradient(135deg, var(--coral), var(--gold));
     color: #1c0e12;
   }
-  main { max-width: 920px; margin: 0 auto; padding: 28px 20px 72px; }
-  .hero { padding: 22px 0 8px; }
-  .hero h1 { font-size: clamp(26px, 4.6vw, 38px); line-height: 1.22; margin: 0 0 10px; letter-spacing: -.03em; }
-  .hero .meta { color: var(--text-3); font-size: 14px; }
-  .badge {
-    display: inline-block; padding: 3px 10px; border-radius: 999px;
-    border: 1px solid var(--plum-outline); background: var(--plum-surface);
-    color: var(--gold); font-size: 12px; font-weight: 700; margin-right: 6px;
-  }
+  main { max-width: 920px; margin: 0 auto; padding: 24px 20px 64px; }
+  h1 { font-size: 30px; line-height: 1.25; margin: 0 0 8px; letter-spacing: -.02em; }
+  .meta { color: var(--text-3); font-size: 13px; margin: 0 0 16px; }
   section.card {
     background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02));
     border: 1px solid var(--plum-outline);
     border-radius: 20px;
-    padding: 22px 22px 8px;
-    margin: 18px 0;
+    padding: 20px 22px 8px;
+    margin: 16px 0;
   }
-  section.card h2 {
-    font-size: 19px; margin: 0 0 12px; letter-spacing: -.01em;
-    display: flex; align-items: baseline; gap: 10px;
-  }
-  section.card h2 .num {
-    color: var(--coral); font-variant-numeric: tabular-nums; font-weight: 800; font-size: 15px;
-  }
-  section.card h3 { font-size: 15px; margin: 18px 0 6px; color: var(--gold); }
+  h2 { font-size: 19px; margin: 0 0 10px; color: var(--text); }
+  h3 { font-size: 15px; margin: 16px 0 6px; color: var(--gold); }
   p, li { color: var(--text-2); font-size: 15px; }
   p { margin: 8px 0 12px; }
   ul { margin: 6px 0 14px; padding-left: 20px; }
@@ -91,318 +70,445 @@
     background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08);
     border-radius: 6px; padding: 1px 6px; font-size: 13px; color: var(--gold);
   }
-  .table-wrap { overflow-x: auto; margin: 10px 0 16px; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0 16px; }
   th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid rgba(255,255,255,.08); vertical-align: top; }
-  th { color: var(--gold); font-weight: 700; font-size: 13px; white-space: nowrap; }
+  th { color: var(--gold); font-weight: 700; font-size: 13px; }
   td { color: var(--text-2); }
-  .callout {
+  blockquote {
     border-left: 3px solid var(--coral);
     background: rgba(255,138,107,.08);
     border-radius: 0 12px 12px 0;
     padding: 12px 14px;
     margin: 12px 0 16px;
+    color: var(--text-2);
+    font-size: 14px;
   }
-  .callout p { margin: 0; }
-  footer.foot {
-    margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--plum-outline);
-    color: var(--text-3); font-size: 13px;
-  }
-  .contact { color: var(--text); font-weight: 700; }
-  body.ko .lang-en, body.en .lang-ko { display: none; }
+  footer.foot { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--plum-outline); color: var(--text-3); font-size: 13px; }
+  body.ko .lang-en, body.ko .lang-ja, body.ko .lang-zh,
+  body.en .lang-ko, body.en .lang-ja, body.en .lang-zh,
+  body.ja .lang-ko, body.ja .lang-en, body.ja .lang-zh,
+  body.zh .lang-ko, body.zh .lang-en, body.zh .lang-ja { display: none; }
   @media (max-width: 560px) {
-    section.card { padding: 18px 16px 6px; border-radius: 16px; }
-    .top-inner { padding: 10px 14px; }
-    main { padding: 18px 14px 56px; }
+    section.card { padding: 16px 14px 4px; border-radius: 16px; }
+    main { padding: 16px 12px 48px; }
   }
 </style>
 </head>
 <body class="ko">
 <header class="top">
   <div class="top-inner">
-    <div class="brand" aria-label="소리포크 뮤직 SoriFork Music">
-      <svg viewBox="0 0 64 64" role="img" aria-hidden="true">
-        <defs>
-          <linearGradient id="forkGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#ff8a6b"/>
-            <stop offset="1" stop-color="#e6bc8a"/>
-          </linearGradient>
-        </defs>
-        <rect x="2" y="2" width="60" height="60" rx="15" fill="#1c1623" stroke="#3d3349"/>
-        <path d="M24 16v16a8 8 0 0 0 16 0V16" fill="none" stroke="url(#forkGrad)" stroke-width="6" stroke-linecap="round"/>
-        <path d="M32 40v10" stroke="url(#forkGrad)" stroke-width="6" stroke-linecap="round"/>
-        <ellipse cx="32" cy="36" rx="21" ry="11" fill="none" stroke="url(#forkGrad)" stroke-width="3.2" opacity=".85" transform="rotate(-24 32 36)"/>
-      </svg>
-      <span>소리포크 뮤직 <small>SoriFork Music</small></span>
-    </div>
+    <div class="brand">소리포크 뮤직 <small>SoriFork Music</small></div>
     <div class="toggle" role="group" aria-label="Language / 언어">
       <button type="button" id="btn-ko" aria-pressed="true" onclick="setLang('ko')">한국어</button>
       <button type="button" id="btn-en" aria-pressed="false" onclick="setLang('en')">English</button>
+      <button type="button" id="btn-ja" aria-pressed="false" onclick="setLang('ja')">日本語</button>
+      <button type="button" id="btn-zh" aria-pressed="false" onclick="setLang('zh')">中文</button>
     </div>
   </div>
 </header>
 
 <main>
-  <div class="hero">
-    <div class="lang-ko">
-      <h1>개인정보 처리방침</h1>
-      <div class="meta">
-        <span class="badge">시행일 2026-12-20</span>
-        <span class="badge">패키지 com.sorifork.music</span>
-        <span class="badge">초기 비공개 테스트 기준</span>
-      </div>
-    </div>
-    <div class="lang-en">
-      <h1>Privacy Policy</h1>
-      <div class="meta">
-        <span class="badge">Effective 2026-12-20</span>
-        <span class="badge">Package com.sorifork.music</span>
-        <span class="badge">Initial closed testing</span>
-      </div>
-    </div>
-  </div>
+  <div class="lang-ko">
+    <h1>개인정보처리방침</h1>
+    <p class="meta">시행일 2026-12-21 · 패키지 com.sorifork.music · 소리포크 뮤직(SoriFork Music)</p>
 
-  <!-- 1 -->
-  <section class="card">
-    <div class="lang-ko">
-      <h2><span class="num">01</span> 한눈에 보기</h2>
-      <p>소리포크 뮤직(이하 “앱”)은 <strong>사용자가 직접 운영하는 음악 서버</strong>(Navidrome · OpenSubsonic 호환)에 연결해 음악을 듣는 개인용 뮤직 클라이언트입니다. 운영자는 별도의 회원가입·계정 서버를 운영하지 않으며, 사용자의 음원·재생 기록·서버 비밀번호를 운영자 서버로 수집하지 않습니다.</p>
+    <section class="card">
+      <h2>01 한눈에 보기</h2>
+      <p>소리포크 뮤직(이하 “앱”)은 <strong>사용자가 직접 운영하는 음악 서버</strong>(Navidrome · OpenSubsonic 호환)에 연결해 음악을 듣는 개인용 뮤직 클라이언트입니다. 운영자는 회원가입·계정 서버를 운영하지 않으며, 사용자의 음원·재생 기록·<strong>비밀번호·채팅 내용·인증 토큰을 수집하지 않습니다</strong>.</p>
       <ul>
-        <li>운영자가 수집하는 정보는 <strong>앱 오류 진단(충돌 로그·진단)과 사용자가 직접 보낸 개선 의견</strong>뿐입니다.</li>
+        <li>운영자가 수집하는 정보는 <strong>앱 오류 진단(충돌 로그·응답 없음 정보)</strong>과 사용자가 직접 보낸 개선 의견뿐입니다.</li>
+        <li>오류 로그 자동 전송은 첫 실행 화면과 설정에서 언제든 켜고 끌 수 있으며, 꺼도 앱을 그대로 사용할 수 있습니다.</li>
         <li>음악 서버 접속 정보, AI API 키, 가사 캐시, 설정은 <strong>기기 안에만</strong> 저장됩니다.</li>
-        <li>광고·분석(트래킹) SDK·자체 결제는 <strong>포함되지 않습니다</strong>(초기 비공개 테스트 기준).</li>
-        <li>날씨·AI·가사 등 외부 조회는 사용자가 기능을 쓰거나 키를 넣은 경우에만, <strong>기기에서 해당 서비스로 직접</strong> 전송됩니다.</li>
+        <li>광고·분석(트래킹) SDK·자체 결제는 <strong>포함되지 않습니다</strong>.</li>
+        <li>날씨·AI·가사 등 외부 조회는 사용자가 기능을 쓰거나 키를 넣은 경우에만 <strong>기기에서 해당 서비스로 직접</strong> 전송됩니다.</li>
       </ul>
-    </div>
-    <div class="lang-en">
-      <h2><span class="num">01</span> At a Glance</h2>
-      <p>SoriFork Music (the “App”) is a personal music client that connects to <strong>a music server you operate yourself</strong> (Navidrome / OpenSubsonic compatible). The developer does not run a sign-up or account server and does not collect your music library, listening history, or server password.</p>
-      <ul>
-        <li>The only information the developer collects is <strong>app diagnostics (crash logs and diagnostic events) and feedback you send directly</strong>.</li>
-        <li>Server connection details, AI API keys, lyric caches, and settings are stored <strong>only on your device</strong>.</li>
-        <li>The App contains <strong>no ads, no analytics/tracking SDKs, and no developer-operated payments</strong> (as of the initial closed testing).</li>
-        <li>External lookups (weather, AI, lyrics) are sent <strong>directly from your device</strong> to the relevant service only when you use the feature or enter your own key.</li>
-      </ul>
-    </div>
-  </section>
+    </section>
 
-  <!-- 2 -->
-  <section class="card">
-    <div class="lang-ko">
-      <h2><span class="num">02</span> 기기에만 저장되는 정보</h2>
-      <p>다음 정보는 앱 전용 저장 공간에 보관되며 운영자에게 전송되지 않습니다. 앱을 삭제하거나 Android 설정에서 앱 데이터를 삭제하면 함께 지워집니다.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>항목</th><th>용도</th><th>보관 위치</th></tr></thead>
-          <tbody>
-            <tr><td>음악 서버 주소·아이디·비밀번호</td><td>본인 서버(Navidrome/OpenSubsonic) 접속</td><td>기기 앱 전용 파일 <code>server_config.json</code> (로그아웃 시 삭제)</td></tr>
-            <tr><td>Gemini · OpenAI 호환 API 키</td><td>사용자 본인 키(BYOK)로 AI 기능 호출</td><td>기기 보안 저장소(flutter_secure_storage)</td></tr>
-            <tr><td>가사·가사 번역 캐시, 재생 위치, 설정</td><td>빠른 표시와 설정 유지</td><td>기기 앱 전용 저장소</td></tr>
-            <tr><td>오류 링버퍼 로그, 익명 사용자 ID</td><td>오류 원인 파악·피드백 작성자 표시(예: <code>사용자15787246</code>)</td><td>기기 앱 전용 저장소</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h3>사용자 본인 서버와의 통신</h3>
-      <p>앱은 사용자가 입력한 서버 주소로만 접속해 앨범·트랙·스트림·가사·커버 이미지를 요청합니다. 이 통신은 사용자와 그 서버 사이에서 이루어지며 운영자는 그 내용을 볼 수 없습니다. 로컬(LAN) 서버 지원을 위해 <code>http://</code> 주소도 허용되며, 외부 서버에는 <code>https://</code> 사용을 권장합니다.</p>
-    </div>
-    <div class="lang-en">
-      <h2><span class="num">02</span> Information Stored Only on Your Device</h2>
-      <p>The following stays in the App's private storage and is never sent to the developer. Uninstalling the App or clearing its data in Android Settings removes it.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Item</th><th>Purpose</th><th>Storage</th></tr></thead>
-          <tbody>
-            <tr><td>Music server URL, username, password</td><td>Connecting to your own server (Navidrome/OpenSubsonic)</td><td>App-private file <code>server_config.json</code> (deleted on sign-out)</td></tr>
-            <tr><td>Gemini / OpenAI-compatible API keys</td><td>Calling AI features with your own key (BYOK)</td><td>Device secure storage (flutter_secure_storage)</td></tr>
-            <tr><td>Lyric/translation caches, playback positions, settings</td><td>Fast display and preserving preferences</td><td>App-private storage</td></tr>
-            <tr><td>Crash log ring buffer, anonymous user ID</td><td>Diagnosing errors; feedback author label (e.g. <code>사용자15787246</code>)</td><td>App-private storage</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <h3>Communication with Your Own Server</h3>
-      <p>The App contacts only the server address you enter to fetch albums, tracks, audio streams, lyrics, and cover art. That traffic runs between you and your server; the developer cannot see it. <code>http://</code> addresses are permitted to support local (LAN) servers; <code>https://</code> is recommended for anything reachable from the internet.</p>
-    </div>
-  </section>
+    <section class="card">
+      <h2>02 기기에만 저장되는 정보</h2>
+      <p>다음 정보는 앱 전용 저장 공간에 보관되며 운영자에게 전송되지 않습니다. 앱을 삭제하거나 기기 설정에서 앱 데이터를 지우면 함께 삭제됩니다.</p>
+      <table>
+        <tr><th>항목</th><th>용도</th><th>보관 위치</th></tr>
+        <tr><td>음악 서버 주소·아이디·비밀번호</td><td>본인 서버 접속</td><td>기기 앱 전용 파일 <code>server_config.json</code> (로그아웃 시 삭제)</td></tr>
+        <tr><td>Gemini · OpenAI 호환 API 키</td><td>사용자 본인 키(BYOK)로 AI 기능 호출</td><td>기기 보안 저장소</td></tr>
+        <tr><td>가사·번역 캐시, 재생 위치, 설정</td><td>빠른 표시와 설정 유지</td><td>기기 앱 전용 저장소</td></tr>
+        <tr><td>오류 링버퍼 로그, 익명 사용자 ID</td><td>원인 파악·피드백 작성자 표시(예: <code>사용자15787246</code>)</td><td>기기 앱 전용 저장소</td></tr>
+      </table>
+      <p>앱은 사용자가 입력한 서버 주소로만 접속하며, 그 통신 내용은 운영자가 볼 수 없습니다. 로컬 서버를 위해 <code>http://</code>도 허용되며 외부 서버에는 <code>https://</code>를 권장합니다.</p>
+    </section>
 
-  <!-- 3 -->
-  <section class="card">
-    <div class="lang-ko">
-      <h2><span class="num">03</span> 사용자가 켤 때만 제3자에게 직접 전송되는 정보</h2>
+    <section class="card">
+      <h2>03 사용자가 켤 때만 외부로 전송되는 정보</h2>
       <p>아래 기능은 사용자가 직접 활성화하거나 입력한 경우에만 동작하며, 앱이 해당 서비스로 <strong>직접</strong> 요청합니다. 운영자의 중계 서버는 없습니다.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>기능</th><th>전송 내용</th><th>받는 곳</th><th>조건</th></tr></thead>
-          <tbody>
-            <tr><td>AI 추천 · 대화형 검색 (BYOK)</td><td>검색 문장, 보유곡 메타데이터(곡명·아티스트·앨범 등), 사용자가 고른 이미지·스크린샷(이미지로 노래 찾기 사용 시), 요청 설정</td><td>사용자가 선택한 제공자 — Google Gemini 또는 OpenAI 호환 공급자(OpenRouter, Groq 등 사용자 설정)</td><td>사용자가 자신의 API 키를 입력하고 AI 기능을 실행할 때만. 키는 제공자에게만 전송</td></tr>
-            <tr><td>현재 날씨 자동 조회</td><td>현재 위치의 대략적 좌표(위도·경도)</td><td>Open-Meteo (api.open-meteo.com)</td><td>위치 권한을 허용한 경우에만. 좌표는 저장하지 않으며, 권한을 거부하면 지역을 직접 선택 가능</td></tr>
-            <tr><td>가사 조회 (서버에 없을 때)</td><td>곡명·아티스트·앨범명·곡 길이</td><td>공개 가사 DB LRCLIB (lrclib.net) 또는 사용자가 직접 설정한 가사 API</td><td>사용자 서버에 가사가 없고 가사 조회가 켜져 있을 때만</td></tr>
-            <tr><td>QR 기기 이전 · QR 스캔</td><td>카메라 영상 또는 사용자가 고른 이미지 1장</td><td>기기 안에서만 처리(ML Kit/CameraX)</td><td>QR 스캔 화면을 열었을 때만. 이미지·영상은 저장하거나 전송하지 않음</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>각 외부 서비스의 정보 처리에는 해당 서비스의 개인정보 처리방침이 적용됩니다(Google, Open-Meteo, LRCLIB, OpenRouter, Groq 등). 사용자가 입력한 AI 키·요청 내용은 운영자에게 전달되지 않습니다. “이미지로 노래 찾기” 기능을 쓰면 사용자가 직접 고른 이미지 1장이 사용자가 설정한 AI 제공자에게만 전송되며, 운영자 서버에는 저장되지 않습니다.</p>
-    </div>
-    <div class="lang-en">
-      <h2><span class="num">03</span> Sent Directly to Third Parties Only When You Enable It</h2>
-      <p>These features run only when you turn them on or enter your own key, and the App makes the request <strong>directly</strong> to the service. There is no relay server operated by the developer.</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Feature</th><th>Data sent</th><th>Recipient</th><th>Condition</th></tr></thead>
-          <tbody>
-            <tr><td>AI recommendations / conversational search (BYOK)</td><td>Your query text, library metadata (track/artist/album names), images or screenshots you choose (when using image-based song search), request options</td><td>The provider you chose — Google Gemini or an OpenAI-compatible provider (OpenRouter, Groq, etc. as configured)</td><td>Only when you enter your own API key and run an AI request. The key goes only to that provider</td></tr>
-            <tr><td>Automatic current weather</td><td>Approximate coordinates (latitude/longitude)</td><td>Open-Meteo (api.open-meteo.com)</td><td>Only if you grant location permission. Coordinates are not stored; if denied, you can pick a region manually</td></tr>
-            <tr><td>Lyrics lookup (when your server has none)</td><td>Track title, artist, album name, duration</td><td>Public lyrics DB LRCLIB (lrclib.net) or a lyrics API you configured</td><td>Only when your server has no lyrics and lyric lookup is enabled</td></tr>
-            <tr><td>QR device transfer / QR scan</td><td>Camera frames or a single image you pick</td><td>On-device only (ML Kit/CameraX)</td><td>Only while the QR scanner is open. Images/video are never stored or transmitted</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Those third-party services process data under their own privacy policies (Google, Open-Meteo, LRCLIB, OpenRouter, Groq, etc.). Your AI key and request contents are never sent to the developer. If you use image-based song search, the single image you pick is sent only to the AI provider you configured and is not stored on any developer server.</p>
-    </div>
-  </section>
+      <table>
+        <tr><th>기능</th><th>전송 내용</th><th>받는 곳</th><th>조건</th></tr>
+        <tr><td>AI 추천·대화형 검색 (BYOK)</td><td>검색 문장, 보유곡 정보(곡명·아티스트·앨범), 사용자가 고른 이미지</td><td>사용자가 선택한 제공자(Google Gemini 또는 OpenAI 호환 공급자)</td><td>본인 API 키를 입력하고 AI 기능을 실행할 때만</td></tr>
+        <tr><td>현재 날씨 자동 조회</td><td>대략적 위치 좌표(위도·경도)</td><td>Open-Meteo</td><td>위치 권한을 허용한 경우에만</td></tr>
+        <tr><td>가사 조회(서버에 없을 때)</td><td>곡명·아티스트·앨범명·곡 길이</td><td>LRCLIB 또는 사용자가 설정한 가사 API</td><td>서버에 가사가 없고 가사 조회가 켜져 있을 때만</td></tr>
+        <tr><td>QR 기기 이전</td><td>카메라 영상 또는 고른 이미지 1장</td><td>기기 안에서만 처리</td><td>QR 스캔 화면을 열었을 때만. 저장·전송하지 않음</td></tr>
+      </table>
+      <p>각 외부 서비스의 정보 처리에는 해당 서비스의 개인정보 처리방침이 적용됩니다. 사용자가 입력한 AI 키와 요청 내용은 운영자에게 전달되지 않습니다.</p>
+    </section>
 
-  <!-- 4 -->
-  <section class="card">
-    <div class="lang-ko">
-      <h2><span class="num">04</span> 오류 진단(Sentry)과 개선 의견</h2>
-      <p>앱 안정성 개선을 위해 오류 보고 서비스 <strong>Sentry</strong>(sentry.io)로 자동 전송되는 항목이 있습니다.</p>
+    <section class="card">
+      <h2>04 오류 진단(Sentry)과 개선 의견</h2>
+      <p>앱 안정성 개선을 위해 오류 보고 서비스 <strong>Sentry</strong>(sentry.io)로 자동 전송되는 정보가 있습니다. 이 자동 전송은 첫 실행 화면의 <strong>선택 항목</strong>이며, 설정에서 언제든 끌 수 있습니다. 끄면 자동 오류·응답 없음 보고는 전송되지 않습니다.</p>
       <ul>
         <li><strong>전송 항목</strong>: 앱 버전, OS·기기 모델, 오류 메시지·스택 트레이스, 문제 직전의 동작 기록(breadcrumb), 익명 사용자 ID(<code>사용자XXXXXXXX</code> 형식의 랜덤 8자리 숫자)</li>
-        <li><strong>수집하지 않는 항목</strong>: 실명·이메일·전화번호 등 기본 개인정보(<code>sendDefaultPii=false</code>), 화면 캡처·뷰 계층(<code>attachScreenshot=false</code>, <code>attachViewHierarchy=false</code>), 성능 추적(<code>tracesSampleRate=0.0</code>)</li>
-        <li><strong>마스킹</strong>: 전송 직전에 Gemini/OpenAI API 키, 비밀번호, Authorization/Bearer 헤더, Subsonic 토큰 파라미터(<code>p=</code>, <code>t=</code>, <code>s=</code>) 등을 <code>[REDACTED]</code>로 가립니다. 오류 이벤트와 피드백 모두 같은 마스킹을 거칩니다.</li>
-        <li><strong>개선 의견</strong>: 설정 → “개선사항 보내기”에서 사용자가 직접 입력해 보낸 문장과 익명 ID만 Sentry 피드백으로 전송됩니다.</li>
+        <li><strong>수집하지 않는 항목</strong>: 실명·이메일·전화번호 등 기본 개인정보, 비밀번호, 채팅 내용, 인증 토큰·API 키, 화면 캡처, 성능 추적</li>
+        <li><strong>마스킹</strong>: 전송 직전에 API 키·비밀번호·Authorization/Bearer 헤더·Subsonic 토큰 파라미터(<code>p=</code>, <code>t=</code>, <code>s=</code>)를 <code>[REDACTED]</code>로 가립니다</li>
+        <li><strong>개선 의견</strong>: 설정의 “개선사항 보내기”에서 사용자가 직접 보낸 문장과 익명 ID만 전송됩니다. 이 수동 전송은 자동 전송을 꺼 두어도 동작합니다.</li>
       </ul>
-      <p>전송 목적은 오류·ANR 원인 파악과 앱 품질 개선이며, 광고·판매·프로파일링에 사용하지 않습니다. Sentry가 보관하는 진단 기록의 삭제를 원하시면 아래 문의 이메일로 요청해 주세요.</p>
-    </div>
-    <div class="lang-en">
-      <h2><span class="num">04</span> Crash Diagnostics (Sentry) and Feedback</h2>
-      <p>To improve stability, the App automatically reports errors to <strong>Sentry</strong> (sentry.io).</p>
-      <ul>
-        <li><strong>Sent</strong>: app version, OS and device model, error message and stack trace, breadcrumbs leading up to the issue, and an anonymous user ID (the word “사용자” plus 8 random digits)</li>
-        <li><strong>Not sent</strong>: default personal data such as name, email, or phone (<code>sendDefaultPii=false</code>), screenshots or view hierarchy (<code>attachScreenshot=false</code>, <code>attachViewHierarchy=false</code>), performance traces (<code>tracesSampleRate=0.0</code>)</li>
-        <li><strong>Masking</strong>: right before sending, Gemini/OpenAI API keys, passwords, Authorization/Bearer headers, and Subsonic token parameters (<code>p=</code>, <code>t=</code>, <code>s=</code>) are replaced with <code>[REDACTED]</code>. The same masking applies to error events and feedback.</li>
-        <li><strong>Feedback</strong>: when you use “Send feedback” in Settings, only the text you typed and the anonymous ID are sent as Sentry feedback.</li>
-      </ul>
-      <p>This data is used solely to diagnose errors/ANRs and improve the App; it is never used for advertising, sale, or profiling. To request deletion of diagnostic records held by Sentry, contact us at the email below.</p>
-    </div>
-  </section>
+      <p>전송 목적은 오류·응답 없음 원인 파악과 품질 개선이며, 광고·판매·프로파일링에 사용하지 않습니다.</p>
+    </section>
 
-  <!-- 5 -->
-  <section class="card">
-    <div class="lang-ko">
-      <h2><span class="num">05</span> 권한과 사용 목적</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>권한</th><th>사용 목적</th><th>필수 여부</th></tr></thead>
-          <tbody>
-            <tr><td>카메라 (<code>CAMERA</code>)</td><td>QR 코드로 다른 기기에 서버 설정을 옮길 때 스캔 전용. 촬영물은 저장·전송하지 않음</td><td>선택(QR 이전 시에만)</td></tr>
-            <tr><td>위치 (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>)</td><td>AI 탭의 현재 날씨 자동 조회. 거부해도 지역 수동 선택으로 사용 가능</td><td>선택</td></tr>
-            <tr><td>인터넷 (<code>INTERNET</code>)</td><td>음악 서버 스트리밍·가사·날씨·AI 통신</td><td>필수</td></tr>
-            <tr><td>백그라운드 재생 (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>WAKE_LOCK</code>)</td><td>화면이 꺼져도 음악 재생과 미디어 알림·잠금화면 컨트롤 유지</td><td>필수(재생 시)</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>사진 선택기(image_picker)로 갤러리에서 이미지를 고르는 경우, 사용자가 선택한 1장을 QR 판독에만 사용하며 별도로 복사·전송하지 않습니다.</p>
-    </div>
-    <div class="lang-en">
-      <h2><span class="num">05</span> Permissions and Purposes</h2>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Permission</th><th>Purpose</th><th>Required</th></tr></thead>
-          <tbody>
-            <tr><td>Camera (<code>CAMERA</code>)</td><td>Scanning QR codes to move server settings to another device only; no photos are stored or sent</td><td>Optional (QR transfer only)</td></tr>
-            <tr><td>Location (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>)</td><td>Automatic current weather on the AI tab; you can choose a region manually if denied</td><td>Optional</td></tr>
-            <tr><td>Internet (<code>INTERNET</code>)</td><td>Music server streaming, lyrics, weather, and AI requests</td><td>Required</td></tr>
-            <tr><td>Background playback (<code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_MEDIA_PLAYBACK</code>, <code>WAKE_LOCK</code>)</td><td>Keep playing audio and media notification/lock-screen controls while the screen is off</td><td>Required (while playing)</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>If you pick an image from the gallery via image_picker, the single selected image is used only to read a QR code and is not copied or transmitted elsewhere.</p>
-    </div>
-  </section>
+    <section class="card">
+      <h2>05 권한과 사용 목적</h2>
+      <table>
+        <tr><th>권한</th><th>사용 목적</th><th>필수 여부</th></tr>
+        <tr><td>카메라 (<code>CAMERA</code>)</td><td>QR 코드로 다른 기기에 서버 설정을 옮길 때 스캔 전용. 촬영물은 저장·전송하지 않음</td><td>선택(QR 이전 시에만)</td></tr>
+        <tr><td>위치</td><td>AI 탭의 현재 날씨 자동 조회. 거부해도 지역 수동 선택으로 사용 가능</td><td>선택</td></tr>
+        <tr><td>인터넷 (<code>INTERNET</code>)</td><td>음악 서버 스트리밍·가사·날씨·AI 통신</td><td>필수</td></tr>
+        <tr><td>백그라운드 재생</td><td>화면이 꺼져도 음악 재생과 미디어 알림·잠금화면 컨트롤 유지</td><td>필수(재생 시)</td></tr>
+      </table>
+    </section>
 
-  <!-- 6 -->
-  <section class="card">
-    <div class="lang-ko">
-      <h2><span class="num">06</span> 보관 기간·삭제 방법</h2>
+    <section class="card">
+      <h2>06 보관 기간·삭제 방법</h2>
       <ul>
-        <li><strong>기기 내 데이터</strong>: 앱을 삭제하거나 Android 설정 → 앱 → 소리포크 뮤직 → 저장공간 비우기를 하면 모두 삭제됩니다. 로그아웃하면 서버 접속 정보(<code>server_config.json</code>)가 삭제됩니다. 앱 안에서 가사 캐시·오류 로그를 지울 수 있습니다.</li>
-        <li><strong>오류 진단(Sentry)</strong>: 오류 파악에 필요한 기간 동안 보관 후 Sentry 보관 정책에 따라 삭제됩니다. 삭제를 원하시면 문의 이메일로 요청해 주세요.</li>
+        <li><strong>기기 내 데이터</strong>: 앱을 삭제하거나 기기 설정에서 저장공간을 비우면 모두 삭제됩니다. 로그아웃하면 서버 접속 정보가 삭제됩니다.</li>
+        <li><strong>오류 진단(Sentry)</strong>: 오류 파악에 필요한 기간 동안 보관 후 Sentry 보관 정책에 따라 삭제됩니다. 삭제를 원하시면 아래 문의 이메일로 요청해 주세요.</li>
         <li><strong>외부 서비스</strong>: Open-Meteo·LRCLIB·AI 제공자에게 전송된 요청의 보관은 각 서비스 정책을 따릅니다.</li>
       </ul>
-    </div>
-    <div class="lang-en">
-      <h2><span class="num">06</span> Retention and Deletion</h2>
+    </section>
+
+    <section class="card">
+      <h2>07 제3자 제공·판매·광고</h2>
+      <p>운영자는 수집한 정보를 판매·대여하거나 마케팅 목적으로 제공하지 않습니다. 앱에는 광고 SDK, 행태 분석 SDK, 제휴 추적이 포함되어 있지 않습니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>08 아동·보안·변경 고지</h2>
+      <p><strong>아동</strong>: 앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
+      <p><strong>보안</strong>: AI 키는 기기 보안 저장소에 보관하고, 오류·로그 전송 전 민감정보를 마스킹합니다. 외부 음악 서버 연결에는 HTTPS를 권장합니다.</p>
+      <p><strong>변경 고지</strong>: 이 방침을 바꾸는 경우 이 페이지 최상단의 시행일을 갱신하고, 중요한 변경은 앱 안에서 알립니다.</p>
+    </section>
+
+    <section class="card">
+      <h2>09 문의</h2>
+      <blockquote>개인정보처리방침·데이터 삭제·오류 진단 관련 문의: <a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a></blockquote>
+      <p>운영: 소리포크 뮤직(SoriFork Music) 개발자 · 패키지명: <code>com.sorifork.music</code></p>
+    </section>
+
+    <footer class="foot">© 2026 소리포크 뮤직 (SoriFork Music). 이 문서는 앱에 내장된 개인정보처리방침입니다.</footer>
+  </div>
+
+  <div class="lang-en">
+    <h1>Privacy Policy</h1>
+    <p class="meta">Effective 2026-12-21 · Package com.sorifork.music · SoriFork Music</p>
+
+    <section class="card">
+      <h2>01 At a Glance</h2>
+      <p>SoriFork Music (the “App”) is a personal music client that connects to <strong>a music server you operate yourself</strong> (Navidrome / OpenSubsonic compatible). The developer does not run any sign-up or account server, and does <strong>not collect your music files, listening history, passwords, chat content, or authentication tokens</strong>.</p>
       <ul>
-        <li><strong>On-device data</strong>: uninstalling the App or clearing its storage in Android Settings (Apps → SoriFork Music → Storage → Clear) removes everything. Signing out deletes the server connection file (<code>server_config.json</code>). Lyric caches and crash logs can be cleared in the App.</li>
+        <li>The only information the developer collects is <strong>app error diagnostics (crash logs and not-responding information)</strong> and feedback you send directly.</li>
+        <li>Automatic error log sharing can be turned on or off at any time on the first-run screen and in Settings; the App works fully with it off.</li>
+        <li>Server connection details, AI API keys, lyric caches, and settings stay <strong>only on your device</strong>.</li>
+        <li>The App contains <strong>no ads, no analytics/tracking SDKs, and no developer-operated payments</strong>.</li>
+        <li>External lookups (weather, AI, lyrics) are sent <strong>directly from your device</strong> to the relevant service only when you use the feature or enter your own key.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>02 Information Stored Only on Your Device</h2>
+      <p>The following stays in the App's private storage and is never sent to the developer. Uninstalling the App or clearing its data in device settings removes it.</p>
+      <table>
+        <tr><th>Item</th><th>Purpose</th><th>Storage</th></tr>
+        <tr><td>Music server URL, username, password</td><td>Connecting to your own server</td><td>App-private file <code>server_config.json</code> (deleted on sign-out)</td></tr>
+        <tr><td>Gemini / OpenAI-compatible API keys</td><td>Calling AI features with your own key (BYOK)</td><td>Device secure storage</td></tr>
+        <tr><td>Lyric/translation caches, playback positions, settings</td><td>Fast display and preserving preferences</td><td>App-private storage</td></tr>
+        <tr><td>Crash log ring buffer, anonymous user ID</td><td>Diagnosing errors; feedback author label (e.g. <code>사용자15787246</code>)</td><td>App-private storage</td></tr>
+      </table>
+      <p>The App contacts only the server address you enter; the developer cannot see that traffic. <code>http://</code> is permitted for local servers; <code>https://</code> is recommended for external servers.</p>
+    </section>
+
+    <section class="card">
+      <h2>03 Sent Directly to Third Parties Only When You Enable It</h2>
+      <p>These features run only when you turn them on or enter your own key, and the App makes the request <strong>directly</strong> to the service. There is no relay server operated by the developer.</p>
+      <table>
+        <tr><th>Feature</th><th>Data sent</th><th>Recipient</th><th>Condition</th></tr>
+        <tr><td>AI recommendations / conversational search (BYOK)</td><td>Your query text, library metadata (track/artist/album names), images you choose</td><td>The provider you chose (Google Gemini or an OpenAI-compatible provider)</td><td>Only when you enter your own API key and run an AI request</td></tr>
+        <tr><td>Automatic current weather</td><td>Approximate coordinates (latitude/longitude)</td><td>Open-Meteo</td><td>Only if you grant location permission</td></tr>
+        <tr><td>Lyrics lookup (when your server has none)</td><td>Track title, artist, album name, duration</td><td>LRCLIB or a lyrics API you configured</td><td>Only when your server has no lyrics and lyric lookup is enabled</td></tr>
+        <tr><td>QR device transfer</td><td>Camera frames or a single image you pick</td><td>On-device only</td><td>Only while the QR scanner is open. Never stored or transmitted</td></tr>
+      </table>
+      <p>Those third-party services process data under their own privacy policies. Your AI key and request contents are never sent to the developer.</p>
+    </section>
+
+    <section class="card">
+      <h2>04 Error Diagnostics (Sentry) and Feedback</h2>
+      <p>To improve stability, the App can automatically send error information to <strong>Sentry</strong> (sentry.io). This automatic sharing is an <strong>optional item</strong> on the first-run screen and can be turned off at any time in Settings. When off, automatic error and not-responding reports are not sent.</p>
+      <ul>
+        <li><strong>Sent</strong>: app version, OS and device model, error message and stack trace, breadcrumbs leading up to the issue, anonymous user ID (the word “사용자” plus 8 random digits)</li>
+        <li><strong>Not collected</strong>: personal details such as name, email, or phone; passwords; chat content; authentication tokens and API keys; screenshots; performance traces</li>
+        <li><strong>Masking</strong>: right before sending, API keys, passwords, Authorization/Bearer headers, and Subsonic token parameters (<code>p=</code>, <code>t=</code>, <code>s=</code>) are replaced with <code>[REDACTED]</code></li>
+        <li><strong>Feedback</strong>: “Send feedback” in Settings sends only the text you typed and the anonymous ID. This manual sending still works when automatic sharing is off.</li>
+      </ul>
+      <p>This data is used solely to diagnose errors/not-responding issues and improve quality; it is never used for advertising, sale, or profiling.</p>
+    </section>
+
+    <section class="card">
+      <h2>05 Permissions and Purposes</h2>
+      <table>
+        <tr><th>Permission</th><th>Purpose</th><th>Required</th></tr>
+        <tr><td>Camera (<code>CAMERA</code>)</td><td>Scanning QR codes to move server settings to another device only; no photos are stored or sent</td><td>Optional (QR transfer only)</td></tr>
+        <tr><td>Location</td><td>Automatic current weather on the AI tab; you can choose a region manually if denied</td><td>Optional</td></tr>
+        <tr><td>Internet (<code>INTERNET</code>)</td><td>Music server streaming, lyrics, weather, and AI requests</td><td>Required</td></tr>
+        <tr><td>Background playback</td><td>Keep playing audio and media notification/lock-screen controls while the screen is off</td><td>Required (while playing)</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>06 Retention and Deletion</h2>
+      <ul>
+        <li><strong>On-device data</strong>: uninstalling the App or clearing its storage in device settings removes everything. Signing out deletes the server connection file.</li>
         <li><strong>Sentry diagnostics</strong>: retained for as long as needed for error analysis and then removed per Sentry retention. To request deletion, email us below.</li>
         <li><strong>Third-party services</strong>: requests sent to Open-Meteo, LRCLIB, or your AI provider are retained per each service's policy.</li>
       </ul>
-    </div>
-  </section>
+    </section>
 
-  <!-- 7 -->
-  <section class="card">
-    <div class="lang-ko">
-      <h2><span class="num">07</span> 제3자 제공·판매·광고</h2>
-      <p>운영자는 수집한 정보를 판매·대여하거나 마케팅 목적으로 제공하지 않습니다. 앱에는 광고 SDK, 행태 분석 SDK, 제휴 추적이 포함되어 있지 않습니다. 초기 비공개 테스트 기간에는 앱 내 유료 결제도 없습니다. 향후 광고나 유료 기능이 추가되면 시행 전에 이 방침과 스토어 등록 정보를 갱신해 알립니다.</p>
-    </div>
-    <div class="lang-en">
-      <h2><span class="num">07</span> No Sale, Sharing for Marketing, or Ads</h2>
-      <p>We do not sell or rent information or share it for marketing. The App contains no ad SDKs, behavioral analytics SDKs, or affiliate tracking. There are no in-app purchases during the initial closed testing. If ads or paid features are added later, this policy and the store listing will be updated in advance.</p>
-    </div>
-  </section>
+    <section class="card">
+      <h2>07 No Sale, Sharing for Marketing, or Ads</h2>
+      <p>We do not sell or rent information or share it for marketing. The App contains no ad SDKs, behavioral analytics SDKs, or affiliate tracking.</p>
+    </section>
 
-  <!-- 8 -->
-  <section class="card">
-    <div class="lang-ko">
-      <h2><span class="num">08</span> 아동 · 보안 · 변경 고지</h2>
-      <p><strong>아동</strong>: 앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
-      <p><strong>보안</strong>: AI 키는 기기 보안 저장소에 보관하고, 오류·로그 전송 전 민감정보를 마스킹합니다. 외부 음악 서버 연결에는 HTTPS를 권장합니다.</p>
-      <p><strong>변경 고지</strong>: 이 방침을 바꾸는 경우 이 페이지 최상단의 시행일을 갱신하고, 중요한 변경은 앱 또는 스토어 등록 정보를 통해 알립니다.</p>
-    </div>
-    <div class="lang-en">
-      <h2><span class="num">08</span> Children, Security, and Changes</h2>
+    <section class="card">
+      <h2>08 Children, Security, and Changes</h2>
       <p><strong>Children</strong>: The App is not directed to children under 14 and does not knowingly collect children's personal information.</p>
       <p><strong>Security</strong>: AI keys are kept in device secure storage, and sensitive values are masked before errors/logs are sent. HTTPS is recommended for external music servers.</p>
-      <p><strong>Changes</strong>: When this policy changes, the effective date at the top is updated and material changes are announced in the App or the store listing.</p>
-    </div>
-  </section>
+      <p><strong>Changes</strong>: When this policy changes, the effective date at the top is updated and material changes are announced in the App.</p>
+    </section>
 
-  <!-- 9 -->
-  <section class="card">
-    <div class="lang-ko">
-      <h2><span class="num">09</span> 문의</h2>
-      <div class="callout"><p>개인정보 처리방침·데이터 삭제·오류 진단 관련 문의: <a class="contact" href="mailto:sk661208@gmail.com">sk661208@gmail.com</a></p></div>
-      <p>운영: 소리포크 뮤직(SoriFork Music) 개발자 · 앱 패키지명: <code>com.sorifork.music</code></p>
-    </div>
-    <div class="lang-en">
-      <h2><span class="num">09</span> Contact</h2>
-      <div class="callout"><p>Questions about this policy, data deletion, or diagnostics: <a class="contact" href="mailto:sk661208@gmail.com">sk661208@gmail.com</a></p></div>
-      <p>Developer: SoriFork Music (소리포크 뮤직) · Package: <code>com.sorifork.music</code></p>
-    </div>
-  </section>
+    <section class="card">
+      <h2>09 Contact</h2>
+      <blockquote>Questions about this policy, data deletion, or error diagnostics: <a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a></blockquote>
+      <p>Developer: SoriFork Music · Package: <code>com.sorifork.music</code></p>
+    </section>
 
-  <footer class="foot">
-    <div class="lang-ko">© 2026 소리포크 뮤직 (SoriFork Music). 이 문서는 Google Play 등록을 위해 제공되는 개인정보 처리방침입니다.</div>
-    <div class="lang-en">© 2026 SoriFork Music (소리포크 뮤직). This document is the privacy policy provided for Google Play listing.</div>
-  </footer>
+    <footer class="foot">© 2026 SoriFork Music. This document is the privacy policy built into the App.</footer>
+  </div>
+
+  <div class="lang-ja">
+    <h1>プライバシーポリシー</h1>
+    <p class="meta">施行日 2026-12-21 · パッケージ名 com.sorifork.music · SoriFork Music</p>
+
+    <section class="card">
+      <h2>01 概要</h2>
+      <p>SoriFork Music（以下「本アプリ」）は、<strong>ご自身で運用する音楽サーバー</strong>（Navidrome・OpenSubsonic 互換）に接続して音楽を再生する個人用ミュージッククライアントです。開発者は会員登録・アカウントサーバーを運営しておらず、音源・再生履歴・<strong>パスワード・チャット内容・認証トークンを収集しません</strong>。</p>
+      <ul>
+        <li>開発者が収集するのは、<strong>アプリのエラー診断（クラッシュログ・応答なし情報）</strong>と、ユーザーが直接送信した改善意見のみです。</li>
+        <li>エラーログの自動送信は、初回起動画面と設定からいつでもオン・オフできます。オフのままでもアプリは使用できます。</li>
+        <li>音楽サーバーの接続情報、AI API キー、歌詞キャッシュ、設定は<strong>端末内にのみ</strong>保存されます。</li>
+        <li>広告・分析（トラッキング）SDK・独自の決済は<strong>含まれていません</strong>。</li>
+        <li>天気・AI・歌詞などの外部照会は、ユーザーが機能を使うかキーを入力した場合にのみ<strong>端末から該当サービスへ直接</strong>送信されます。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>02 端末にのみ保存される情報</h2>
+      <p>以下の情報はアプリ専用の保存領域に保管され、開発者には送信されません。アプリを削除したり、端末設定でアプリデータを消去したりすると削除されます。</p>
+      <table>
+        <tr><th>項目</th><th>用途</th><th>保存場所</th></tr>
+        <tr><td>音楽サーバーのアドレス・ID・パスワード</td><td>ご自身のサーバーへの接続</td><td>端末のアプリ専用ファイル <code>server_config.json</code>（ログアウト時に削除）</td></tr>
+        <tr><td>Gemini・OpenAI 互換 API キー</td><td>ユーザー自身のキー（BYOK）で AI 機能を呼び出す</td><td>端末の安全な保存領域</td></tr>
+        <tr><td>歌詞・翻訳キャッシュ、再生位置、設定</td><td>すばやい表示と設定の維持</td><td>端末のアプリ専用保存領域</td></tr>
+        <tr><td>エラーリングバッファログ、匿名ユーザー ID</td><td>原因の特定・フィードバックの作成者表示（例: <code>사용자15787246</code>）</td><td>端末のアプリ専用保存領域</td></tr>
+      </table>
+      <p>本アプリはユーザーが入力したサーバーアドレスにのみ接続し、その通信内容を開発者が見ることはできません。ローカルサーバーのため <code>http://</code> も許可され、外部サーバーには <code>https://</code> を推奨します。</p>
+    </section>
+
+    <section class="card">
+      <h2>03 ユーザーが有効にした場合にのみ外部へ送信される情報</h2>
+      <p>以下の機能は、ユーザーが直接有効にするか入力した場合にのみ動作し、アプリが該当サービスへ<strong>直接</strong>リクエストします。開発者の中継サーバーはありません。</p>
+      <table>
+        <tr><th>機能</th><th>送信内容</th><th>送信先</th><th>条件</th></tr>
+        <tr><td>AI 推薦・会話型検索（BYOK）</td><td>検索文、所持曲の情報（曲名・アーティスト・アルバム）、ユーザーが選んだ画像</td><td>ユーザーが選んだ提供元（Google Gemini または OpenAI 互換プロバイダー）</td><td>自分の API キーを入力して AI 機能を実行した場合のみ</td></tr>
+        <tr><td>現在の天気の自動取得</td><td>おおよその位置座標</td><td>Open-Meteo</td><td>位置情報の許可をした場合のみ</td></tr>
+        <tr><td>歌詞の取得（サーバーにない場合）</td><td>曲名・アーティスト・アルバム名・曲の長さ</td><td>LRCLIB またはユーザーが設定した歌詞 API</td><td>サーバーに歌詞がなく、歌詞取得がオンの場合のみ</td></tr>
+        <tr><td>QR による端末移行</td><td>カメラ映像または選んだ画像 1 枚</td><td>端末内のみで処理</td><td>QR スキャン画面を開いた場合のみ。保存・送信しません</td></tr>
+      </table>
+      <p>各外部サービスの情報処理には、それぞれのプライバシーポリシーが適用されます。ユーザーが入力した AI キーとリクエスト内容が開発者へ渡ることはありません。</p>
+    </section>
+
+    <section class="card">
+      <h2>04 エラー診断（Sentry）と改善意見</h2>
+      <p>アプリの安定性向上のため、エラー報告サービス <strong>Sentry</strong>（sentry.io）へ自動送信される情報があります。この自動送信は初回起動画面の<strong>任意項目</strong>で、設定からいつでもオフにできます。オフにすると自動のエラー・応答なしレポートは送信されません。</p>
+      <ul>
+        <li><strong>送信項目</strong>: アプリのバージョン、OS・端末モデル、エラーメッセージ・スタックトレース、問題直前の操作記録（breadcrumb）、匿名ユーザー ID（「사용자」＋ランダム 8 桁の数字）</li>
+        <li><strong>収集しない項目</strong>: 氏名・メール・電話番号などの基本個人情報、パスワード、チャット内容、認証トークン・API キー、画面キャプチャ、パフォーマンス計測</li>
+        <li><strong>マスキング</strong>: 送信直前に API キー・パスワード・Authorization/Bearer ヘッダー・Subsonic トークンパラメーター（<code>p=</code>, <code>t=</code>, <code>s=</code>）を <code>[REDACTED]</code> に置き換えます</li>
+        <li><strong>改善意見</strong>: 設定の「改善点を送る」からユーザーが直接送信した文章と匿名 ID のみ送信されます。この手動送信は自動送信をオフにしていても動作します。</li>
+      </ul>
+      <p>送信の目的はエラー・応答なしの原因特定と品質改善であり、広告・販売・プロファイリングには使用しません。</p>
+    </section>
+
+    <section class="card">
+      <h2>05 権限と利用目的</h2>
+      <table>
+        <tr><th>権限</th><th>利用目的</th><th>必須か</th></tr>
+        <tr><td>カメラ（<code>CAMERA</code>）</td><td>QR コードで別端末にサーバー設定を移すときのスキャン専用。撮影物は保存・送信しません</td><td>任意（QR 移行時のみ）</td></tr>
+        <tr><td>位置情報</td><td>AI タブの現在の天気の自動取得。拒否しても地域を手動選択できます</td><td>任意</td></tr>
+        <tr><td>インターネット（<code>INTERNET</code>）</td><td>音楽サーバーのストリーミング・歌詞・天気・AI 通信</td><td>必須</td></tr>
+        <tr><td>バックグラウンド再生</td><td>画面がオフでも再生とメディア通知・ロック画面操作を維持</td><td>必須（再生時）</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>06 保管期間・削除方法</h2>
+      <ul>
+        <li><strong>端末内データ</strong>: アプリを削除するか、端末設定で保存領域を消去するとすべて削除されます。ログアウトするとサーバー接続情報が削除されます。</li>
+        <li><strong>エラー診断（Sentry）</strong>: エラー特定に必要な期間保管した後、Sentry の保持ポリシーに従って削除されます。削除をご希望の場合は下記の連絡先メールまでご連絡ください。</li>
+        <li><strong>外部サービス</strong>: Open-Meteo・LRCLIB・AI プロバイダーへ送信されたリクエストの保管は、各サービスのポリシーに従います。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>07 第三者提供・販売・広告</h2>
+      <p>開発者は収集した情報を販売・貸与したり、マーケティング目的で提供したりしません。本アプリには広告 SDK、行動分析 SDK、アフィリエイト追跡は含まれていません。</p>
+    </section>
+
+    <section class="card">
+      <h2>08 児童・セキュリティ・変更の告知</h2>
+      <p><strong>児童</strong>: 本アプリは 14 歳未満の児童を対象とせず、児童の個人情報を意図的に収集しません。</p>
+      <p><strong>セキュリティ</strong>: AI キーは端末の安全な保存領域に保管し、エラー・ログの送信前に機密情報をマスクします。外部の音楽サーバーへの接続には HTTPS を推奨します。</p>
+      <p><strong>変更の告知</strong>: 本方針を変更する場合は最上部の施行日を更新し、重要な変更はアプリ内でお知らせします。</p>
+    </section>
+
+    <section class="card">
+      <h2>09 お問い合わせ</h2>
+      <blockquote>プライバシーポリシー・データ削除・エラー診断に関するお問い合わせ: <a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a></blockquote>
+      <p>運営: SoriFork Music 開発者 · パッケージ名: <code>com.sorifork.music</code></p>
+    </section>
+
+    <footer class="foot">© 2026 SoriFork Music. 本文書はアプリに内蔵されたプライバシーポリシーです。</footer>
+  </div>
+
+  <div class="lang-zh">
+    <h1>隐私政策</h1>
+    <p class="meta">生效日期 2026-12-21 · 包名 com.sorifork.music · SoriFork Music</p>
+
+    <section class="card">
+      <h2>01 概览</h2>
+      <p>SoriFork Music（以下简称“本应用”）是一款连接<strong>您自行运营的音乐服务器</strong>（兼容 Navidrome · OpenSubsonic）来听音乐的私人音乐客户端。开发者不运营注册或账户服务器，<strong>不收集您的音乐文件、播放记录、密码、聊天内容或认证令牌</strong>。</p>
+      <ul>
+        <li>开发者收集的信息仅为<strong>应用错误诊断（崩溃日志·无响应信息）</strong>以及您直接发送的改进意见。</li>
+        <li>错误日志自动发送可在首次启动画面和设置中随时开启或关闭；关闭后仍可正常使用应用。</li>
+        <li>音乐服务器连接信息、AI API 密钥、歌词缓存和设置<strong>仅保存在设备本地</strong>。</li>
+        <li>应用<strong>不包含</strong>广告、分析（跟踪）SDK 或开发者提供的支付功能。</li>
+        <li>天气、AI、歌词等外部查询仅在您使用该功能或输入密钥时，由<strong>设备直接</strong>发送至相应服务。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>02 仅保存在设备上的信息</h2>
+      <p>以下信息保存在应用专用存储空间，不会发送给开发者。卸载应用或在设备设置中清除应用数据后，这些信息将一并删除。</p>
+      <table>
+        <tr><th>项目</th><th>用途</th><th>保存位置</th></tr>
+        <tr><td>音乐服务器地址·用户名·密码</td><td>连接您自己的服务器</td><td>设备应用专用文件 <code>server_config.json</code>（退出登录时删除）</td></tr>
+        <tr><td>Gemini · OpenAI 兼容 API 密钥</td><td>使用您自己的密钥（BYOK）调用 AI 功能</td><td>设备安全存储</td></tr>
+        <tr><td>歌词·翻译缓存、播放位置、设置</td><td>快速显示与保持设置</td><td>设备应用专用存储</td></tr>
+        <tr><td>错误环形日志、匿名用户 ID</td><td>排查原因·显示反馈作者（例：<code>사용자15787246</code>）</td><td>设备应用专用存储</td></tr>
+      </table>
+      <p>本应用仅连接您输入的服务器地址，其通信内容开发者无法查看。为支持本地服务器，也允许使用 <code>http://</code>；对外部服务器建议使用 <code>https://</code>。</p>
+    </section>
+
+    <section class="card">
+      <h2>03 仅在您开启时才会向外部发送的信息</h2>
+      <p>以下功能仅在您主动开启或输入信息时运行，应用会<strong>直接</strong>向相应服务发起请求，开发者没有中转服务器。</p>
+      <table>
+        <tr><th>功能</th><th>发送内容</th><th>接收方</th><th>条件</th></tr>
+        <tr><td>AI 推荐·对话式搜索（BYOK）</td><td>搜索语句、曲库信息（曲名·艺人·专辑）、您选择的图片</td><td>您选择的提供方（Google Gemini 或 OpenAI 兼容服务商）</td><td>仅在输入您自己的 API 密钥并运行 AI 功能时</td></tr>
+        <tr><td>自动获取当前天气</td><td>大致的坐标位置</td><td>Open-Meteo</td><td>仅在允许位置权限时</td></tr>
+        <tr><td>歌词查询（服务器没有时）</td><td>曲名·艺人·专辑名·时长</td><td>LRCLIB 或您设置的歌词 API</td><td>仅在服务器没有歌词且开启歌词查询时</td></tr>
+        <tr><td>QR 设备迁移</td><td>摄像头画面或您选择的 1 张图片</td><td>仅在设备内处理</td><td>仅在打开 QR 扫描画面时，不保存、不发送</td></tr>
+      </table>
+      <p>各外部服务的信息处理适用各自的服务隐私政策。您输入的 AI 密钥与请求内容不会传给开发者。</p>
+    </section>
+
+    <section class="card">
+      <h2>04 错误诊断（Sentry）与改进意见</h2>
+      <p>为提升应用稳定性，应用会自动向错误报告服务 <strong>Sentry</strong>（sentry.io）发送部分信息。此自动发送是首次启动画面中的<strong>可选项</strong>，可随时在设置中关闭。关闭后不会发送自动错误·无响应报告。</p>
+      <ul>
+        <li><strong>发送项目</strong>：应用版本、操作系统·设备型号、错误信息·堆栈跟踪、问题发生前的操作记录（breadcrumb）、匿名用户 ID（“사용자”加 8 位随机数字）</li>
+        <li><strong>不收集项目</strong>：姓名·邮箱·电话号码等基本个人信息、密码、聊天内容、认证令牌·API 密钥、屏幕截图、性能跟踪</li>
+        <li><strong>脱敏</strong>：发送前会将 API 密钥、密码、Authorization/Bearer 请求头、Subsonic 令牌参数（<code>p=</code>, <code>t=</code>, <code>s=</code>）替换为 <code>[REDACTED]</code></li>
+        <li><strong>改进意见</strong>：在设置的“发送改进建议”中，仅发送您直接输入的文字和匿名 ID。即使关闭自动发送，此手动发送仍可使用。</li>
+      </ul>
+      <p>发送目的仅为排查错误·无响应原因并改进质量，不会用于广告、出售或用户画像。</p>
+    </section>
+
+    <section class="card">
+      <h2>05 权限与用途</h2>
+      <table>
+        <tr><th>权限</th><th>用途</th><th>是否必需</th></tr>
+        <tr><td>相机（<code>CAMERA</code>）</td><td>通过 QR 码将服务器设置迁移到其他设备时仅用于扫描。不保存、不发送拍摄内容</td><td>可选（仅 QR 迁移时）</td></tr>
+        <tr><td>位置</td><td>AI 标签页自动获取当前天气。拒绝后仍可手动选择地区</td><td>可选</td></tr>
+        <tr><td>互联网（<code>INTERNET</code>）</td><td>音乐服务器串流·歌词·天气·AI 通信</td><td>必需</td></tr>
+        <tr><td>后台播放</td><td>屏幕关闭时仍保持播放与媒体通知·锁屏控制</td><td>必需（播放时）</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>06 保存期限·删除方式</h2>
+      <ul>
+        <li><strong>设备内数据</strong>：卸载应用或在设备设置中清除存储空间即可全部删除。退出登录会删除服务器连接信息。</li>
+        <li><strong>错误诊断（Sentry）</strong>：为排查错误所需期间保存后，按 Sentry 的保存政策删除。如需删除，请通过下方联系邮箱提出请求。</li>
+        <li><strong>外部服务</strong>：发送至 Open-Meteo·LRCLIB·AI 提供方的请求，按各服务的政策保存。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>07 第三方提供·出售·广告</h2>
+      <p>开发者不会出售、出租收集的信息，也不会用于营销目的提供。本应用不包含广告 SDK、行为分析 SDK 或联盟跟踪。</p>
+    </section>
+
+    <section class="card">
+      <h2>08 儿童·安全·变更通知</h2>
+      <p><strong>儿童</strong>：本应用不面向未满 14 岁的儿童，不会有意收集儿童的个人信息。</p>
+      <p><strong>安全</strong>：AI 密钥保存在设备安全存储中，错误·日志发送前会对敏感信息进行脱敏。连接外部音乐服务器建议使用 HTTPS。</p>
+      <p><strong>变更通知</strong>：如修改本政策，将更新页面顶部的生效日期，重大变更会在应用内通知。</p>
+    </section>
+
+    <section class="card">
+      <h2>09 联系我们</h2>
+      <blockquote>隐私政策·数据删除·错误诊断相关咨询：<a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a></blockquote>
+      <p>运营：SoriFork Music 开发者 · 包名：<code>com.sorifork.music</code></p>
+    </section>
+
+    <footer class="foot">© 2026 SoriFork Music. 本文档为应用内置的隐私政策。</footer>
+  </div>
 </main>
 
 <script>
   function setLang(lang) {
-    var isKo = lang !== 'en';
-    document.body.className = isKo ? 'ko' : 'en';
-    document.documentElement.lang = isKo ? 'ko' : 'en';
-    document.getElementById('btn-ko').setAttribute('aria-pressed', String(isKo));
-    document.getElementById('btn-en').setAttribute('aria-pressed', String(!isKo));
-    try { localStorage.setItem('pickle_privacy_lang', isKo ? 'ko' : 'en'); } catch (e) {}
+    var supported = ['ko', 'en', 'ja', 'zh'];
+    if (supported.indexOf(lang) < 0) lang = 'en';
+    document.body.className = lang;
+    document.documentElement.lang = lang;
+    for (var i = 0; i < supported.length; i++) {
+      var btn = document.getElementById('btn-' + supported[i]);
+      if (btn) btn.setAttribute('aria-pressed', String(supported[i] === lang));
+    }
+    try { localStorage.setItem('sorifork_privacy_lang', lang); } catch (e) {}
   }
   (function () {
     var saved = null;
-    try { saved = localStorage.getItem('pickle_privacy_lang'); } catch (e) {}
+    try { saved = localStorage.getItem('sorifork_privacy_lang'); } catch (e) {}
     if (!saved) {
       var nav = (navigator.language || 'ko').toLowerCase();
-      saved = nav.indexOf('ko') === 0 ? 'ko' : 'en';
+      saved = nav.indexOf('ko') === 0 ? 'ko'
+        : nav.indexOf('ja') === 0 ? 'ja'
+        : nav.indexOf('zh') === 0 ? 'zh' : 'en';
     }
     setLang(saved);
   })();
