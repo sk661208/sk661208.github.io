@@ -283,7 +283,7 @@
         광고를 도입하는 경우 제6장의 안내에 따라 시행 전에 본 방침을 갱신합니다.</li>
       <li><strong>오류 로그·개선사항(선택):</strong> 앱 오류·비정상 종료 진단을 위해 Sentry 기반 오류 로그를
         전송하는 기능이 있으며, <strong>이용자가 첫 실행 또는 설정에서 직접 동의(체크)한 경우에만</strong> 전송합니다(기본값 해제).
-        세션 추적(<code>autoSessionTracking</code>)과 기본 개인정보 전송(<code>sendDefaultPii</code>)을 끄고 전송 전 민감정보를 마스킹해
+        세션 추적(<code>enableAutoSessionTracking</code> (구 표기 <code>autoSessionTracking</code>))과 기본 개인정보 전송(<code>sendDefaultPii</code>)을 끄고 전송 전 민감정보를 마스킹해
         기기·설치 ID는 수집하지 않습니다. <strong>개선사항 보내기</strong>는 이용자가 직접 내용을 입력해 전송 버튼을 누른 경우에만 전송됩니다.</li>
       <li><strong>최소 권한:</strong> 사진은 Android Photo Picker, 파일은 SAF(Storage Access Framework)로
         사용자가 직접 고른 항목만 접근합니다. 갤러리·저장소 전체를 스캔하지 않으며, 1차 <code>store</code> APK는
@@ -338,7 +338,7 @@
           <tr>
             <td><strong>신고·차단</strong></td>
             <td>신고자·대상 표시 이름, 사유(<code>spam</code>/<code>abuse</code>/<code>illegal</code>/<code>other</code>),
-              메모(최대 1,000자), 상태(<code>pending</code>/<code>reviewing</code>/<code>resolved</code>/<code>dismissed</code>),
+              메모(앱 입력 기준 최대 500자), 상태(<code>pending</code>/<code>reviewing</code>/<code>resolved</code>/<code>dismissed</code>),
               방·메시지 ID, 시각; 차단한 상대 표시 이름</td>
             <td>선택한 서버 <code>chat.db</code>의 <code>reports</code>, <code>blocked_users</code></td>
             <td>UGC 신고 검토·차단 필터</td>
@@ -367,7 +367,7 @@
             <td><strong>진단·오류 로그</strong> (선택)</td>
             <td>앱 오류·비정상 종료(ANR) 진단 정보(오류 메시지·스택 트레이스, 앱·OS·기기 모델 등 일반 진단 항목).
               토큰·쿠키·비밀번호·채팅 내용·URL 쿼리는 전송 전 제거(마스킹)되며,
-              <code>autoSessionTracking</code>·<code>sendDefaultPii</code> 비활성화로 기기·설치 ID는 수집하지 않음(성능 추적 <code>tracesSampleRate=0.0</code>)</td>
+              <code>enableAutoSessionTracking</code> (구 표기 <code>autoSessionTracking</code>)·<code>sendDefaultPii</code> 비활성화로 기기·설치 ID는 수집하지 않음(성능 추적 <code>tracesSampleRate=0.0</code>)</td>
             <td>Sentry(Functional Software, Inc., 미국) 오류 수집 서버로 전송</td>
             <td>앱 안정성·오류 개선. 첫 실행·설정의 “[선택] 오류 로그 자동 전송에 동의합니다”에 직접 동의한 경우에만 전송(기본값 해제). 체크 해제 시 이후 전송 차단</td>
           </tr>
@@ -526,7 +526,7 @@
           <tr>
             <td><strong>오류 로그 자동 전송(Sentry 앱 SDK)</strong></td>
             <td>앱 오류·비정상 종료(ANR) 진단 정보(오류 메시지·스택 트레이스, 앱·OS 버전 등). 전송 전 토큰·쿠키·비밀번호·채팅 내용·URL 쿼리 마스킹,
-              세션 추적(<code>autoSessionTracking</code>)·기본 개인정보 전송(<code>sendDefaultPii</code>) 비활성화로 기기·설치 ID 미수집,
+              세션 추적(<code>enableAutoSessionTracking</code> (구 표기 <code>autoSessionTracking</code>))·기본 개인정보 전송(<code>sendDefaultPii</code>) 비활성화로 기기·설치 ID 미수집,
               성능 추적(<code>tracesSampleRate=0.0</code>) 미사용</td>
             <td>Sentry (Functional Software, Inc., 미국)</td>
             <td>이용자가 “[선택] 오류 로그 자동 전송에 동의합니다”에 직접 동의한 경우에만(기본값 해제). 체크 해제 시 전송 차단</td>
