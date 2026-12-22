@@ -248,21 +248,23 @@
       </div>
     </dl>
     <div class="callout">
-      <p><strong>핵심 요약:</strong> 앱 안에서는 로그아웃(세션·토큰 삭제), 프로필 사진 삭제, 알림(푸시 구독) 해제,
-        방 나가기, 기기 앱 데이터 삭제로 내 정보를 정리할 수 있습니다. 서버가 지원하는 경우 로그인한 계정에서
-        <strong>인앱 계정 삭제 API</strong>(<code>POST /api/me/delete</code>·<code>DELETE /api/me</code>)로 계정과 데이터를 바로 삭제할 수 있고,
-        서버에 저장된 계정 자체의 삭제는 해당 서버 운영자가 처리하며, 앱에 접근할 수 없을 때는 문의 이메일
-        <a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a>로 아이디와 요청 내용을 보내 주세요.
-        접수 내용은 영업일 기준 7일 이내에 확인해 회신합니다.</p>
+      <p><strong>핵심 요약 — 삭제 순서:</strong> ① <strong>앱 안에서:</strong> 설정 → <strong>회원 탈퇴</strong>에서 현재 비밀번호를 확인하고
+        계정과 종속 데이터를 바로 삭제할 수 있습니다(<strong>인앱 계정 삭제 API</strong>
+        <code>POST /api/me/delete</code>·<code>DELETE /api/me</code>). 로그아웃·프로필 사진 삭제·알림(푸시 구독) 해제·방 나가기·기기 앱 데이터 삭제도
+        앱 안에서 바로 할 수 있습니다.
+        ② <strong>앱에 접근할 수 없을 때:</strong> 문의 이메일 <a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a>로 아이디와 요청 내용을
+        보내 주세요(접수 내용은 영업일 기준 7일 이내에 확인해 회신).
+        ③ <strong>삭제·보존 범위:</strong> 계정·프로필 사진·내가 올린 첨부·반응·읽음·투표는 삭제되고, 내가 보낸 메시지·신고·투표의 작성자 표시는
+        <code>탈퇴한 사용자</code>로 익명화됩니다(아래 04·05 참고). 다른 사람이 운영하는 서버에 가입한 경우에는 그 서버 운영자가 처리합니다.</p>
     </div>
   </section>
 
   <nav class="toc" aria-label="목차">
     <h2>목차</h2>
     <ol>
-      <li><a href="#sec-1">삭제 요청 전에 알아두세요</a></li>
       <li><a href="#sec-2">앱 안에서 삭제하는 방법</a></li>
       <li><a href="#sec-3">앱에 접근할 수 없을 때 — 웹·이메일 요청</a></li>
+      <li><a href="#sec-1">삭제 요청 전에 알아두세요</a></li>
       <li><a href="#sec-4">삭제되는 데이터 범위</a></li>
       <li><a href="#sec-5">보존되는 정보(예외)</a></li>
       <li><a href="#sec-6">처리 기한과 결과 안내</a></li>
@@ -270,33 +272,15 @@
     </ol>
   </nav>
 
-  <section id="sec-1" class="card">
-    <h2><span class="num">01</span> 삭제 요청 전에 알아두세요</h2>
-    <ul>
-      <li><strong>보관 주체:</strong> 포근톡은 자체 호스팅 채팅 앱입니다. 계정·프로필·메시지·첨부·푸시 구독 등
-        모든 데이터는 이용자가 선택한 서버의 <code>DATA_DIR</code>(<code>chat.db</code>, <code>uploads/</code>,
-        <code>vapid.json</code>)과 기기에만 저장되며, <strong>각 서버 운영자가 데이터를 보관</strong>합니다.</li>
-      <li><strong>앱 제작자의 역할:</strong> 포근톡 앱 제작자는 별도의 중앙 계정 서버·메시지 서버를 운영하지 않으며,
-        개별 운영 서버의 대화·운영 데이터에 접근하지 않습니다. 따라서 앱 제작자가 다른 서버의 데이터를 대신 삭제할 수는 없고,
-        접수한 요청 내용을 확인해 해당 서버의 삭제 절차를 안내합니다.</li>
-      <li><strong>내가 서버 운영자인 경우:</strong> 본인이 직접 서버를 운영한다면 아래 02의 서버 관리자 절차로
-        즉시 계정과 데이터를 삭제할 수 있습니다.</li>
-      <li><strong>다른 사람이 운영하는 서버에 가입한 경우:</strong> 그 서버 운영자에게 삭제를 요청해야 합니다.
-        요청 방법을 모르면 문의 이메일로 알려 주세요.</li>
-      <li><strong>되돌릴 수 없음:</strong> 계정과 데이터를 삭제하면 복구할 수 없습니다. 필요한 대화·첨부·백업은
-        삭제 전에 미리 보관해 주세요.</li>
-    </ul>
-  </section>
-
   <section id="sec-2" class="card">
-    <h2><span class="num">02</span> 앱 안에서 삭제하는 방법</h2>
-    <p>앱에서 바로 정리할 수 있는 항목과, 서버에 저장된 계정·데이터를 삭제하는 방법은 다음과 같습니다.
-      포근톡 서버는 로그인한 계정이 스스로 계정과 데이터를 삭제하는 <strong>인앱 계정 삭제 API</strong>
-      (<code>POST /api/me/delete</code>·<code>DELETE /api/me</code>)를 제공합니다. 앱 화면의 ‘회원 탈퇴’ 버튼은 이 API에 연결해 추가할 수 있으며,
-      지금은 아래 API·서버 관리자 절차·03의 요청 절차로 삭제할 수 있습니다.</p>
+    <h2><span class="num">01</span> 앱 안에서 삭제하는 방법</h2>
+    <p>가장 빠른 방법은 앱 안에서 <strong>설정 → 회원 탈퇴</strong>를 이용하는 것입니다. 현재 비밀번호를 입력하고 삭제 안내를 확인한 뒤 탈퇴하면
+      <strong>인앱 계정 삭제 API</strong>(<code>POST /api/me/delete</code>·<code>DELETE /api/me</code>)가 호출되어 계정과 종속 데이터가 즉시 삭제됩니다.
+      아래에서 앱 화면에서 바로 정리할 수 있는 항목과 API 계약, 서버 관리자 절차를 안내합니다.</p>
     <ol>
-      <li><strong>계정·데이터 삭제(인앱 API):</strong> 로그인한 상태에서 <code>POST /api/me/delete</code> 또는
-        <code>DELETE /api/me</code>로 계정과 종속 데이터를 즉시 삭제할 수 있습니다. 본문(JSON)에는
+      <li><strong>계정·데이터 삭제(앱 설정 → 회원 탈퇴 · 인앱 API):</strong> 앱에서는 <strong>설정 → 회원 탈퇴</strong>에서
+        현재 비밀번호를 입력하고 삭제 확인을 체크한 뒤 탈퇴하면 됩니다. API를 직접 호출할 때는 로그인한 상태에서
+        <code>POST /api/me/delete</code> 또는 <code>DELETE /api/me</code>로 계정과 종속 데이터를 즉시 삭제할 수 있습니다. 본문(JSON)에는
         <code>{"confirm": true, "password": "&lt;현재 비밀번호&gt;"}</code>를 보냅니다.
         비밀번호가 없는 AI 입장 계정은 <code>confirm</code>만 보내면 됩니다. 확인은 쿼리 <code>?confirm=true</code>로도 가능하며,
         앱·API 클라이언트는 세션 쿠키(<code>pt_session</code>) 또는 <code>X-Session-Token</code> 헤더로 인증합니다.
@@ -337,7 +321,7 @@
   </section>
 
   <section id="sec-3" class="card">
-    <h2><span class="num">03</span> 앱에 접근할 수 없을 때 — 웹·이메일로 요청</h2>
+    <h2><span class="num">02</span> 앱에 접근할 수 없을 때 — 웹·이메일로 요청</h2>
     <p>앱을 설치할 수 없거나 로그인이 되지 않는 등 앱에 접근할 수 없을 때는 이 페이지의 안내에 따라
       문의 이메일로 계정·데이터 삭제를 요청할 수 있습니다.</p>
     <ol>
@@ -361,6 +345,24 @@
       <p><strong>주의:</strong> 포근톡 앱 제작자는 개별 운영 서버의 데이터에 접근할 수 없으므로,
         다른 사람의 서버에 저장된 계정·메시지를 대신 삭제할 수 없습니다. 이 경우 해당 서버 운영자가 처리합니다.</p>
     </div>
+  </section>
+
+  <section id="sec-1" class="card">
+    <h2><span class="num">03</span> 삭제 요청 전에 알아두세요</h2>
+    <ul>
+      <li><strong>보관 주체:</strong> 포근톡은 자체 호스팅 채팅 앱입니다. 계정·프로필·메시지·첨부·푸시 구독 등
+        모든 데이터는 이용자가 선택한 서버의 <code>DATA_DIR</code>(<code>chat.db</code>, <code>uploads/</code>,
+        <code>vapid.json</code>)과 기기에만 저장되며, <strong>각 서버 운영자가 데이터를 보관</strong>합니다.</li>
+      <li><strong>앱 제작자의 역할:</strong> 포근톡 앱 제작자는 별도의 중앙 계정 서버·메시지 서버를 운영하지 않으며,
+        개별 운영 서버의 대화·운영 데이터에 접근하지 않습니다. 따라서 앱 제작자가 다른 서버의 데이터를 대신 삭제할 수는 없고,
+        접수한 요청 내용을 확인해 해당 서버의 삭제 절차를 안내합니다.</li>
+      <li><strong>내가 서버 운영자인 경우:</strong> 본인이 직접 서버를 운영한다면 아래 01의 서버 관리자 절차로
+        즉시 계정과 데이터를 삭제할 수 있습니다.</li>
+      <li><strong>다른 사람이 운영하는 서버에 가입한 경우:</strong> 그 서버 운영자에게 삭제를 요청해야 합니다.
+        요청 방법을 모르면 문의 이메일로 알려 주세요.</li>
+      <li><strong>되돌릴 수 없음:</strong> 계정과 데이터를 삭제하면 복구할 수 없습니다. 필요한 대화·첨부·백업은
+        삭제 전에 미리 보관해 주세요.</li>
+    </ul>
   </section>
 
   <section id="sec-4" class="card">
