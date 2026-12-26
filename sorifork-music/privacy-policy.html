@@ -35,11 +35,11 @@
   }
   .top-inner {
     max-width: 920px; margin: 0 auto; padding: 12px 20px;
-    display: flex; align-items: center; gap: 12px;
+    display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
   }
   .brand { font-weight: 800; letter-spacing: -.02em; }
   .brand small { color: var(--gold); font-weight: 600; }
-  .toggle { margin-left: auto; display: inline-flex; border: 1px solid var(--plum-outline);
+  .toggle { margin-left: auto; display: inline-flex; flex-wrap: wrap; border: 1px solid var(--plum-outline);
     border-radius: 999px; overflow: hidden; background: var(--plum-surface); }
   .toggle button {
     appearance: none; border: 0; background: transparent; color: var(--text-2);
@@ -84,13 +84,13 @@
     font-size: 14px;
   }
   footer.foot { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--plum-outline); color: var(--text-3); font-size: 13px; }
-  body.ko .lang-en, body.ko .lang-ja, body.ko .lang-zh,
-  body.en .lang-ko, body.en .lang-ja, body.en .lang-zh,
-  body.ja .lang-ko, body.ja .lang-en, body.ja .lang-zh,
-  body.zh .lang-ko, body.zh .lang-en, body.zh .lang-ja { display: none; }
+  body:not(.ko) .lang-ko, body:not(.en) .lang-en, body:not(.ja) .lang-ja,
+  body:not(.zh) .lang-zh, body:not(.zh-tw) .lang-zh-tw, body:not(.de) .lang-de,
+  body:not(.fr) .lang-fr, body:not(.es) .lang-es { display: none; }
   @media (max-width: 560px) {
     section.card { padding: 16px 14px 4px; border-radius: 16px; }
     main { padding: 16px 12px 48px; }
+    .toggle button { padding: 6px 10px; font-size: 12px; }
   }
 </style>
 </head>
@@ -103,6 +103,10 @@
       <button type="button" id="btn-en" aria-pressed="false" onclick="setLang('en')">English</button>
       <button type="button" id="btn-ja" aria-pressed="false" onclick="setLang('ja')">日本語</button>
       <button type="button" id="btn-zh" aria-pressed="false" onclick="setLang('zh')">中文</button>
+      <button type="button" id="btn-zh-tw" aria-pressed="false" onclick="setLang('zh-tw')">繁體中文</button>
+      <button type="button" id="btn-de" aria-pressed="false" onclick="setLang('de')">Deutsch</button>
+      <button type="button" id="btn-fr" aria-pressed="false" onclick="setLang('fr')">Français</button>
+      <button type="button" id="btn-es" aria-pressed="false" onclick="setLang('es')">Español</button>
     </div>
   </div>
 </header>
@@ -110,17 +114,20 @@
 <main>
   <div class="lang-ko">
     <h1>개인정보처리방침</h1>
-    <p class="meta">시행일 2026-12-21 · 패키지 com.sorifork.music · 소리포크 뮤직(SoriFork Music)</p>
+    <p class="meta">시행일 2026-12-21 · 개정 2026-12-26 · 패키지 com.sorifork.music · 소리포크 뮤직(SoriFork Music)</p>
+    <!-- 초안(2026-12-26): 광고(Google AdMob)·인앱 결제(Google Play Billing) 반영. Release AAB 병합 매니페스트·동의 전 네트워크 요청·EEA UMP 실기기·Google Play Data Safety 최종 확정 후 문구를 확정한다. -->
 
     <section class="card">
       <h2>01 한눈에 보기</h2>
       <p>소리포크 뮤직(이하 “앱”)은 <strong>사용자가 직접 운영하는 음악 서버</strong>(Navidrome · OpenSubsonic 호환)에 연결해 음악을 듣는 개인용 뮤직 클라이언트입니다. 운영자는 회원가입·계정 서버를 운영하지 않으며, 사용자의 음원·재생 기록·<strong>비밀번호·채팅 내용·인증 토큰을 수집하지 않습니다</strong>.</p>
       <ul>
-        <li>운영자가 수집하는 정보는 <strong>앱 오류 진단(충돌 로그·응답 없음 정보)</strong>과 사용자가 직접 보낸 개선 의견뿐입니다.</li>
+        <li>운영자가 직접 수집·보관하는 정보는 <strong>앱 오류 진단(충돌 로그·응답 없음 정보)</strong>과 사용자가 직접 보낸 개선 의견뿐입니다.</li>
         <li>오류 로그 자동 전송은 첫 실행 화면과 설정에서 언제든 켜고 끌 수 있으며, 꺼도 앱을 그대로 사용할 수 있습니다.</li>
         <li>음악 서버 접속 정보, AI API 키, 가사 캐시, 설정은 <strong>기기 안에만</strong> 저장됩니다.</li>
-        <li>광고·분석(트래킹) SDK·자체 결제는 <strong>포함되지 않습니다</strong>.</li>
+        <li>무료 등급에서는 <strong>Google AdMob 광고</strong>가 표시될 수 있으며, 광고 동의는 Google UMP(User Messaging Platform) SDK로 처리합니다. 운영자가 직접 만든 분석(트래킹) SDK는 없습니다.</li>
+        <li>Pro(일회성 인앱 결제 <code>sorifork_pro_lifetime</code>)의 결제는 <strong>Google Play</strong>가 처리하며, 앱은 카드·계좌 등 결제 수단 정보를 수집·보관하지 않습니다.</li>
         <li>날씨·AI·가사 등 외부 조회는 사용자가 기능을 쓰거나 키를 넣은 경우에만 <strong>기기에서 해당 서비스로 직접</strong> 전송됩니다.</li>
+        <li>선택 기능인 <strong>AudioMuse-AI 연동</strong>은 사용자가 직접 설치·운영하는 별도의 무료 오픈소스(비제휴) 서버에 앱이 독립 HTTP API로 직접 연결하는 방식이며, 앱에는 AudioMuse-AI 본체·SDK·코드·분석 모델·컨테이너를 포함하지 않습니다. 연결하지 않아도 재생·검색·가사 등 앱의 기본 기능은 그대로 동작합니다.</li>
       </ul>
     </section>
 
@@ -133,6 +140,8 @@
         <tr><td>Gemini · OpenAI 호환 API 키</td><td>사용자 본인 키(BYOK)로 AI 기능 호출</td><td>기기 보안 저장소</td></tr>
         <tr><td>가사·번역 캐시, 재생 위치, 설정</td><td>빠른 표시와 설정 유지</td><td>기기 앱 전용 저장소</td></tr>
         <tr><td>오류 링버퍼 로그, 익명 사용자 ID</td><td>원인 파악·피드백 작성자 표시(예: <code>사용자15787246</code>)</td><td>기기 앱 전용 저장소</td></tr>
+        <tr><td>Pro 권한·체험 시작 시각·광고 표시/시청 진행 상태, UMP 동의 상태</td><td>Pro 기능 유지, 무료 등급 광고 횟수 제한</td><td>기기 보안 저장소(<code>pickle_music.entitlement.state.v1</code>) · Google UMP SDK의 기기 내 동의 정보</td></tr>
+        <tr><td>AudioMuse-AI 서버 주소·설정, API 토큰</td><td>사용자가 직접 설치한 AudioMuse-AI 서버 연결(음향 유사곡)</td><td>서버 주소·설정은 기기 앱 전용 저장소, API 토큰은 기기 보안 저장소. 설정 → AudioMuse-AI의 ‘연결 해제 (토큰 삭제)’를 누르면 기기 보안 저장소의 토큰 삭제를 시도하고 사용을 끔. 기기 보안 저장소 오류로 삭제에 실패하면 토큰이 기기에 잔류할 수 있으며, 이 경우 ‘연결 해제’를 다시 시도하거나 기기 설정의 앱 데이터 삭제·앱 삭제로 정리할 수 있음</td></tr>
       </table>
       <p>앱은 사용자가 입력한 서버 주소로만 접속하며, 그 통신 내용은 운영자가 볼 수 없습니다. 로컬 서버를 위해 <code>http://</code>도 허용되며 외부 서버에는 <code>https://</code>를 권장합니다.</p>
     </section>
@@ -146,8 +155,10 @@
         <tr><td>현재 날씨 자동 조회</td><td>대략적 위치 좌표(위도·경도)</td><td>Open-Meteo</td><td>위치 권한을 허용한 경우에만</td></tr>
         <tr><td>가사 조회(서버에 없을 때)</td><td>곡명·아티스트·앨범명·곡 길이</td><td>LRCLIB 또는 사용자가 설정한 가사 API</td><td>서버에 가사가 없고 가사 조회가 켜져 있을 때만</td></tr>
         <tr><td>QR 기기 이전</td><td>카메라 영상 또는 고른 이미지 1장</td><td>기기 안에서만 처리</td><td>QR 스캔 화면을 열었을 때만. 저장·전송하지 않음</td></tr>
+        <tr><td>AudioMuse-AI 음향 유사곡(음향 믹스)</td><td>기준 곡의 서버 항목 ID(<code>item_id</code>), 유사곡 조회 파라미터(개수·서버 이름·무드 등), <code>Authorization: Bearer</code> API 토큰</td><td>사용자가 직접 설치·지정한 본인 AudioMuse-AI 서버</td><td>설정 → AudioMuse-AI에서 서버 주소와 API 토큰을 입력하고 사용을 켰을 때만. 단, 사용자가 직접 ‘연결 테스트’를 누르면 꺼진 상태에서도 서버 연결 확인을 위해 <code>health</code>(인증 없음)·<code>version</code>·<code>active_tasks</code>(인증) 상태 조회를 요청함(<code>item_id</code>·유사곡 조회 파라미터는 보내지 않음)</td></tr>
       </table>
       <p>각 외부 서비스의 정보 처리에는 해당 서비스의 개인정보 처리방침이 적용됩니다. 사용자가 입력한 AI 키와 요청 내용은 운영자에게 전달되지 않습니다.</p>
+      <p><strong>AudioMuse-AI</strong>는 별도의 무료 오픈소스 프로젝트(비제휴)이며 소리포크 뮤직과 공식 제휴 관계가 아닙니다. 앱은 AudioMuse-AI 본체·SDK·코드·분석 모델·컨테이너를 APK에 포함하거나 수정·배포하지 않고, 사용자가 지정한 본인 서버 주소로만 직접 전송하며 개발자 서버를 경유하지 않습니다. API 키·토큰, 청취 기록, 음원 원본은 개발자·Sentry·광고로 전송하지 않습니다. 설정 → AudioMuse-AI의 ‘연결 해제 (토큰 삭제)’를 누르면 기기에 저장된 API 토큰 삭제를 시도하고 사용을 꺼 요청을 멈출 수 있으며(기기 보안 저장소 오류로 삭제에 실패하면 토큰이 잔류할 수 있어 ‘연결 해제’ 재시도나 앱 데이터 삭제·앱 삭제로 정리), 유사곡 세션 캐시는 메모리에만 있어 앱을 닫으면 사라지고 저장된 설정은 앱 데이터 삭제나 앱 삭제로 지워집니다.</p>
     </section>
 
     <section class="card">
@@ -168,7 +179,9 @@
         <tr><th>권한</th><th>사용 목적</th><th>필수 여부</th></tr>
         <tr><td>카메라 (<code>CAMERA</code>)</td><td>QR 코드로 다른 기기에 서버 설정을 옮길 때 스캔 전용. 촬영물은 저장·전송하지 않음</td><td>선택(QR 이전 시에만)</td></tr>
         <tr><td>위치</td><td>AI 탭의 현재 날씨 자동 조회. 거부해도 지역 수동 선택으로 사용 가능</td><td>선택</td></tr>
-        <tr><td>인터넷 (<code>INTERNET</code>)</td><td>음악 서버 스트리밍·가사·날씨·AI 통신</td><td>필수</td></tr>
+        <tr><td>인터넷 (<code>INTERNET</code>)</td><td>음악 서버 스트리밍·가사·날씨·AI 통신, 광고·스토어 결제 통신</td><td>필수</td></tr>
+        <tr><td>광고 ID (<code>com.google.android.gms.permission.AD_ID</code>)</td><td>Google Mobile Ads SDK의 광고 제공·빈도 제한·효과 측정·부정 방지. Android 설정에서 광고 ID를 재설정·삭제할 수 있음</td><td>광고 표시 시(무료 등급)</td></tr>
+        <tr><td>인앱 결제 (<code>com.android.vending.BILLING</code>)</td><td>Google Play에서 Pro 일회성 상품(<code>sorifork_pro_lifetime</code>) 구매·복원</td><td>선택(Pro 구매 시)</td></tr>
         <tr><td>백그라운드 재생</td><td>화면이 꺼져도 음악 재생과 미디어 알림·잠금화면 컨트롤 유지</td><td>필수(재생 시)</td></tr>
       </table>
     </section>
@@ -179,12 +192,36 @@
         <li><strong>기기 내 데이터</strong>: 앱을 삭제하거나 기기 설정에서 저장공간을 비우면 모두 삭제됩니다. 로그아웃하면 서버 접속 정보가 삭제됩니다.</li>
         <li><strong>오류 진단(Sentry)</strong>: 오류 파악에 필요한 기간 동안 보관 후 Sentry 보관 정책에 따라 삭제됩니다. 삭제를 원하시면 아래 문의 이메일로 요청해 주세요.</li>
         <li><strong>외부 서비스</strong>: Open-Meteo·LRCLIB·AI 제공자에게 전송된 요청의 보관은 각 서비스 정책을 따릅니다.</li>
+        <li><strong>광고·결제</strong>: 광고 노출·상호작용 정보는 Google이 자체 정책에 따라 처리·보관합니다. Google Play 구매 내역은 Google Play 계정에 보관되며, 앱은 Pro 권한 상태만 기기에 저장합니다. 앱을 삭제하거나 앱 데이터를 지우면 기기의 권한 상태가 삭제되고, ‘구매 복원’으로 Play 계정의 구매를 다시 확인할 수 있습니다.</li>
       </ul>
     </section>
 
     <section class="card">
-      <h2>07 제3자 제공·판매·광고</h2>
-      <p>운영자는 수집한 정보를 판매·대여하거나 마케팅 목적으로 제공하지 않습니다. 앱에는 광고 SDK, 행태 분석 SDK, 제휴 추적이 포함되어 있지 않습니다.</p>
+      <h2>07 제3자 제공·판매·광고·인앱 결제</h2>
+      <p>운영자는 수집한 정보를 판매·대여하거나 마케팅 목적으로 제공하지 않으며, 운영자가 직접 만든 행태 분석 SDK나 제휴 추적은 없습니다. 다만 아래 제3자 SDK가 포함되어 있습니다.</p>
+      <table>
+        <tr><th>구분</th><th>제3자</th><th>처리 정보</th><th>목적·조건</th></tr>
+        <tr><td>광고</td><td>Google AdMob (Google Mobile Ads SDK)</td><td>IP 주소(대략적 위치 추정 가능), 앱 실행·탭·동영상 시청 등 앱 상호작용, 진단 정보(비정상 종료 로그·앱 실행 시간·멈춤 빈도·에너지 사용량 등), Android 광고 ID·앱 세트 ID</td><td>광고 제공·빈도 제한·효과 측정·분석·부정 방지. 무료 등급에서 광고를 요청할 때</td></tr>
+        <tr><td>광고 동의</td><td>Google UMP SDK</td><td>동의 상태, 동의 정보 갱신 과정에서 처리되는 기기·앱 정보</td><td>동의 폼·개인정보 옵션 제공. 동의 정보 갱신은 앱 시작 시 처리될 수 있고, 동의 폼·개인정보 옵션 타일은 지역(EEA·영국·스위스 등) 및 SDK 상태에 따라 표시됨</td></tr>
+        <tr><td>인앱 결제</td><td>Google Play Billing</td><td>상품 ID(<code>sorifork_pro_lifetime</code>), 구매 상태·구매 확인 정보</td><td>Pro 일회성 구매·복원. 사용자가 구매하거나 ‘구매 복원’을 실행할 때, Pro 가격을 조회할 때, 앱 시작·복귀 시 <code>purchaseStream</code> 자동 구독으로 미완료 거래·Pro 권한을 자동 확인할 때</td></tr>
+      </table>
+      <h3>광고(Google AdMob·UMP)</h3>
+      <p>무료 등급에서는 <strong>Google Mobile Ads SDK(AdMob)</strong>로 전면 광고(UTC 기준 하루 1회)와 사용자가 선택한 보상형 광고(네트워크 기능 1개 24시간 해제)가 표시될 수 있습니다. 14일 무료 체험 중이거나 Pro인 경우에는 광고를 요청하지 않습니다.</p>
+      <ul>
+        <li>Google Mobile Ads SDK가 자동으로 처리할 수 있는 정보는 IP 주소, 앱 상호작용 기록, 진단 정보, 기기·계정 식별자(광고 ID·앱 세트 ID 등)이며, 전송 구간은 TLS로 암호화됩니다.</li>
+        <li>사용 목적은 맞춤·비맞춤 광고 제공, 광고 빈도 제한, 광고 효과 측정, 분석, 사기·악용 방지입니다.</li>
+        <li>Android 설정에서 광고 ID를 재설정하거나 삭제할 수 있습니다.</li>
+        <li>광고에 사용되는 개인정보 동의는 Google <strong>UMP(User Messaging Platform) SDK</strong>로 처리합니다. 앱은 시작 시 동의 정보 갱신(<code>requestConsentInfoUpdate</code>)을 요청할 수 있고, 이 과정에서 기기·앱 정보가 Google로 전송될 수 있습니다. 동의 폼과 개인정보 옵션 타일은 지역(EEA·영국·스위스 등) 및 SDK 상태에 따라 표시되며, 동의가 필요한 지역에서는 광고가 필요할 때 동의 폼이 표시되고 선택에 따라 광고 요청 여부가 결정됩니다.</li>
+        <li>동의는 설정 → <strong>정보</strong> → <strong>개인정보 · 오류 로그</strong>의 <strong>광고 개인정보 옵션</strong>(<code>settings-ad-privacy-options</code>)에서 언제든 다시 열람·변경·철회할 수 있습니다(이 항목은 동의가 필요한 지역 및 SDK 상태에서 표시됩니다).</li>
+      </ul>
+      <h3>인앱 결제(Google Play Billing)</h3>
+      <ul>
+        <li>Pro 상품 <code>sorifork_pro_lifetime</code>은 일회성(비소모성) 상품이며 결제·환불·영수증 처리는 <strong>Google Play</strong>가 담당합니다. 앱은 카드 번호·계좌 등 결제 수단 정보를 수집·저장하지 않고 별도 결제 서버도 운영하지 않습니다.</li>
+        <li>앱은 스토어 가격 조회(<code>queryProProduct</code>), 구매 결과 확인·승인(ACK), 구매 복원을 위해 상품 ID·구매 상태 등 구매 정보를 Google Play SDK와 주고받습니다. 또한 앱 시작·복귀 시 <code>purchaseStream</code>을 자동으로 구독하고 아직 승인되지 않은 거래를 다시 회수해 Pro 권한을 자동 확인합니다(새 결제를 일으키지 않으며, 이미 진행된 구매의 결과·권한만 반영). 이 정보는 운영자 서버로 전송하지 않고 구매 확인에만 사용하며, 구매 토큰 등 구매 확인 정보는 별도로 저장하지 않습니다.</li>
+        <li>Pro 활성 여부, 체험 시작 시각, 광고 표시·시청 진행 상태는 기기 보안 저장소에만 저장됩니다.</li>
+      </ul>
+      <p>제3자 처리에 대한 자세한 내용은 <a href="https://policies.google.com/privacy?hl=ko">Google 개인정보처리방침</a>, <a href="https://policies.google.com/technologies/partner-sites?hl=ko">Google이 Google 서비스를 사용하는 앱의 정보를 사용하는 방법</a>, <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Mobile Ads SDK 데이터 공개 안내</a>를 참고하세요.</p>
+      <p><strong>AudioMuse-AI</strong>는 별도의 무료 오픈소스(비제휴)이며, Pro는 소리포크 클라이언트 기능 결제입니다. 소리포크 Pro(일회성) 결제는 광고 제거·멀티 저장소·고급 UI/테마·자동화 등 소리포크 클라이언트 고유 기능에만 적용되며, AudioMuse-AI 기본 연결과 유사곡 재생은 무료로 유지됩니다. AudioMuse-AI 요청은 사용자가 지정한 본인 서버로만 직접 전송되며 개발자 서버에서 수집하지 않습니다.</p>
     </section>
 
     <section class="card">
@@ -205,17 +242,20 @@
 
   <div class="lang-en">
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective 2026-12-21 · Package com.sorifork.music · SoriFork Music</p>
+    <p class="meta">Effective 2026-12-21 · Revised 2026-12-26 · Package com.sorifork.music · SoriFork Music</p>
+    <!-- Draft (2026-12-26): reflects ads (Google AdMob) and in-app purchases (Google Play Billing). Wording is subject to confirmation after the Release AAB merged manifest, pre-consent network check, EEA UMP device test, and final Google Play Data Safety. -->
 
     <section class="card">
       <h2>01 At a Glance</h2>
       <p>SoriFork Music (the “App”) is a personal music client that connects to <strong>a music server you operate yourself</strong> (Navidrome / OpenSubsonic compatible). The developer does not run any sign-up or account server, and does <strong>not collect your music files, listening history, passwords, chat content, or authentication tokens</strong>.</p>
       <ul>
-        <li>The only information the developer collects is <strong>app error diagnostics (crash logs and not-responding information)</strong> and feedback you send directly.</li>
+        <li>The only information the developer collects and keeps is <strong>app error diagnostics (crash logs and not-responding information)</strong> and feedback you send directly.</li>
         <li>Automatic error log sharing can be turned on or off at any time on the first-run screen and in Settings; the App works fully with it off.</li>
         <li>Server connection details, AI API keys, lyric caches, and settings stay <strong>only on your device</strong>.</li>
-        <li>The App contains <strong>no ads, no analytics/tracking SDKs, and no developer-operated payments</strong>.</li>
+        <li>On the free tier, <strong>Google AdMob ads</strong> may be shown, and ad consent is handled by the Google UMP (User Messaging Platform) SDK. There is no developer-built analytics or tracking SDK.</li>
+        <li>The one-time Pro in-app purchase (<code>sorifork_pro_lifetime</code>) is processed by <strong>Google Play</strong>; the App does not collect or store card or bank details.</li>
         <li>External lookups (weather, AI, lyrics) are sent <strong>directly from your device</strong> to the relevant service only when you use the feature or enter your own key.</li>
+        <li>The optional <strong>AudioMuse-AI integration</strong> connects the App via independent HTTP API directly to a separate free open-source (non-affiliated) server that you install and operate yourself; the App does not include the AudioMuse-AI engine, SDK, code, analysis models, or container. Without it, the App's basic features (playback, search, lyrics, etc.) work on their own.</li>
       </ul>
     </section>
 
@@ -228,6 +268,8 @@
         <tr><td>Gemini / OpenAI-compatible API keys</td><td>Calling AI features with your own key (BYOK)</td><td>Device secure storage</td></tr>
         <tr><td>Lyric/translation caches, playback positions, settings</td><td>Fast display and preserving preferences</td><td>App-private storage</td></tr>
         <tr><td>Crash log ring buffer, anonymous user ID</td><td>Diagnosing errors; feedback author label (e.g. <code>사용자15787246</code>)</td><td>App-private storage</td></tr>
+        <tr><td>Pro entitlement, trial start time, ad display/watch progress, UMP consent status</td><td>Keeping Pro active; limiting ad counts on the free tier</td><td>Device secure storage (<code>pickle_music.entitlement.state.v1</code>) · consent info stored on-device by the Google UMP SDK</td></tr>
+        <tr><td>AudioMuse-AI server URL/settings, API token</td><td>Connecting to the AudioMuse-AI server you installed (sonic similar songs)</td><td>Server URL/settings in app-private storage; API token in device secure storage. Tapping “Disconnect (delete token)” attempts to delete the token from device secure storage and turns the connection off. If deletion fails due to a device secure-storage error, the token may remain on the device; in that case retry “Disconnect” or clear the App's data or uninstall the App</td></tr>
       </table>
       <p>The App contacts only the server address you enter; the developer cannot see that traffic. <code>http://</code> is permitted for local servers; <code>https://</code> is recommended for external servers.</p>
     </section>
@@ -241,8 +283,10 @@
         <tr><td>Automatic current weather</td><td>Approximate coordinates (latitude/longitude)</td><td>Open-Meteo</td><td>Only if you grant location permission</td></tr>
         <tr><td>Lyrics lookup (when your server has none)</td><td>Track title, artist, album name, duration</td><td>LRCLIB or a lyrics API you configured</td><td>Only when your server has no lyrics and lyric lookup is enabled</td></tr>
         <tr><td>QR device transfer</td><td>Camera frames or a single image you pick</td><td>On-device only</td><td>Only while the QR scanner is open. Never stored or transmitted</td></tr>
+        <tr><td>AudioMuse-AI sonic similar songs (sonic mix)</td><td>The seed track's server item ID (<code>item_id</code>), similar-song query parameters (count, server name, mood, etc.), and the <code>Authorization: Bearer</code> API token</td><td>The AudioMuse-AI server you installed and specified yourself</td><td>Only when you enter the server address and API token in Settings → AudioMuse-AI and turn it on. Exception: when you tap “Test connection” yourself, even while it is off, the App sends status-check requests for the server connection — <code>health</code> (unauthenticated), <code>version</code>, and <code>active_tasks</code> (authenticated); no <code>item_id</code> or similar-song query parameters are sent</td></tr>
       </table>
       <p>Those third-party services process data under their own privacy policies. Your AI key and request contents are never sent to the developer.</p>
+      <p><strong>AudioMuse-AI</strong> is a separate free open-source project (non-affiliated) and is not officially affiliated with SoriFork Music. The App does not include the AudioMuse-AI engine, SDK, code, analysis models, or container in its APK, nor modify or distribute them; it sends requests only directly to the server address you specify, never through a developer server. API keys and tokens, listening history, and original audio files are not sent to the developer, Sentry, or ads. You can try deleting the API token stored on your device and turn the connection off to stop requests with “Disconnect (delete token)” in Settings → AudioMuse-AI (if deletion fails due to a device secure-storage error, the token may remain; retry “Disconnect” or clear the App's data or uninstall the App); the similar-song session cache is memory-only and disappears when the App is closed, and saved settings are removed by clearing the App's data or uninstalling the App.</p>
     </section>
 
     <section class="card">
@@ -263,7 +307,9 @@
         <tr><th>Permission</th><th>Purpose</th><th>Required</th></tr>
         <tr><td>Camera (<code>CAMERA</code>)</td><td>Scanning QR codes to move server settings to another device only; no photos are stored or sent</td><td>Optional (QR transfer only)</td></tr>
         <tr><td>Location</td><td>Automatic current weather on the AI tab; you can choose a region manually if denied</td><td>Optional</td></tr>
-        <tr><td>Internet (<code>INTERNET</code>)</td><td>Music server streaming, lyrics, weather, and AI requests</td><td>Required</td></tr>
+        <tr><td>Internet (<code>INTERNET</code>)</td><td>Music server streaming, lyrics, weather, and AI requests; ads and store purchase traffic</td><td>Required</td></tr>
+        <tr><td>Advertising ID (<code>com.google.android.gms.permission.AD_ID</code>)</td><td>Ad serving, frequency capping, measurement, and fraud prevention by the Google Mobile Ads SDK. You can reset or delete your advertising ID in Android settings</td><td>When ads are shown (free tier)</td></tr>
+        <tr><td>In-app purchases (<code>com.android.vending.BILLING</code>)</td><td>Buying and restoring the one-time Pro product (<code>sorifork_pro_lifetime</code>) through Google Play</td><td>Optional (when buying Pro)</td></tr>
         <tr><td>Background playback</td><td>Keep playing audio and media notification/lock-screen controls while the screen is off</td><td>Required (while playing)</td></tr>
       </table>
     </section>
@@ -274,12 +320,36 @@
         <li><strong>On-device data</strong>: uninstalling the App or clearing its storage in device settings removes everything. Signing out deletes the server connection file.</li>
         <li><strong>Sentry diagnostics</strong>: retained for as long as needed for error analysis and then removed per Sentry retention. To request deletion, email us below.</li>
         <li><strong>Third-party services</strong>: requests sent to Open-Meteo, LRCLIB, or your AI provider are retained per each service's policy.</li>
+        <li><strong>Ads and purchases</strong>: ad display and interaction information is processed and retained by Google under its own policies. Google Play purchase history stays in your Google Play account; the App stores only its Pro entitlement state on the device. Uninstalling the App or clearing its data removes that local state, and you can re-check your Play purchase with “Restore purchases”.</li>
       </ul>
     </section>
 
     <section class="card">
-      <h2>07 No Sale, Sharing for Marketing, or Ads</h2>
-      <p>We do not sell or rent information or share it for marketing. The App contains no ad SDKs, behavioral analytics SDKs, or affiliate tracking.</p>
+      <h2>07 Third-Party Sharing, Sale, Ads, and In-App Purchases</h2>
+      <p>We do not sell or rent information or share it for marketing, and there is no developer-built behavioral analytics SDK or affiliate tracking. The App does include the third-party SDKs below.</p>
+      <table>
+        <tr><th>Category</th><th>Third party</th><th>Data processed</th><th>Purpose / condition</th></tr>
+        <tr><td>Ads</td><td>Google AdMob (Google Mobile Ads SDK)</td><td>IP address (may be used to estimate general location), app interactions such as app launch, taps, and video views, diagnostic information (crash logs, app launch time, hang rate, energy usage, etc.), Android advertising ID and app set ID</td><td>Ad serving, frequency capping, measurement, analytics, and fraud prevention. When ads are requested on the free tier</td></tr>
+        <tr><td>Ad consent</td><td>Google UMP SDK</td><td>Consent status and device/app information processed while refreshing consent</td><td>Consent forms and privacy options. Consent info refresh may run at app start; the consent form and privacy options tile are shown depending on your region (EEA, UK, Switzerland, etc.) and SDK state</td></tr>
+        <tr><td>In-app purchase</td><td>Google Play Billing</td><td>Product ID (<code>sorifork_pro_lifetime</code>), purchase status and purchase confirmation details</td><td>One-time Pro purchase and restore. When you buy Pro or tap “Restore purchases”, when the App looks up the Pro price, and at app start and resume when the App automatically subscribes to <code>purchaseStream</code> to check unfinished transactions and Pro entitlement</td></tr>
+      </table>
+      <h3>Ads (Google AdMob · UMP)</h3>
+      <p>On the free tier, an interstitial ad (once per UTC day) and optional rewarded ads you choose to watch (unlocking one network feature for 24 hours) may be shown through the <strong>Google Mobile Ads SDK (AdMob)</strong>. While the 14-day free trial or Pro is active, the App does not request ads.</p>
+      <ul>
+        <li>The Google Mobile Ads SDK may automatically process your IP address, app interaction records, diagnostic information, and device/account identifiers (such as the advertising ID and app set ID). Traffic is encrypted in transit with TLS.</li>
+        <li>Purposes are personalized and non-personalized ad serving, frequency capping, ad measurement, analytics, and fraud and abuse prevention.</li>
+        <li>You can reset or delete your advertising ID in Android settings.</li>
+        <li>Ad consent is handled by the Google <strong>UMP (User Messaging Platform) SDK</strong>. At app start the App may request a consent info refresh (<code>requestConsentInfoUpdate</code>), during which device and app information may be sent to Google. The consent form and privacy options tile are shown depending on your region (EEA, UK, Switzerland, etc.) and SDK state; in regions where consent is required, a consent form appears when ads are needed, and your choice determines whether ads are requested.</li>
+        <li>You can review, change, or withdraw consent at any time in Settings → <strong>About</strong> → <strong>Privacy · Error logs</strong> → <strong>Ad privacy options</strong> (<code>settings-ad-privacy-options</code>) (this item is shown depending on your region and SDK state).</li>
+      </ul>
+      <h3>In-App Purchases (Google Play Billing)</h3>
+      <ul>
+        <li>The Pro product <code>sorifork_pro_lifetime</code> is a one-time (non-consumable) product, and <strong>Google Play</strong> handles payment, refunds, and receipts. The App does not collect or store payment details such as card or bank numbers and does not operate a payment server.</li>
+        <li>To look up store prices (<code>queryProProduct</code>), confirm and acknowledge (ACK) purchases, and restore purchases, the App exchanges purchase information such as the product ID and purchase status with the Google Play SDK. In addition, at app start and resume the App automatically subscribes to <code>purchaseStream</code> and re-collects unfinished transactions to check Pro entitlement automatically (this does not start a new charge; it only reflects the result and entitlement of a purchase already made). This information is not sent to any developer server and is used only for purchase confirmation. Purchase confirmation details such as purchase tokens are not stored separately.</li>
+        <li>Whether Pro is active, the trial start time, and ad display/watch progress are stored only in device secure storage.</li>
+      </ul>
+      <p>For details on third-party processing, see the <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a>, <a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses information from sites or apps that use our services</a>, and the <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Mobile Ads SDK data disclosure</a>.</p>
+      <p><strong>AudioMuse-AI</strong> is a separate free open-source project (non-affiliated), and Pro is a payment for SoriFork client features. The one-time SoriFork Pro purchase applies only to SoriFork-specific client features such as ad removal, multiple storages, advanced UI/themes, and automation; the basic AudioMuse-AI connection and similar-song playback remain free. AudioMuse-AI requests are sent directly only to the server you specify and are not collected by any developer server.</p>
     </section>
 
     <section class="card">
@@ -300,17 +370,20 @@
 
   <div class="lang-ja">
     <h1>プライバシーポリシー</h1>
-    <p class="meta">施行日 2026-12-21 · パッケージ名 com.sorifork.music · SoriFork Music</p>
+    <p class="meta">施行日 2026-12-21 · 改定 2026-12-26 · パッケージ名 com.sorifork.music · SoriFork Music</p>
+    <!-- 草案(2026-12-26): 広告(Google AdMob)・アプリ内課金(Google Play Billing)を反映。Release AAB のマージ済みマニフェスト・同意前のネットワーク確認・EEA UMP 実機確認・Google Play Data Safety の最終確定後に文言を確定する。 -->
 
     <section class="card">
       <h2>01 概要</h2>
       <p>SoriFork Music（以下「本アプリ」）は、<strong>ご自身で運用する音楽サーバー</strong>（Navidrome・OpenSubsonic 互換）に接続して音楽を再生する個人用ミュージッククライアントです。開発者は会員登録・アカウントサーバーを運営しておらず、音源・再生履歴・<strong>パスワード・チャット内容・認証トークンを収集しません</strong>。</p>
       <ul>
-        <li>開発者が収集するのは、<strong>アプリのエラー診断（クラッシュログ・応答なし情報）</strong>と、ユーザーが直接送信した改善意見のみです。</li>
+        <li>開発者が直接収集・保管するのは、<strong>アプリのエラー診断（クラッシュログ・応答なし情報）</strong>と、ユーザーが直接送信した改善意見のみです。</li>
         <li>エラーログの自動送信は、初回起動画面と設定からいつでもオン・オフできます。オフのままでもアプリは使用できます。</li>
         <li>音楽サーバーの接続情報、AI API キー、歌詞キャッシュ、設定は<strong>端末内にのみ</strong>保存されます。</li>
-        <li>広告・分析（トラッキング）SDK・独自の決済は<strong>含まれていません</strong>。</li>
+        <li>無料プランでは <strong>Google AdMob 広告</strong>が表示される場合があり、広告の同意は Google UMP（User Messaging Platform）SDK で処理します。開発者が独自に作った分析（トラッキング）SDK はありません。</li>
+        <li>Pro（一回限りのアプリ内購入 <code>sorifork_pro_lifetime</code>）の決済は <strong>Google Play</strong> が処理し、本アプリはカード・口座などの支払い情報を収集・保存しません。</li>
         <li>天気・AI・歌詞などの外部照会は、ユーザーが機能を使うかキーを入力した場合にのみ<strong>端末から該当サービスへ直接</strong>送信されます。</li>
+        <li>任意機能の <strong>AudioMuse-AI 連携</strong>は、ユーザー自身がインストール・運用する別個の無料オープンソース（非提携）サーバーに、本アプリが独立した HTTP API で直接接続する方式です。本アプリには AudioMuse-AI 本体・SDK・コード・解析モデル・コンテナを含みません。接続しなくても再生・検索・歌詞など基本機能はそのまま動作します。</li>
       </ul>
     </section>
 
@@ -323,6 +396,8 @@
         <tr><td>Gemini・OpenAI 互換 API キー</td><td>ユーザー自身のキー（BYOK）で AI 機能を呼び出す</td><td>端末の安全な保存領域</td></tr>
         <tr><td>歌詞・翻訳キャッシュ、再生位置、設定</td><td>すばやい表示と設定の維持</td><td>端末のアプリ専用保存領域</td></tr>
         <tr><td>エラーリングバッファログ、匿名ユーザー ID</td><td>原因の特定・フィードバックの作成者表示（例: <code>사용자15787246</code>）</td><td>端末のアプリ専用保存領域</td></tr>
+        <tr><td>Pro 権限・体験開始時刻・広告表示/視聴の進行状況、UMP 同意状態</td><td>Pro 機能の維持、無料プランの広告回数制限</td><td>端末の安全な保存領域（<code>pickle_music.entitlement.state.v1</code>）・Google UMP SDK が端末内に保存する同意情報</td></tr>
+        <tr><td>AudioMuse-AI サーバーアドレス・設定、API トークン</td><td>ユーザー自身がインストールした AudioMuse-AI サーバーへの接続（音響類似曲）</td><td>サーバーアドレス・設定は端末のアプリ専用保存領域、API トークンは端末の安全な保存領域。設定 → AudioMuse-AI の「接続解除（トークン削除）」を押すと端末の安全な保存領域からトークンの削除を試み、使用をオフにする。端末の安全な保存領域のエラーで削除に失敗した場合、トークンが端末に残ることがあり、その場合は「接続解除」の再試行やアプリデータの消去・アプリの削除で整理できる</td></tr>
       </table>
       <p>本アプリはユーザーが入力したサーバーアドレスにのみ接続し、その通信内容を開発者が見ることはできません。ローカルサーバーのため <code>http://</code> も許可され、外部サーバーには <code>https://</code> を推奨します。</p>
     </section>
@@ -336,8 +411,10 @@
         <tr><td>現在の天気の自動取得</td><td>おおよその位置座標</td><td>Open-Meteo</td><td>位置情報の許可をした場合のみ</td></tr>
         <tr><td>歌詞の取得（サーバーにない場合）</td><td>曲名・アーティスト・アルバム名・曲の長さ</td><td>LRCLIB またはユーザーが設定した歌詞 API</td><td>サーバーに歌詞がなく、歌詞取得がオンの場合のみ</td></tr>
         <tr><td>QR による端末移行</td><td>カメラ映像または選んだ画像 1 枚</td><td>端末内のみで処理</td><td>QR スキャン画面を開いた場合のみ。保存・送信しません</td></tr>
+        <tr><td>AudioMuse-AI 音響類似曲（音響ミックス）</td><td>基準曲のサーバー項目 ID（<code>item_id</code>）、類似曲取得パラメーター（件数・サーバー名・ムードなど）、<code>Authorization: Bearer</code> API トークン</td><td>ユーザー自身がインストール・指定した自分の AudioMuse-AI サーバー</td><td>設定 → AudioMuse-AI でサーバーアドレスと API トークンを入力し使用をオンにした場合のみ。ただし、ユーザー自身が「接続テスト」を押した場合はオフの状態でもサーバー接続確認のため <code>health</code>（認証なし）・<code>version</code>・<code>active_tasks</code>（認証あり）の状態照会を要求する（<code>item_id</code>・類似曲取得パラメーターは送信しない）</td></tr>
       </table>
       <p>各外部サービスの情報処理には、それぞれのプライバシーポリシーが適用されます。ユーザーが入力した AI キーとリクエスト内容が開発者へ渡ることはありません。</p>
+      <p><strong>AudioMuse-AI</strong> は別個の無料オープンソースプロジェクト（非提携）であり、SoriFork Music と公式な提携関係はありません。本アプリは AudioMuse-AI 本体・SDK・コード・解析モデル・コンテナを APK に含めたり、改変・配布したりせず、ユーザーが指定したご自身のサーバーアドレスにのみ直接送信し、開発者サーバーを経由しません。API キー・トークン、再生履歴、音源ファイルの原本は開発者・Sentry・広告へ送信しません。設定 → AudioMuse-AI の「接続解除（トークン削除）」を押すと端末に保存された API トークンの削除を試み、使用をオフにしてリクエストを停止できる（端末の安全な保存領域のエラーで削除に失敗した場合はトークンが残ることがあり、「接続解除」の再試行やアプリデータの消去・アプリの削除で整理できる）。類似曲のセッションキャッシュはメモリのみでアプリを閉じると消え、保存された設定はアプリデータの消去またはアプリの削除で消えます。</p>
     </section>
 
     <section class="card">
@@ -358,7 +435,9 @@
         <tr><th>権限</th><th>利用目的</th><th>必須か</th></tr>
         <tr><td>カメラ（<code>CAMERA</code>）</td><td>QR コードで別端末にサーバー設定を移すときのスキャン専用。撮影物は保存・送信しません</td><td>任意（QR 移行時のみ）</td></tr>
         <tr><td>位置情報</td><td>AI タブの現在の天気の自動取得。拒否しても地域を手動選択できます</td><td>任意</td></tr>
-        <tr><td>インターネット（<code>INTERNET</code>）</td><td>音楽サーバーのストリーミング・歌詞・天気・AI 通信</td><td>必須</td></tr>
+        <tr><td>インターネット（<code>INTERNET</code>）</td><td>音楽サーバーのストリーミング・歌詞・天気・AI 通信、広告・ストア決済通信</td><td>必須</td></tr>
+        <tr><td>広告 ID（<code>com.google.android.gms.permission.AD_ID</code>）</td><td>Google Mobile Ads SDK による広告配信・フリークエンシー キャップ・効果測定・不正防止。Android 設定で広告 ID をリセット・削除できます</td><td>広告表示時（無料プラン）</td></tr>
+        <tr><td>アプリ内課金（<code>com.android.vending.BILLING</code>）</td><td>Google Play での Pro 一回限り商品（<code>sorifork_pro_lifetime</code>）の購入・復元</td><td>任意（Pro 購入時）</td></tr>
         <tr><td>バックグラウンド再生</td><td>画面がオフでも再生とメディア通知・ロック画面操作を維持</td><td>必須（再生時）</td></tr>
       </table>
     </section>
@@ -369,12 +448,36 @@
         <li><strong>端末内データ</strong>: アプリを削除するか、端末設定で保存領域を消去するとすべて削除されます。ログアウトするとサーバー接続情報が削除されます。</li>
         <li><strong>エラー診断（Sentry）</strong>: エラー特定に必要な期間保管した後、Sentry の保持ポリシーに従って削除されます。削除をご希望の場合は下記の連絡先メールまでご連絡ください。</li>
         <li><strong>外部サービス</strong>: Open-Meteo・LRCLIB・AI プロバイダーへ送信されたリクエストの保管は、各サービスのポリシーに従います。</li>
+        <li><strong>広告・決済</strong>: 広告の表示・操作情報は Google が自社のポリシーに従って処理・保管します。Google Play の購入履歴は Google Play アカウントに保管され、アプリは Pro 権限状態のみを端末に保存します。アプリを削除するかアプリデータを消去すると端末内の権限状態は削除され、「購入を復元」で Play アカウントの購入を再確認できます。</li>
       </ul>
     </section>
 
     <section class="card">
-      <h2>07 第三者提供・販売・広告</h2>
-      <p>開発者は収集した情報を販売・貸与したり、マーケティング目的で提供したりしません。本アプリには広告 SDK、行動分析 SDK、アフィリエイト追跡は含まれていません。</p>
+      <h2>07 第三者提供・販売・広告・アプリ内課金</h2>
+      <p>開発者は収集した情報を販売・貸与したり、マーケティング目的で提供したりせず、開発者が独自に作った行動分析 SDK やアフィリエイト追跡もありません。ただし、以下の第三者の SDK が含まれています。</p>
+      <table>
+        <tr><th>区分</th><th>第三者</th><th>処理される情報</th><th>目的・条件</th></tr>
+        <tr><td>広告</td><td>Google AdMob（Google Mobile Ads SDK）</td><td>IP アドレス（おおよその位置の推定に利用される場合あり）、アプリ起動・タップ・動画視聴などのアプリ操作、診断情報（クラッシュログ・アプリ起動時間・ハング率・エネルギー使用量など）、Android 広告 ID・アプリセット ID</td><td>広告配信・フリークエンシー キャップ・効果測定・分析・不正防止。無料プランで広告をリクエストするとき</td></tr>
+        <tr><td>広告の同意</td><td>Google UMP SDK</td><td>同意状態、同意情報の更新過程で処理される端末・アプリ情報</td><td>同意フォーム・プライバシー オプションの提供。同意情報の更新はアプリ起動時に処理される場合があり、同意フォーム・プライバシー オプション タイルは地域（EEA・英国・スイスなど）および SDK の状態に応じて表示される</td></tr>
+        <tr><td>アプリ内課金</td><td>Google Play Billing</td><td>商品 ID（<code>sorifork_pro_lifetime</code>）、購入状態・購入確認情報</td><td>Pro の一回限りの購入・復元。ユーザーが購入するか「購入を復元」を実行したとき、Pro の価格を取得するとき、アプリ起動・復帰時に <code>purchaseStream</code> を自動購読して未完了の取引・Pro 権限を自動確認するとき</td></tr>
+      </table>
+      <h3>広告（Google AdMob・UMP）</h3>
+      <p>無料プランでは <strong>Google Mobile Ads SDK（AdMob）</strong>により、インタースティシャル広告（UTC 基準 1 日 1 回）と、ユーザーが選択して視聴するリワード広告（ネットワーク機能 1 つを 24 時間解放）が表示される場合があります。14 日間の無料体験中または Pro の場合は広告をリクエストしません。</p>
+      <ul>
+        <li>Google Mobile Ads SDK が自動的に処理する可能性がある情報は、IP アドレス、アプリ操作の記録、診断情報、端末・アカウント識別子（広告 ID・アプリセット ID など）で、通信は TLS で暗号化されます。</li>
+        <li>利用目的は、パーソナライズ広告・非パーソナライズ広告の配信、フリークエンシー キャップ、広告効果測定、分析、不正・悪用防止です。</li>
+        <li>Android 設定で広告 ID をリセット・削除できます。</li>
+        <li>広告に使う個人情報の同意は Google <strong>UMP（User Messaging Platform）SDK</strong> で処理します。アプリは起動時に同意情報の更新（<code>requestConsentInfoUpdate</code>）をリクエストする場合があり、その過程で端末・アプリ情報が Google に送信されることがあります。同意フォームとプライバシー オプション タイルは地域（EEA・英国・スイスなど）および SDK の状態に応じて表示されます。同意が必要な地域では、広告が必要なときに同意フォームが表示され、選択に応じて広告リクエストの可否が決まります。</li>
+        <li>同意は設定 → <strong>情報</strong> → <strong>プライバシー・エラーログ</strong> の <strong>広告のプライバシーオプション</strong>（<code>settings-ad-privacy-options</code>）から、いつでも再確認・変更・撤回できます（この項目は同意が必要な地域および SDK の状態に応じて表示されます）。</li>
+      </ul>
+      <h3>アプリ内課金（Google Play Billing）</h3>
+      <ul>
+        <li>Pro 商品 <code>sorifork_pro_lifetime</code> は一回限り（非消耗型）の商品で、決済・返金・領収書の処理は <strong>Google Play</strong> が行います。アプリはカード番号・口座などの支払い情報を収集・保存せず、独自の決済サーバーも運営しません。</li>
+        <li>アプリはストア価格の取得（<code>queryProProduct</code>）、購入結果の確認・承認（ACK）、購入の復元のために、商品 ID・購入状態などの購入情報を Google Play SDK とやり取りします。また、アプリ起動・復帰時に <code>purchaseStream</code> を自動購読し、未承認の取引を再取得して Pro 権限を自動確認します（新たな課金は発生せず、すでに行われた購入の結果・権限のみを反映します）。この情報は開発者サーバーへ送信せず購入確認にのみ使用し、購入トークンなどの購入確認情報は別途保存しません。</li>
+        <li>Pro の有効状態、体験開始時刻、広告表示・視聴の進行状況は端末の安全な保存領域にのみ保存されます。</li>
+      </ul>
+      <p>第三者の処理の詳細は、<a href="https://policies.google.com/privacy?hl=ja">Google プライバシー ポリシー</a>、<a href="https://policies.google.com/technologies/partner-sites?hl=ja">Google サービスを使用するアプリの情報を Google が使用する方法</a>、<a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Mobile Ads SDK のデータ開示</a>をご覧ください。</p>
+      <p><strong>AudioMuse-AI</strong> は別個の無料オープンソース（非提携）であり、Pro は SoriFork クライアント機能の決済です。SoriFork Pro（一回限り）の決済は広告の削除・複数ストレージ・高度な UI/テーマ・自動化など SoriFork クライアント固有の機能にのみ適用され、AudioMuse-AI の基本接続と類似曲再生は無料で維持されます。AudioMuse-AI へのリクエストはユーザーが指定したご自身のサーバーにのみ直接送信され、開発者サーバーでは収集しません。</p>
     </section>
 
     <section class="card">
@@ -395,17 +498,20 @@
 
   <div class="lang-zh">
     <h1>隐私政策</h1>
-    <p class="meta">生效日期 2026-12-21 · 包名 com.sorifork.music · SoriFork Music</p>
+    <p class="meta">生效日期 2026-12-21 · 修订 2026-12-26 · 包名 com.sorifork.music · SoriFork Music</p>
+    <!-- 草案(2026-12-26)：反映广告(Google AdMob)与应用内购买(Google Play Billing)。文案将在 Release AAB 合并清单、同意前网络检查、EEA UMP 实机测试及 Google Play Data Safety 最终确认后定稿。 -->
 
     <section class="card">
       <h2>01 概览</h2>
       <p>SoriFork Music（以下简称“本应用”）是一款连接<strong>您自行运营的音乐服务器</strong>（兼容 Navidrome · OpenSubsonic）来听音乐的私人音乐客户端。开发者不运营注册或账户服务器，<strong>不收集您的音乐文件、播放记录、密码、聊天内容或认证令牌</strong>。</p>
       <ul>
-        <li>开发者收集的信息仅为<strong>应用错误诊断（崩溃日志·无响应信息）</strong>以及您直接发送的改进意见。</li>
+        <li>开发者直接收集·保存的信息仅为<strong>应用错误诊断（崩溃日志·无响应信息）</strong>以及您直接发送的改进意见。</li>
         <li>错误日志自动发送可在首次启动画面和设置中随时开启或关闭；关闭后仍可正常使用应用。</li>
         <li>音乐服务器连接信息、AI API 密钥、歌词缓存和设置<strong>仅保存在设备本地</strong>。</li>
-        <li>应用<strong>不包含</strong>广告、分析（跟踪）SDK 或开发者提供的支付功能。</li>
+        <li>免费档位可能会显示 <strong>Google AdMob 广告</strong>，广告同意由 Google UMP（User Messaging Platform）SDK 处理。不存在开发者自行制作的分析（跟踪）SDK。</li>
+        <li>Pro（一次性应用内购买 <code>sorifork_pro_lifetime</code>）由 <strong>Google Play</strong> 处理支付，本应用不收集、不保存银行卡、账户等支付方式信息。</li>
         <li>天气、AI、歌词等外部查询仅在您使用该功能或输入密钥时，由<strong>设备直接</strong>发送至相应服务。</li>
+        <li>可选功能 <strong>AudioMuse-AI 连接</strong>由本应用通过独立 HTTP API 直接连接您自行安装·运营的独立免费开源（无关联）服务器；本应用不包含 AudioMuse-AI 本体、SDK、代码、分析模型或容器。即使不连接，播放·搜索·歌词等基本功能也可独立正常运行。</li>
       </ul>
     </section>
 
@@ -418,6 +524,8 @@
         <tr><td>Gemini · OpenAI 兼容 API 密钥</td><td>使用您自己的密钥（BYOK）调用 AI 功能</td><td>设备安全存储</td></tr>
         <tr><td>歌词·翻译缓存、播放位置、设置</td><td>快速显示与保持设置</td><td>设备应用专用存储</td></tr>
         <tr><td>错误环形日志、匿名用户 ID</td><td>排查原因·显示反馈作者（例：<code>사용자15787246</code>）</td><td>设备应用专用存储</td></tr>
+        <tr><td>Pro 权限·体验开始时间·广告显示/观看进度、UMP 同意状态</td><td>保持 Pro 功能、限制免费档位广告次数</td><td>设备安全存储（<code>pickle_music.entitlement.state.v1</code>）· Google UMP SDK 保存在设备内的同意信息</td></tr>
+        <tr><td>AudioMuse-AI 服务器地址·设置、API 令牌</td><td>连接您自行安装的 AudioMuse-AI 服务器（音色相似歌曲）</td><td>服务器地址·设置保存在设备应用专用存储，API 令牌保存在设备安全存储。在 设置 → AudioMuse-AI 点击“断开连接（删除令牌）”会尝试删除设备安全存储中的令牌并关闭使用。若因设备安全存储错误导致删除失败，令牌可能残留在设备上；此时可重试“断开连接”，或通过清除应用数据·卸载应用进行清理</td></tr>
       </table>
       <p>本应用仅连接您输入的服务器地址，其通信内容开发者无法查看。为支持本地服务器，也允许使用 <code>http://</code>；对外部服务器建议使用 <code>https://</code>。</p>
     </section>
@@ -431,8 +539,10 @@
         <tr><td>自动获取当前天气</td><td>大致的坐标位置</td><td>Open-Meteo</td><td>仅在允许位置权限时</td></tr>
         <tr><td>歌词查询（服务器没有时）</td><td>曲名·艺人·专辑名·时长</td><td>LRCLIB 或您设置的歌词 API</td><td>仅在服务器没有歌词且开启歌词查询时</td></tr>
         <tr><td>QR 设备迁移</td><td>摄像头画面或您选择的 1 张图片</td><td>仅在设备内处理</td><td>仅在打开 QR 扫描画面时，不保存、不发送</td></tr>
+        <tr><td>AudioMuse-AI 音色相似歌曲（音效混合）</td><td>基准曲的服务器项目 ID（<code>item_id</code>）、相似歌曲查询参数（数量·服务器名·氛围等）、<code>Authorization: Bearer</code> API 令牌</td><td>您自行安装·指定的本人 AudioMuse-AI 服务器</td><td>仅在 设置 → AudioMuse-AI 输入服务器地址和 API 令牌并开启使用时。但用户自行点击“测试连接”时，即使处于关闭状态，也会为确认服务器连接发送 <code>health</code>（无需认证）·<code>version</code>·<code>active_tasks</code>（需认证）状态查询请求（不发送 <code>item_id</code>·相似歌曲查询参数）</td></tr>
       </table>
       <p>各外部服务的信息处理适用各自的服务隐私政策。您输入的 AI 密钥与请求内容不会传给开发者。</p>
+      <p><strong>AudioMuse-AI</strong> 是独立的免费开源项目（无关联），与 SoriFork Music 没有官方合作关系。本应用不在 APK 中包含或修改·分发 AudioMuse-AI 本体、SDK、代码、分析模型或容器，仅直接发送至您指定的本人服务器地址，不经过开发者服务器。API 密钥·令牌、收听记录、音源原文件不会发送给开发者、Sentry 或广告。可在 设置 → AudioMuse-AI 的“断开连接（删除令牌）”中尝试删除设备上保存的 API 令牌并关闭使用以停止请求（若因设备安全存储错误导致删除失败，令牌可能残留，可重试“断开连接”或清除应用数据·卸载应用）；相似歌曲会话缓存仅保存在内存中，关闭应用即消失，保存的设置会在清除应用数据或卸载应用时删除。</p>
     </section>
 
     <section class="card">
@@ -453,7 +563,9 @@
         <tr><th>权限</th><th>用途</th><th>是否必需</th></tr>
         <tr><td>相机（<code>CAMERA</code>）</td><td>通过 QR 码将服务器设置迁移到其他设备时仅用于扫描。不保存、不发送拍摄内容</td><td>可选（仅 QR 迁移时）</td></tr>
         <tr><td>位置</td><td>AI 标签页自动获取当前天气。拒绝后仍可手动选择地区</td><td>可选</td></tr>
-        <tr><td>互联网（<code>INTERNET</code>）</td><td>音乐服务器串流·歌词·天气·AI 通信</td><td>必需</td></tr>
+        <tr><td>互联网（<code>INTERNET</code>）</td><td>音乐服务器串流·歌词·天气·AI 通信，广告·商店支付通信</td><td>必需</td></tr>
+        <tr><td>广告 ID（<code>com.google.android.gms.permission.AD_ID</code>）</td><td>Google Mobile Ads SDK 的广告投放·频次限制·效果衡量·防欺诈。可在 Android 设置中重置或删除广告 ID</td><td>显示广告时（免费档位）</td></tr>
+        <tr><td>应用内购买（<code>com.android.vending.BILLING</code>）</td><td>通过 Google Play 购买·恢复 Pro 一次性商品（<code>sorifork_pro_lifetime</code>）</td><td>可选（购买 Pro 时）</td></tr>
         <tr><td>后台播放</td><td>屏幕关闭时仍保持播放与媒体通知·锁屏控制</td><td>必需（播放时）</td></tr>
       </table>
     </section>
@@ -464,12 +576,36 @@
         <li><strong>设备内数据</strong>：卸载应用或在设备设置中清除存储空间即可全部删除。退出登录会删除服务器连接信息。</li>
         <li><strong>错误诊断（Sentry）</strong>：为排查错误所需期间保存后，按 Sentry 的保存政策删除。如需删除，请通过下方联系邮箱提出请求。</li>
         <li><strong>外部服务</strong>：发送至 Open-Meteo·LRCLIB·AI 提供方的请求，按各服务的政策保存。</li>
+        <li><strong>广告·支付</strong>：广告显示·互动信息由 Google 按其自身政策处理·保存。Google Play 购买记录保存在 Google Play 账户中，应用仅在设备上保存 Pro 权限状态。卸载应用或清除应用数据会删除设备上的权限状态，可通过“恢复购买”重新确认 Play 账户中的购买。</li>
       </ul>
     </section>
 
     <section class="card">
-      <h2>07 第三方提供·出售·广告</h2>
-      <p>开发者不会出售、出租收集的信息，也不会用于营销目的提供。本应用不包含广告 SDK、行为分析 SDK 或联盟跟踪。</p>
+      <h2>07 第三方提供·出售·广告·应用内购买</h2>
+      <p>开发者不会出售、出租收集的信息，也不会用于营销目的提供，且不存在开发者自行制作的行为分析 SDK 或联盟跟踪。但本应用包含以下第三方 SDK。</p>
+      <table>
+        <tr><th>类别</th><th>第三方</th><th>处理的信息</th><th>目的·条件</th></tr>
+        <tr><td>广告</td><td>Google AdMob（Google Mobile Ads SDK）</td><td>IP 地址（可能用于估算大致位置）、应用启动·点击·视频观看等应用互动、诊断信息（崩溃日志·应用启动时间·卡顿率·能耗等）、Android 广告 ID·应用集 ID</td><td>广告投放·频次限制·效果衡量·分析·防欺诈。免费档位请求广告时</td></tr>
+        <tr><td>广告同意</td><td>Google UMP SDK</td><td>同意状态、更新同意信息过程中处理的设备·应用信息</td><td>提供同意表单·隐私选项。同意信息更新可能在应用启动时处理，同意表单·隐私选项项目根据地区（EEA·英国·瑞士等）及 SDK 状态显示</td></tr>
+        <tr><td>应用内购买</td><td>Google Play Billing</td><td>商品 ID（<code>sorifork_pro_lifetime</code>）、购买状态·购买确认信息</td><td>Pro 一次性购买·恢复。用户购买或点击“恢复购买”时、查询 Pro 价格时、应用启动·返回时通过自动订阅 <code>purchaseStream</code> 自动确认未完成交易·Pro 权限时</td></tr>
+      </table>
+      <h3>广告（Google AdMob·UMP）</h3>
+      <p>免费档位可能通过 <strong>Google Mobile Ads SDK（AdMob）</strong>显示插屏广告（UTC 每日 1 次）以及用户选择观看的激励视频广告（解锁 1 项网络功能 24 小时）。在 14 天免费体验期间或 Pro 状态下，应用不会请求广告。</p>
+      <ul>
+        <li>Google Mobile Ads SDK 可能自动处理的信息包括 IP 地址、应用互动记录、诊断信息、设备·账户标识符（广告 ID·应用集 ID 等），传输过程使用 TLS 加密。</li>
+        <li>用途为提供个性化·非个性化广告、频次限制、广告效果衡量、分析、防欺诈与防滥用。</li>
+        <li>可在 Android 设置中重置或删除广告 ID。</li>
+        <li>广告使用的个人信息同意由 Google <strong>UMP（User Messaging Platform）SDK</strong> 处理。应用可能在启动时请求更新同意信息（<code>requestConsentInfoUpdate</code>），此过程中设备·应用信息可能被发送至 Google。同意表单和隐私选项项目根据地区（EEA·英国·瑞士等）及 SDK 状态显示；在需要同意的地区，需要显示广告时会弹出同意表单，并根据您的选择决定是否请求广告。</li>
+        <li>可随时在 设置 → <strong>关于</strong> → <strong>隐私 · 错误日志</strong> 的 <strong>广告隐私选项</strong>（<code>settings-ad-privacy-options</code>）中重新查看·更改·撤回同意（此项根据需同意的地区及 SDK 状态显示）。</li>
+      </ul>
+      <h3>应用内购买（Google Play Billing）</h3>
+      <ul>
+        <li>Pro 商品 <code>sorifork_pro_lifetime</code> 为一次性（非消耗型）商品，支付·退款·收据由 <strong>Google Play</strong> 处理。应用不收集·保存银行卡号·账户等支付方式信息，也不运营独立的支付服务器。</li>
+        <li>应用为查询商店价格（<code>queryProProduct</code>）、确认·批准（ACK）购买结果、恢复购买，会与 Google Play SDK 交换商品 ID·购买状态等购买信息。此外，应用在启动·返回时会自动订阅 <code>purchaseStream</code>，重新获取未确认的交易以自动确认 Pro 权限（不会产生新的扣款，仅反映已完成购买的结果·权限）。此信息不会发送至开发者服务器，仅用于购买确认；购买令牌等购买确认信息不会另行保存。</li>
+        <li>Pro 是否有效、体验开始时间、广告显示·观看进度仅保存在设备安全存储中。</li>
+      </ul>
+      <p>关于第三方处理的详情，请参阅 <a href="https://policies.google.com/privacy?hl=zh-CN">Google 隐私权政策</a>、<a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN">Google 如何使用来自使用 Google 服务的网站或应用的信息</a> 以及 <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Mobile Ads SDK 数据披露</a>。</p>
+      <p><strong>AudioMuse-AI</strong> 是独立的免费开源项目（无关联），Pro 是 SoriFork 客户端功能的付费。SoriFork Pro（一次性）支付仅适用于广告移除·多存储·高级 UI/主题·自动化等 SoriFork 客户端独有功能，AudioMuse-AI 基本连接与相似歌曲播放保持免费。AudioMuse-AI 请求仅直接发送至您指定的本人服务器，开发者服务器不会收集。</p>
     </section>
 
     <section class="card">
@@ -487,14 +623,528 @@
 
     <footer class="foot">© 2026 SoriFork Music. 本文档为应用内置的隐私政策。</footer>
   </div>
+
+
+  <div class="lang-zh-tw">
+    <h1>隱私權政策</h1>
+    <p class="meta">生效日期 2026-12-21 · 修訂 2026-12-26 · 套件 com.sorifork.music · SoriFork Music</p>
+    <!-- 草案(2026-12-26)：反映廣告(Google AdMob)與應用程式內購買(Google Play Billing)。文案將在 Release AAB 合併資訊清單、同意前網路檢查、EEA UMP 實機測試及 Google Play Data Safety 最終確認後定稿。 -->
+
+    <section class="card">
+      <h2>01 概覽</h2>
+      <p>SoriFork Music（以下簡稱「本應用程式」）是一款連接<strong>您自行營運的音樂伺服器</strong>（相容 Navidrome · OpenSubsonic）來聆聽音樂的個人音樂用戶端。開發者不營運註冊或帳號伺服器，<strong>不收集您的音樂檔案、播放紀錄、密碼、聊天內容或驗證權杖</strong>。</p>
+      <ul>
+        <li>開發者直接收集·保存的資訊僅為<strong>應用程式錯誤診斷（當機日誌·無回應資訊）</strong>以及您直接傳送的改進意見。</li>
+        <li>錯誤日誌自動傳送可在首次啟動畫面與設定中隨時開啟或關閉；關閉後仍可照常使用應用程式。</li>
+        <li>音樂伺服器連線資訊、AI API 金鑰、歌詞快取與設定<strong>僅保存在裝置本機</strong>。</li>
+        <li>免費版可能會顯示 <strong>Google AdMob 廣告</strong>，廣告同意由 Google UMP（User Messaging Platform）SDK 處理。沒有開發者自行製作的分析（追蹤）SDK。</li>
+        <li>Pro（一次性應用程式內購買 <code>sorifork_pro_lifetime</code>）的付款由 <strong>Google Play</strong> 處理，本應用程式不收集·保存信用卡·銀行帳戶等付款方式資訊。</li>
+        <li>天氣、AI、歌詞等外部查詢僅在您使用該功能或輸入金鑰時，由<strong>裝置直接</strong>傳送至該服務。</li>
+        <li>選用功能 <strong>AudioMuse-AI 連線</strong>由本應用程式透過獨立 HTTP API 直接連線至您自行安裝·營運的獨立免費開源（無關聯）伺服器；本應用程式不包含 AudioMuse-AI 本體、SDK、程式碼、分析模型或容器。即使不連線，播放·搜尋·歌詞等基本功能仍可獨立正常運作。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>02 僅保存在裝置上的資訊</h2>
+      <p>以下資訊保存在應用程式專用儲存空間，不會傳送給開發者。解除安裝應用程式或在裝置設定中清除應用程式資料後，這些資訊會一併刪除。</p>
+      <table>
+        <tr><th>項目</th><th>用途</th><th>保存位置</th></tr>
+        <tr><td>音樂伺服器位址·帳號·密碼</td><td>連線您自己的伺服器</td><td>裝置應用程式專用檔案 <code>server_config.json</code>（登出時刪除）</td></tr>
+        <tr><td>Gemini · OpenAI 相容 API 金鑰</td><td>使用您自己的金鑰（BYOK）呼叫 AI 功能</td><td>裝置安全儲存空間</td></tr>
+        <tr><td>歌詞·翻譯快取、播放位置、設定</td><td>快速顯示與保留設定</td><td>裝置應用程式專用儲存空間</td></tr>
+        <tr><td>錯誤環形日誌、匿名使用者 ID</td><td>排查原因·顯示回饋作者（例：<code>사용자15787246</code>）</td><td>裝置應用程式專用儲存空間</td></tr>
+        <tr><td>Pro 權限·試用開始時間·廣告顯示/觀看進度、UMP 同意狀態</td><td>維持 Pro 功能、限制免費版廣告次數</td><td>裝置安全儲存空間（<code>pickle_music.entitlement.state.v1</code>）· Google UMP SDK 保存在裝置內的同意資訊</td></tr>
+        <tr><td>AudioMuse-AI 伺服器位址·設定、API 權杖</td><td>連線您自行安裝的 AudioMuse-AI 伺服器（音色相似歌曲）</td><td>伺服器位址·設定保存在裝置應用程式專用儲存空間，API 權杖保存在裝置安全儲存空間。在 設定 → AudioMuse-AI 點選「斷開連線（刪除權杖）」會嘗試刪除裝置安全儲存空間中的權杖並關閉使用。若因裝置安全儲存空間錯誤導致刪除失敗，權杖可能殘留在裝置上；此時可重試「斷開連線」，或透過清除應用程式資料·解除安裝應用程式進行清理</td></tr>
+      </table>
+      <p>本應用程式僅連線至您輸入的伺服器位址，其通訊內容開發者無法查看。為支援本機伺服器，也允許使用 <code>http://</code>；對外部伺服器建議使用 <code>https://</code>。</p>
+    </section>
+
+    <section class="card">
+      <h2>03 僅在您開啟時才會傳送至外部的資訊</h2>
+      <p>以下功能僅在您主動開啟或輸入資訊時運作，應用程式會<strong>直接</strong>向該服務提出請求，開發者沒有中轉伺服器。</p>
+      <table>
+        <tr><th>功能</th><th>傳送內容</th><th>接收方</th><th>條件</th></tr>
+        <tr><td>AI 推薦·對話式搜尋（BYOK）</td><td>搜尋語句、音樂庫資訊（曲名·演出者·專輯）、您選擇的圖片</td><td>您選擇的供應商（Google Gemini 或 OpenAI 相容供應商）</td><td>僅在輸入您自己的 API 金鑰並執行 AI 功能時</td></tr>
+        <tr><td>自動取得目前天氣</td><td>大致的位置座標（緯度·經度）</td><td>Open-Meteo</td><td>僅在允許位置權限時</td></tr>
+        <tr><td>歌詞查詢（伺服器沒有時）</td><td>曲名·演出者·專輯名·歌曲長度</td><td>LRCLIB 或您設定的歌詞 API</td><td>僅在伺服器沒有歌詞且開啟歌詞查詢時</td></tr>
+        <tr><td>QR 裝置移轉</td><td>相機畫面或您選擇的 1 張圖片</td><td>僅在裝置內處理</td><td>僅在開啟 QR 掃描畫面時。不保存·不傳送</td></tr>
+        <tr><td>AudioMuse-AI 音色相似歌曲（音訊混音）</td><td>基準曲的伺服器項目 ID（<code>item_id</code>）、相似歌曲查詢參數（數量·伺服器名稱·氛圍等）、<code>Authorization: Bearer</code> API 權杖</td><td>您自行安裝·指定的本人 AudioMuse-AI 伺服器</td><td>僅在 設定 → AudioMuse-AI 輸入伺服器位址與 API 權杖並開啟使用時。但使用者自行點選「測試連線」時，即使處於關閉狀態，也會為確認伺服器連線傳送 <code>health</code>（免認證）·<code>version</code>·<code>active_tasks</code>（需認證）狀態查詢請求（不傳送 <code>item_id</code>·相似歌曲查詢參數）</td></tr>
+      </table>
+      <p>各外部服務的資訊處理適用該服務各自的隱私權政策。您輸入的 AI 金鑰與請求內容不會傳給開發者。</p>
+      <p><strong>AudioMuse-AI</strong> 是獨立的免費開源專案（無關聯），與 SoriFork Music 沒有官方合作關係。本應用程式不在 APK 中包含或修改·散布 AudioMuse-AI 本體、SDK、程式碼、分析模型或容器，僅直接傳送至您指定的本人伺服器位址，不經過開發者伺服器。API 金鑰·權杖、聆聽紀錄、音源原檔不會傳送給開發者、Sentry 或廣告。可在 設定 → AudioMuse-AI 的「斷開連線（刪除權杖）」中嘗試刪除裝置上保存的 API 權杖並關閉使用以停止請求（若因裝置安全儲存空間錯誤導致刪除失敗，權杖可能殘留，可重試「斷開連線」或清除應用程式資料·解除安裝應用程式）；相似歌曲工作階段快取僅保存在記憶體中，關閉應用程式即消失，保存的設定會在清除應用程式資料或解除安裝應用程式時刪除。</p>
+    </section>
+
+    <section class="card">
+      <h2>04 錯誤診斷（Sentry）與改進意見</h2>
+      <p>為提升應用程式穩定性，應用程式會自動傳送部分資訊至錯誤回報服務 <strong>Sentry</strong>（sentry.io）。此自動傳送是首次啟動畫面中的<strong>可選項目</strong>，可隨時在設定中關閉。關閉後不會傳送自動錯誤·無回應回報。</p>
+      <ul>
+        <li><strong>傳送項目</strong>：應用程式版本、作業系統·裝置型號、錯誤訊息·堆疊追蹤、問題發生前的操作紀錄（breadcrumb）、匿名使用者 ID（「사용자」加 8 位隨機數字）</li>
+        <li><strong>不收集項目</strong>：姓名·電子郵件·電話號碼等基本個人資訊、密碼、聊天內容、驗證權杖·API 金鑰、螢幕擷取畫面、效能追蹤</li>
+        <li><strong>遮罩</strong>：傳送前會將 API 金鑰、密碼、Authorization/Bearer 標頭、Subsonic 權杖參數（<code>p=</code>, <code>t=</code>, <code>s=</code>）取代為 <code>[REDACTED]</code></li>
+        <li><strong>改進意見</strong>：在設定的「傳送改進建議」中，僅傳送您直接輸入的文字與匿名 ID。即使關閉自動傳送，此手動傳送仍可使用。</li>
+      </ul>
+      <p>傳送目的僅為排查錯誤·無回應原因並改進品質，不會用於廣告、出售或使用者側寫。</p>
+    </section>
+
+    <section class="card">
+      <h2>05 權限與用途</h2>
+      <table>
+        <tr><th>權限</th><th>用途</th><th>是否必要</th></tr>
+        <tr><td>相機（<code>CAMERA</code>）</td><td>透過 QR 碼將伺服器設定移轉至其他裝置時僅用於掃描。不保存·不傳送拍攝內容</td><td>選用（僅 QR 移轉時）</td></tr>
+        <tr><td>位置</td><td>AI 分頁自動取得目前天氣。拒絕後仍可手動選擇地區</td><td>選用</td></tr>
+        <tr><td>網際網路（<code>INTERNET</code>）</td><td>音樂伺服器串流·歌詞·天氣·AI 通訊，廣告·商店付款通訊</td><td>必要</td></tr>
+        <tr><td>廣告 ID（<code>com.google.android.gms.permission.AD_ID</code>）</td><td>Google Mobile Ads SDK 的廣告放送·頻率上限·成效評估·防詐騙。可在 Android 設定中重設·刪除廣告 ID</td><td>顯示廣告時（免費版）</td></tr>
+        <tr><td>應用程式內購買（<code>com.android.vending.BILLING</code>）</td><td>透過 Google Play 購買·恢復 Pro 一次性商品（<code>sorifork_pro_lifetime</code>）</td><td>選用（購買 Pro 時）</td></tr>
+        <tr><td>背景播放</td><td>螢幕關閉時仍維持播放與媒體通知·鎖定畫面控制</td><td>必要（播放時）</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>06 保存期限·刪除方式</h2>
+      <ul>
+        <li><strong>裝置內資料</strong>：解除安裝應用程式或在裝置設定中清除儲存空間即可全部刪除。登出會刪除伺服器連線資訊。</li>
+        <li><strong>錯誤診斷（Sentry）</strong>：為排查錯誤所需期間保存後，依 Sentry 的保存政策刪除。如需刪除，請透過下方聯絡信箱提出請求。</li>
+        <li><strong>外部服務</strong>：傳送至 Open-Meteo·LRCLIB·AI 供應商的請求，依各服務的政策保存。</li>
+        <li><strong>廣告·付款</strong>：廣告顯示·互動資訊由 Google 依其自身政策處理·保存。Google Play 購買紀錄保存在 Google Play 帳號中，應用程式僅在裝置上保存 Pro 權限狀態。解除安裝應用程式或清除應用程式資料會刪除裝置上的權限狀態，可透過「恢復購買」重新確認 Play 帳號中的購買。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>07 第三方提供·出售·廣告·應用程式內購買</h2>
+      <p>開發者不會出售、出租所收集的資訊，也不會為行銷目的提供，且沒有開發者自行製作的行為分析 SDK 或聯盟追蹤。但本應用程式包含以下第三方 SDK。</p>
+      <table>
+        <tr><th>類別</th><th>第三方</th><th>處理的資訊</th><th>目的·條件</th></tr>
+        <tr><td>廣告</td><td>Google AdMob（Google Mobile Ads SDK）</td><td>IP 位址（可能用於估算大致位置）、應用程式啟動·點擊·影片觀看等應用程式互動、診斷資訊（當機日誌·應用程式啟動時間·卡頓率·能耗等）、Android 廣告 ID·應用程式集 ID</td><td>廣告放送·頻率上限·成效評估·分析·防詐騙。免費版請求廣告時</td></tr>
+        <tr><td>廣告同意</td><td>Google UMP SDK</td><td>同意狀態、更新同意資訊過程中處理的裝置·應用程式資訊</td><td>提供同意表單·隱私權選項。同意資訊更新可能在應用程式啟動時處理，同意表單·隱私權選項項目依地區（EEA·英國·瑞士等）及 SDK 狀態顯示</td></tr>
+        <tr><td>應用程式內購買</td><td>Google Play Billing</td><td>商品 ID（<code>sorifork_pro_lifetime</code>）、購買狀態·購買確認資訊</td><td>Pro 一次性購買·恢復。使用者購買或執行「恢復購買」時、查詢 Pro 價格時、應用程式啟動·返回時透過自動訂閱 <code>purchaseStream</code> 自動確認未完成交易·Pro 權限時</td></tr>
+      </table>
+      <h3>廣告（Google AdMob·UMP）</h3>
+      <p>免費版可能透過 <strong>Google Mobile Ads SDK（AdMob）</strong>顯示插頁廣告（UTC 每日 1 次）與使用者選擇觀看的獎勵廣告（解鎖 1 項網路功能 24 小時）。在 14 天免費試用期間或 Pro 狀態下，應用程式不會請求廣告。</p>
+      <ul>
+        <li>Google Mobile Ads SDK 可能自動處理的資訊包括 IP 位址、應用程式互動紀錄、診斷資訊、裝置·帳號識別碼（廣告 ID·應用程式集 ID 等），傳輸過程以 TLS 加密。</li>
+        <li>用途為提供個人化·非個人化廣告、頻率上限、廣告成效評估、分析、防詐騙與防濫用。</li>
+        <li>可在 Android 設定中重設或刪除廣告 ID。</li>
+        <li>廣告使用的個人資訊同意由 Google <strong>UMP（User Messaging Platform）SDK</strong> 處理。應用程式可能在啟動時請求更新同意資訊（<code>requestConsentInfoUpdate</code>），此過程中裝置·應用程式資訊可能被傳送至 Google。同意表單與隱私權選項項目依地區（EEA·英國·瑞士等）及 SDK 狀態顯示；在需要同意的地區，需要顯示廣告時會顯示同意表單，並依您的選擇決定是否請求廣告。</li>
+        <li>可隨時在 設定 → <strong>關於</strong> → <strong>隱私 · 錯誤日誌</strong> 的 <strong>廣告隱私選項</strong>（<code>settings-ad-privacy-options</code>）中重新查看·變更·撤回同意（此項目依需要同意的地區及 SDK 狀態顯示）。</li>
+      </ul>
+      <h3>應用程式內購買（Google Play Billing）</h3>
+      <ul>
+        <li>Pro 商品 <code>sorifork_pro_lifetime</code> 為一次性（非消耗型）商品，付款·退款·收據由 <strong>Google Play</strong> 處理。應用程式不收集·保存信用卡號·銀行帳戶等付款方式資訊，也不營運獨立的付款伺服器。</li>
+        <li>應用程式為查詢商店價格（<code>queryProProduct</code>）、確認·核准（ACK）購買結果、恢復購買，會與 Google Play SDK 交換商品 ID·購買狀態等購買資訊。此外，應用程式在啟動·返回時會自動訂閱 <code>purchaseStream</code>，重新取得尚未核准的交易以自動確認 Pro 權限（不會產生新的扣款，僅反映已完成購買的結果·權限）。此資訊不會傳送至開發者伺服器，僅用於購買確認；購買權杖等購買確認資訊不會另行保存。</li>
+        <li>Pro 是否有效、試用開始時間、廣告顯示·觀看進度僅保存在裝置安全儲存空間。</li>
+      </ul>
+      <p>關於第三方處理的詳細內容，請參閱 <a href="https://policies.google.com/privacy?hl=zh-TW">Google 隱私權政策</a>、<a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW">Google 如何使用來自使用 Google 服務的網站或應用程式的資訊</a> 以及 <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Google Mobile Ads SDK 資料揭露</a>。</p>
+      <p><strong>AudioMuse-AI</strong> 是獨立的免費開源（無關聯），Pro 是 SoriFork 用戶端功能的付費。SoriFork Pro（一次性）付款僅適用於廣告移除·多儲存空間·進階 UI/主題·自動化等 SoriFork 用戶端獨有功能，AudioMuse-AI 基本連線與相似歌曲播放維持免費。AudioMuse-AI 請求僅直接傳送至您指定的本人伺服器，開發者伺服器不會收集。</p>
+    </section>
+
+    <section class="card">
+      <h2>08 兒童·安全·變更通知</h2>
+      <p><strong>兒童</strong>：本應用程式不面向未滿 14 歲的兒童，不會刻意收集兒童的個人資訊。</p>
+      <p><strong>安全</strong>：AI 金鑰保存在裝置安全儲存空間，錯誤·日誌傳送前會對敏感資訊進行遮罩。連接外部音樂伺服器建議使用 HTTPS。</p>
+      <p><strong>變更通知</strong>：如變更本政策，將更新頁面最上方的生效日期，重大變更會在應用程式內通知。</p>
+    </section>
+
+    <section class="card">
+      <h2>09 聯絡我們</h2>
+      <blockquote>隱私權政策·資料刪除·錯誤診斷相關諮詢：<a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a></blockquote>
+      <p>營運：SoriFork Music 開發者 · 套件名稱：<code>com.sorifork.music</code></p>
+    </section>
+
+    <footer class="foot">© 2026 SoriFork Music. 本文件為應用程式內建的隱私權政策。</footer>
+  </div>
+
+  <div class="lang-de">
+    <h1>Datenschutzrichtlinie</h1>
+    <p class="meta">Gültig ab 2026-12-21 · Überarbeitet 2026-12-26 · Paket com.sorifork.music · SoriFork Music</p>
+    <!-- Entwurf (2026-12-26): spiegelt Anzeigen (Google AdMob) und In-App-Käufe (Google Play Billing) wider. Der Wortlaut wird nach dem Release-AAB-Merged-Manifest, der Netzwerkprüfung vor der Einwilligung, dem EEA-UMP-Gerätetest und der abschließenden Google Play Data Safety bestätigt. -->
+
+    <section class="card">
+      <h2>01 Überblick</h2>
+      <p>SoriFork Music (die „App“) ist ein persönlicher Musikclient, der sich mit <strong>einem Musikserver verbindet, den Sie selbst betreiben</strong> (Navidrome / OpenSubsonic-kompatibel). Der Entwickler betreibt keinen Registrierungs- oder Kontoserver und <strong>erhebt weder Ihre Musikdateien noch Hörverlauf, Passwörter, Chat-Inhalte oder Authentifizierungstoken</strong>.</p>
+      <ul>
+        <li>Die einzigen Informationen, die der Entwickler erhebt und speichert, sind <strong>App-Fehlerdiagnosen (Absturzprotokolle und Informationen zu nicht reagierenden Apps)</strong> und Feedback, das Sie direkt senden.</li>
+        <li>Die automatische Fehlerprotokoll-Übertragung lässt sich jederzeit auf dem Erststart-Bildschirm und in den Einstellungen ein- oder ausschalten; die App funktioniert auch ohne sie vollständig.</li>
+        <li>Serververbindungsdaten, AI-API-Schlüssel, Songtext-Caches und Einstellungen verbleiben <strong>nur auf Ihrem Gerät</strong>.</li>
+        <li>In der kostenlosen Stufe können <strong>Google AdMob-Anzeigen</strong> erscheinen; die Einwilligung für Anzeigen wird über das Google UMP (User Messaging Platform) SDK verwaltet. Es gibt kein vom Entwickler erstelltes Analyse- oder Tracking-SDK.</li>
+        <li>Der einmalige Pro-In-App-Kauf (<code>sorifork_pro_lifetime</code>) wird von <strong>Google Play</strong> abgewickelt; die App erhebt oder speichert keine Karten- oder Bankdaten.</li>
+        <li>Externe Abfragen (Wetter, AI, Songtexte) werden <strong>direkt von Ihrem Gerät</strong> an den jeweiligen Dienst gesendet, nur wenn Sie die Funktion nutzen oder Ihren eigenen Schlüssel eingeben.</li>
+        <li>Die optionale <strong>AudioMuse-AI-Integration</strong> verbindet die App über eine eigenständige HTTP-API direkt mit einem separaten kostenlosen Open-Source-Server (nicht verbunden), den Sie selbst installieren und betreiben; die App enthält weder AudioMuse-AI-Engine noch SDK, Code, Analysemodelle oder Container. Ohne diese Verbindung funktionieren die Grundfunktionen der App (Wiedergabe, Suche, Songtexte usw.) eigenständig.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>02 Nur auf Ihrem Gerät gespeicherte Informationen</h2>
+      <p>Folgendes verbleibt im privaten Speicher der App und wird niemals an den Entwickler gesendet. Deinstallation der App oder Löschen ihrer Daten in den Geräteeinstellungen entfernt es.</p>
+      <table>
+        <tr><th>Element</th><th>Zweck</th><th>Speicherort</th></tr>
+        <tr><td>Musikserver-URL, Benutzername, Passwort</td><td>Verbindung zu Ihrem eigenen Server</td><td>App-private Datei <code>server_config.json</code> (wird beim Abmelden gelöscht)</td></tr>
+        <tr><td>Gemini / OpenAI-kompatible API-Schlüssel</td><td>Aufruf von AI-Funktionen mit Ihrem eigenen Schlüssel (BYOK)</td><td>Sicherer Gerätespeicher</td></tr>
+        <tr><td>Songtext-/Übersetzungs-Caches, Wiedergabepositionen, Einstellungen</td><td>Schnelle Anzeige und Beibehalten der Einstellungen</td><td>App-privater Speicher</td></tr>
+        <tr><td>Absturzprotokoll-Ringpuffer, anonyme Benutzer-ID</td><td>Fehlerdiagnose; Anzeige des Feedback-Autors (z. B. <code>사용자15787246</code>)</td><td>App-privater Speicher</td></tr>
+        <tr><td>Pro-Berechtigung, Startzeit der Testphase, Anzeigen-Anzeige/Ansehfortschritt, UMP-Einwilligungsstatus</td><td>Pro aktiv halten; Anzeigenanzahl in der kostenlosen Stufe begrenzen</td><td>Sicherer Gerätespeicher (<code>pickle_music.entitlement.state.v1</code>) · vom Google UMP SDK auf dem Gerät gespeicherte Einwilligungsinformationen</td></tr>
+        <tr><td>AudioMuse-AI-Serveradresse/-Einstellungen, API-Token</td><td>Verbindung zum von Ihnen installierten AudioMuse-AI-Server (klangähnliche Titel)</td><td>Serveradresse/-Einstellungen im app-privaten Speicher, API-Token im sicheren Gerätespeicher. „Trennen (Token löschen)“ versucht das Token aus dem sicheren Gerätespeicher zu löschen und schaltet die Nutzung aus. Schlägt das Löschen wegen eines Fehlers des sicheren Gerätespeichers fehl, kann das Token auf dem Gerät verbleiben; versuchen Sie dann erneut „Trennen“ oder löschen Sie die App-Daten bzw. deinstallieren Sie die App</td></tr>
+      </table>
+      <p>Die App kontaktiert nur die von Ihnen eingegebene Serveradresse; der Entwickler kann diesen Datenverkehr nicht sehen. <code>http://</code> ist für lokale Server erlaubt; für externe Server wird <code>https://</code> empfohlen.</p>
+    </section>
+
+    <section class="card">
+      <h2>03 Nur bei Aktivierung direkt an Dritte gesendete Informationen</h2>
+      <p>Diese Funktionen laufen nur, wenn Sie sie aktivieren oder Ihren eigenen Schlüssel eingeben, und die App richtet die Anfrage <strong>direkt</strong> an den Dienst. Es gibt keinen vom Entwickler betriebenen Relay-Server.</p>
+      <table>
+        <tr><th>Funktion</th><th>Gesendete Daten</th><th>Empfänger</th><th>Bedingung</th></tr>
+        <tr><td>AI-Empfehlungen / konversationelle Suche (BYOK)</td><td>Ihr Suchtext, Bibliotheksmetadaten (Titel/Künstler/Album), von Ihnen gewählte Bilder</td><td>Der von Ihnen gewählte Anbieter (Google Gemini oder ein OpenAI-kompatibler Anbieter)</td><td>Nur wenn Sie Ihren eigenen API-Schlüssel eingeben und eine AI-Anfrage starten</td></tr>
+        <tr><td>Automatisches aktuelles Wetter</td><td>Ungefähre Koordinaten (Breiten-/Längengrad)</td><td>Open-Meteo</td><td>Nur wenn Sie der Standortberechtigung zustimmen</td></tr>
+        <tr><td>Songtextsuche (wenn Ihr Server keine hat)</td><td>Titel, Künstler, Albumname, Dauer</td><td>LRCLIB oder eine von Ihnen konfigurierte Songtext-API</td><td>Nur wenn Ihr Server keine Songtexte hat und die Songtextsuche aktiviert ist</td></tr>
+        <tr><td>QR-Geräteübertragung</td><td>Kamerabilder oder ein einzelnes von Ihnen gewähltes Bild</td><td>Nur auf dem Gerät</td><td>Nur solange der QR-Scanner geöffnet ist. Wird nie gespeichert oder übertragen</td></tr>
+        <tr><td>AudioMuse-AI klangähnliche Titel (Klangmix)</td><td>Server-Item-ID des Ausgangstitels (<code>item_id</code>), Abfrageparameter für ähnliche Titel (Anzahl, Servername, Stimmung usw.), <code>Authorization: Bearer</code>-API-Token</td><td>Der von Ihnen installierte und angegebene eigene AudioMuse-AI-Server</td><td>Nur wenn Sie unter Einstellungen → AudioMuse-AI Serveradresse und API-Token eingeben und die Nutzung aktivieren. Ausnahme: Wenn Sie selbst auf „Verbindung testen“ tippen, sendet die App auch bei ausgeschalteter Nutzung Statusabfragen zur Serververbindung – <code>health</code> (ohne Authentifizierung), <code>version</code> und <code>active_tasks</code> (authentifiziert); <code>item_id</code> oder Abfrageparameter für ähnliche Titel werden nicht gesendet</td></tr>
+      </table>
+      <p>Diese Drittdienste verarbeiten Daten nach ihren eigenen Datenschutzrichtlinien. Ihr AI-Schlüssel und Ihre Anfrageinhalte werden niemals an den Entwickler gesendet.</p>
+      <p><strong>AudioMuse-AI</strong> ist ein separates kostenloses Open-Source-Projekt (nicht verbunden) und steht in keiner offiziellen Verbindung zu SoriFork Music. Die App fügt AudioMuse-AI-Engine, SDK, Code, Analysemodelle oder Container nicht in ihr APK ein und ändert bzw. verbreitet sie nicht; sie sendet Anfragen nur direkt an die von Ihnen angegebene Serveradresse und nie über einen Entwicklerserver. API-Schlüssel und -Token, Hörverlauf und Original-Audiodateien werden nicht an den Entwickler, Sentry oder Anzeigen gesendet. Unter Einstellungen → AudioMuse-AI können Sie mit „Trennen (Token löschen)“ versuchen, das auf dem Gerät gespeicherte API-Token zu löschen, und die Nutzung ausschalten, um Anfragen zu stoppen (schlägt das Löschen wegen eines Fehlers des sicheren Gerätespeichers fehl, kann das Token verbleiben; versuchen Sie dann erneut „Trennen“ oder löschen Sie die App-Daten bzw. deinstallieren Sie die App); der Sitzungscache für ähnliche Titel liegt nur im Speicher und verschwindet beim Schließen der App, und gespeicherte Einstellungen werden durch Löschen der App-Daten oder Deinstallation der App entfernt.</p>
+    </section>
+
+    <section class="card">
+      <h2>04 Fehlerdiagnose (Sentry) und Feedback</h2>
+      <p>Zur Verbesserung der Stabilität kann die App automatisch Fehlerinformationen an <strong>Sentry</strong> (sentry.io) senden. Diese automatische Übertragung ist ein <strong>optionaler Punkt</strong> auf dem Erststart-Bildschirm und kann jederzeit in den Einstellungen deaktiviert werden. Wenn sie deaktiviert ist, werden automatische Fehler- und Nicht-Reagieren-Berichte nicht gesendet.</p>
+      <ul>
+        <li><strong>Gesendet</strong>: App-Version, Betriebssystem und Gerätemodell, Fehlermeldung und Stacktrace, Breadcrumbs bis zum Problem, anonyme Benutzer-ID (das Wort „사용자“ plus 8 Zufallsziffern)</li>
+        <li><strong>Nicht erhoben</strong>: persönliche Daten wie Name, E-Mail oder Telefonnummer; Passwörter; Chat-Inhalte; Authentifizierungstoken und API-Schlüssel; Bildschirmfotos; Leistungs-Traces</li>
+        <li><strong>Maskierung</strong>: Unmittelbar vor dem Senden werden API-Schlüssel, Passwörter, Authorization/Bearer-Header und Subsonic-Token-Parameter (<code>p=</code>, <code>t=</code>, <code>s=</code>) durch <code>[REDACTED]</code> ersetzt</li>
+        <li><strong>Feedback</strong>: „Feedback senden“ in den Einstellungen sendet nur den von Ihnen eingegebenen Text und die anonyme ID. Dieses manuelle Senden funktioniert auch bei deaktivierter automatischer Übertragung.</li>
+      </ul>
+      <p>Diese Daten werden ausschließlich zur Diagnose von Fehlern und Nicht-Reagieren-Problemen sowie zur Qualitätsverbesserung verwendet; sie werden nie für Werbung, Verkauf oder Profiling genutzt.</p>
+    </section>
+
+    <section class="card">
+      <h2>05 Berechtigungen und Zwecke</h2>
+      <table>
+        <tr><th>Berechtigung</th><th>Zweck</th><th>Erforderlich</th></tr>
+        <tr><td>Kamera (<code>CAMERA</code>)</td><td>Nur Scannen von QR-Codes, um Servereinstellungen auf ein anderes Gerät zu übertragen; keine Fotos werden gespeichert oder gesendet</td><td>Optional (nur QR-Übertragung)</td></tr>
+        <tr><td>Standort</td><td>Automatisches aktuelles Wetter im AI-Tab; bei Ablehnung können Sie eine Region manuell wählen</td><td>Optional</td></tr>
+        <tr><td>Internet (<code>INTERNET</code>)</td><td>Streaming vom Musikserver, Songtexte, Wetter und AI-Anfragen; Anzeigen- und Store-Kaufdatenverkehr</td><td>Erforderlich</td></tr>
+        <tr><td>Werbe-ID (<code>com.google.android.gms.permission.AD_ID</code>)</td><td>Anzeigenauslieferung, Frequenzbegrenzung, Messung und Betrugsprävention durch das Google Mobile Ads SDK. Sie können Ihre Werbe-ID in den Android-Einstellungen zurücksetzen oder löschen</td><td>Wenn Anzeigen gezeigt werden (kostenlose Stufe)</td></tr>
+        <tr><td>In-App-Käufe (<code>com.android.vending.BILLING</code>)</td><td>Kauf und Wiederherstellung des einmaligen Pro-Produkts (<code>sorifork_pro_lifetime</code>) über Google Play</td><td>Optional (beim Kauf von Pro)</td></tr>
+        <tr><td>Hintergrundwiedergabe</td><td>Audio und Medienbenachrichtigung/Sperrbildschirm-Steuerung weiter abspielen, während der Bildschirm aus ist</td><td>Erforderlich (während der Wiedergabe)</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>06 Aufbewahrung und Löschung</h2>
+      <ul>
+        <li><strong>Gerätedaten</strong>: Deinstallation der App oder Löschen ihres Speichers in den Geräteeinstellungen entfernt alles. Bei der Abmeldung wird die Serververbindungsdatei gelöscht.</li>
+        <li><strong>Sentry-Diagnosen</strong>: Werden so lange aufbewahrt, wie für die Fehleranalyse nötig, und dann gemäß Sentry-Aufbewahrung entfernt. Für eine Löschungsanfrage schreiben Sie uns unten per E-Mail.</li>
+        <li><strong>Drittdienste</strong>: Anfragen an Open-Meteo, LRCLIB oder Ihren AI-Anbieter werden gemäß der Richtlinie des jeweiligen Dienstes aufbewahrt.</li>
+        <li><strong>Anzeigen und Käufe</strong>: Informationen zur Anzeigenanzeige und -interaktion werden von Google nach seinen eigenen Richtlinien verarbeitet und aufbewahrt. Der Google Play-Kaufverlauf bleibt in Ihrem Google Play-Konto; die App speichert nur ihren Pro-Berechtigungsstatus auf dem Gerät. Deinstallation der App oder Löschen ihrer Daten entfernt diesen lokalen Status, und Sie können Ihren Play-Kauf mit „Käufe wiederherstellen“ erneut prüfen.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>07 Weitergabe an Dritte, Verkauf, Anzeigen und In-App-Käufe</h2>
+      <p>Wir verkaufen oder vermieten keine Informationen und geben sie nicht zu Marketingzwecken weiter; es gibt kein vom Entwickler erstelltes SDK zur Verhaltensanalyse oder Affiliate-Tracking. Die App enthält jedoch die unten stehenden SDKs von Dritten.</p>
+      <table>
+        <tr><th>Kategorie</th><th>Dritter</th><th>Verarbeitete Daten</th><th>Zweck / Bedingung</th></tr>
+        <tr><td>Anzeigen</td><td>Google AdMob (Google Mobile Ads SDK)</td><td>IP-Adresse (kann zur Schätzung des ungefähren Standorts verwendet werden), App-Interaktionen wie App-Start, Tipps und Videoansichten, Diagnoseinformationen (Absturzprotokolle, App-Startzeit, Hängerrate, Energieverbrauch usw.), Android-Werbe-ID und App-Set-ID</td><td>Anzeigenauslieferung, Frequenzbegrenzung, Messung, Analyse und Betrugsprävention. Wenn in der kostenlosen Stufe Anzeigen angefordert werden</td></tr>
+        <tr><td>Anzeigen-Einwilligung</td><td>Google UMP SDK</td><td>Einwilligungsstatus sowie Geräte-/App-Informationen, die beim Aktualisieren der Einwilligung verarbeitet werden</td><td>Einwilligungsformulare und Datenschutzoptionen. Die Einwilligungsaktualisierung kann beim App-Start erfolgen; Einwilligungsformular und Datenschutzoptionen-Kachel werden je nach Region (EEA, UK, Schweiz usw.) und SDK-Status angezeigt</td></tr>
+        <tr><td>In-App-Kauf</td><td>Google Play Billing</td><td>Produkt-ID (<code>sorifork_pro_lifetime</code>), Kaufstatus und Kaufbestätigungsdetails</td><td>Einmaliger Pro-Kauf und Wiederherstellung. Wenn Sie Pro kaufen oder „Käufe wiederherstellen“ antippen, wenn die App den Pro-Preis abfragt und beim App-Start und -Fortsetzen, wenn die App automatisch <code>purchaseStream</code> abonniert, um unvollständige Transaktionen und die Pro-Berechtigung zu prüfen</td></tr>
+      </table>
+      <h3>Anzeigen (Google AdMob · UMP)</h3>
+      <p>In der kostenlosen Stufe kann über das <strong>Google Mobile Ads SDK (AdMob)</strong> eine Interstitial-Anzeige (einmal pro UTC-Tag) und optionale Belohnungsanzeigen, die Sie ansehen möchten (schaltet eine Netzwerkfunktion für 24 Stunden frei), gezeigt werden. Während der 14-tägigen kostenlosen Testphase oder mit Pro fordert die App keine Anzeigen an.</p>
+      <ul>
+        <li>Das Google Mobile Ads SDK kann automatisch Ihre IP-Adresse, App-Interaktionsaufzeichnungen, Diagnoseinformationen sowie Geräte-/Kontokennungen (wie Werbe-ID und App-Set-ID) verarbeiten. Der Datenverkehr wird bei der Übertragung mit TLS verschlüsselt.</li>
+        <li>Zwecke sind personalisierte und nicht personalisierte Anzeigenauslieferung, Frequenzbegrenzung, Anzeigenmessung, Analyse sowie Betrugs- und Missbrauchsprävention.</li>
+        <li>Sie können Ihre Werbe-ID in den Android-Einstellungen zurücksetzen oder löschen.</li>
+        <li>Die Anzeigen-Einwilligung wird vom Google <strong>UMP (User Messaging Platform) SDK</strong> verwaltet. Beim App-Start kann die App eine Einwilligungsaktualisierung (<code>requestConsentInfoUpdate</code>) anfordern, wobei Geräte- und App-Informationen an Google gesendet werden können. Einwilligungsformular und Datenschutzoptionen-Kachel werden je nach Region (EEA, UK, Schweiz usw.) und SDK-Status angezeigt; in Regionen, in denen eine Einwilligung erforderlich ist, erscheint ein Einwilligungsformular, wenn Anzeigen benötigt werden, und Ihre Auswahl bestimmt, ob Anzeigen angefordert werden.</li>
+        <li>Sie können die Einwilligung jederzeit einsehen, ändern oder widerrufen unter Einstellungen → <strong>Info</strong> → <strong>Datenschutz · Fehlerprotokolle</strong> → <strong>Datenschutzoptionen für Anzeigen</strong> (<code>settings-ad-privacy-options</code>) (dieser Punkt wird je nach Region und SDK-Status angezeigt).</li>
+      </ul>
+      <h3>In-App-Käufe (Google Play Billing)</h3>
+      <ul>
+        <li>Das Pro-Produkt <code>sorifork_pro_lifetime</code> ist ein einmaliges (nicht verbrauchbares) Produkt; <strong>Google Play</strong> wickelt Zahlung, Erstattungen und Belege ab. Die App erhebt oder speichert keine Zahlungsdaten wie Karten- oder Banknummern und betreibt keinen Zahlungsserver.</li>
+        <li>Um Store-Preise abzufragen (<code>queryProProduct</code>), Käufe zu bestätigen und anzuerkennen (ACK) sowie Käufe wiederherzustellen, tauscht die App Kaufinformationen wie Produkt-ID und Kaufstatus mit dem Google Play SDK aus. Darüber hinaus abonniert die App beim Start und Fortsetzen automatisch <code>purchaseStream</code> und sammelt unvollständige Transaktionen erneut ein, um die Pro-Berechtigung automatisch zu prüfen (dies löst keine neue Belastung aus; es spiegelt nur das Ergebnis und die Berechtigung eines bereits getätigten Kaufs wider). Diese Informationen werden nicht an einen Entwicklerserver gesendet und nur zur Kaufbestätigung verwendet. Kaufbestätigungsdetails wie Kauf-Token werden nicht separat gespeichert.</li>
+        <li>Ob Pro aktiv ist, die Startzeit der Testphase und der Anzeigen-Anzeige/Ansehfortschritt werden nur im sicheren Gerätespeicher gespeichert.</li>
+      </ul>
+      <p>Für Details zur Verarbeitung durch Dritte siehe die <a href="https://policies.google.com/privacy?hl=de">Google Datenschutzerklärung</a>, <a href="https://policies.google.com/technologies/partner-sites?hl=de">Wie Google Informationen von Websites oder Apps verwendet, die Google-Dienste nutzen</a> und die <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Datenoffenlegung des Google Mobile Ads SDK</a>.</p>
+      <p><strong>AudioMuse-AI</strong> ist ein separates kostenloses Open-Source-Projekt (nicht verbunden), und Pro ist ein Kauf für SoriFork-Clientfunktionen. Der einmalige SoriFork-Pro-Kauf gilt nur für SoriFork-eigene Clientfunktionen wie Werbeentfernung, mehrere Speicherorte, erweiterte UI/Themes und Automatisierung; die grundlegende AudioMuse-AI-Verbindung und die Wiedergabe ähnlicher Titel bleiben kostenlos. Anfragen an AudioMuse-AI werden nur direkt an den von Ihnen angegebenen Server gesendet und nicht von einem Entwicklerserver erfasst.</p>
+    </section>
+
+    <section class="card">
+      <h2>08 Kinder, Sicherheit und Änderungen</h2>
+      <p><strong>Kinder</strong>: Die App richtet sich nicht an Kinder unter 14 Jahren und erhebt nicht wissentlich personenbezogene Daten von Kindern.</p>
+      <p><strong>Sicherheit</strong>: AI-Schlüssel werden im sicheren Gerätespeicher aufbewahrt, und sensible Werte werden vor dem Senden von Fehlern/Protokollen maskiert. Für externe Musikserver wird HTTPS empfohlen.</p>
+      <p><strong>Änderungen</strong>: Wenn diese Richtlinie geändert wird, wird das Gültigkeitsdatum oben aktualisiert und wesentliche Änderungen werden in der App angekündigt.</p>
+    </section>
+
+    <section class="card">
+      <h2>09 Kontakt</h2>
+      <blockquote>Fragen zu dieser Richtlinie, zur Datenlöschung oder zur Fehlerdiagnose: <a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a></blockquote>
+      <p>Entwickler: SoriFork Music · Paket: <code>com.sorifork.music</code></p>
+    </section>
+
+    <footer class="foot">© 2026 SoriFork Music. Dieses Dokument ist die in die App eingebettete Datenschutzrichtlinie.</footer>
+  </div>
+
+  <div class="lang-fr">
+    <h1>Politique de confidentialité</h1>
+    <p class="meta">Entrée en vigueur 2026-12-21 · Révisé 2026-12-26 · Paquet com.sorifork.music · SoriFork Music</p>
+    <!-- Brouillon (2026-12-26) : reflète les annonces (Google AdMob) et les achats intégrés (Google Play Billing). Le libellé sera confirmé après le manifeste fusionné du Release AAB, la vérification réseau avant consentement, le test EEA UMP sur appareil et la validation finale de Google Play Data Safety. -->
+
+    <section class="card">
+      <h2>01 En bref</h2>
+      <p>SoriFork Music (l’« Application ») est un lecteur de musique personnel qui se connecte à <strong>un serveur musical que vous exploitez vous-même</strong> (compatible Navidrome / OpenSubsonic). Le développeur n’exploite aucun serveur d’inscription ou de compte et <strong>ne collecte ni vos fichiers musicaux, ni votre historique d’écoute, ni vos mots de passe, ni le contenu de vos discussions, ni vos jetons d’authentification</strong>.</p>
+      <ul>
+        <li>Les seules informations que le développeur collecte et conserve sont les <strong>diagnostics d’erreur de l’application (journaux de crash et informations de non-réponse)</strong> et les commentaires que vous envoyez directement.</li>
+        <li>L’envoi automatique des journaux d’erreurs peut être activé ou désactivé à tout moment sur l’écran de premier lancement et dans les Paramètres ; l’Application fonctionne pleinement lorsqu’il est désactivé.</li>
+        <li>Les informations de connexion au serveur, les clés API AI, les caches de paroles et les paramètres restent <strong>uniquement sur votre appareil</strong>.</li>
+        <li>Sur l’offre gratuite, des <strong>annonces Google AdMob</strong> peuvent s’afficher, et le consentement aux annonces est géré par le SDK Google UMP (User Messaging Platform). Il n’existe aucun SDK d’analyse ou de suivi créé par le développeur.</li>
+        <li>L’achat intégré Pro unique (<code>sorifork_pro_lifetime</code>) est traité par <strong>Google Play</strong> ; l’Application ne collecte ni ne conserve de coordonnées de carte ou de compte bancaire.</li>
+        <li>Les requêtes externes (météo, AI, paroles) sont envoyées <strong>directement depuis votre appareil</strong> au service concerné uniquement lorsque vous utilisez la fonction ou saisissez votre propre clé.</li>
+        <li>La <strong>connexion AudioMuse-AI</strong>, facultative, relie l’Application par une API HTTP indépendante directement à un serveur open source gratuit distinct (non affilié) que vous installez et exploitez vous-même ; l’Application n’inclut ni le moteur AudioMuse-AI, ni SDK, ni code, ni modèles d’analyse, ni conteneur. Sans cette connexion, les fonctions de base de l’Application (lecture, recherche, paroles, etc.) fonctionnent de manière autonome.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>02 Informations stockées uniquement sur votre appareil</h2>
+      <p>Les éléments suivants restent dans le stockage privé de l’Application et ne sont jamais envoyés au développeur. La désinstallation de l’Application ou l’effacement de ses données dans les paramètres de l’appareil les supprime.</p>
+      <table>
+        <tr><th>Élément</th><th>Finalité</th><th>Stockage</th></tr>
+        <tr><td>URL, nom d’utilisateur et mot de passe du serveur musical</td><td>Connexion à votre propre serveur</td><td>Fichier privé de l’Application <code>server_config.json</code> (supprimé à la déconnexion)</td></tr>
+        <tr><td>Clés API Gemini / compatibles OpenAI</td><td>Appel des fonctions AI avec votre propre clé (BYOK)</td><td>Stockage sécurisé de l’appareil</td></tr>
+        <tr><td>Caches de paroles/traduction, positions de lecture, paramètres</td><td>Affichage rapide et conservation des préférences</td><td>Stockage privé de l’Application</td></tr>
+        <tr><td>Tampon circulaire des journaux de crash, ID utilisateur anonyme</td><td>Diagnostic des erreurs ; affichage de l’auteur du commentaire (p. ex. <code>사용자15787246</code>)</td><td>Stockage privé de l’Application</td></tr>
+        <tr><td>Droit Pro, heure de début de l’essai, progression d’affichage/visionnage des annonces, état de consentement UMP</td><td>Maintenir Pro actif ; limiter le nombre d’annonces sur l’offre gratuite</td><td>Stockage sécurisé de l’appareil (<code>pickle_music.entitlement.state.v1</code>) · informations de consentement stockées sur l’appareil par le SDK Google UMP</td></tr>
+        <tr><td>Adresse/paramètres du serveur AudioMuse-AI, jeton API</td><td>Connexion au serveur AudioMuse-AI que vous avez installé (morceaux similaires par le son)</td><td>Adresse/paramètres dans le stockage privé de l’Application, jeton API dans le stockage sécurisé de l’appareil. « Déconnecter (supprimer le jeton) » tente de supprimer le jeton du stockage sécurisé de l’appareil et désactive l’utilisation. Si la suppression échoue à cause d’une erreur du stockage sécurisé de l’appareil, le jeton peut subsister sur l’appareil ; réessayez « Déconnecter » ou effacez les données de l’Application ou désinstallez-la</td></tr>
+      </table>
+      <p>L’Application ne contacte que l’adresse de serveur que vous saisissez ; le développeur ne peut pas voir ce trafic. <code>http://</code> est autorisé pour les serveurs locaux ; <code>https://</code> est recommandé pour les serveurs externes.</p>
+    </section>
+
+    <section class="card">
+      <h2>03 Informations envoyées directement à des tiers uniquement lorsque vous l’activez</h2>
+      <p>Ces fonctions ne s’exécutent que lorsque vous les activez ou saisissez votre propre clé, et l’Application adresse la requête <strong>directement</strong> au service. Il n’existe aucun serveur relais exploité par le développeur.</p>
+      <table>
+        <tr><th>Fonction</th><th>Données envoyées</th><th>Destinataire</th><th>Condition</th></tr>
+        <tr><td>Recommandations AI / recherche conversationnelle (BYOK)</td><td>Texte de votre requête, métadonnées de la bibliothèque (titre/artiste/album), images que vous choisissez</td><td>Le fournisseur que vous avez choisi (Google Gemini ou un fournisseur compatible OpenAI)</td><td>Uniquement lorsque vous saisissez votre propre clé API et lancez une requête AI</td></tr>
+        <tr><td>Météo actuelle automatique</td><td>Coordonnées approximatives (latitude/longitude)</td><td>Open-Meteo</td><td>Uniquement si vous accordez l’autorisation de localisation</td></tr>
+        <tr><td>Recherche de paroles (si votre serveur n’en a pas)</td><td>Titre, artiste, nom de l’album, durée</td><td>LRCLIB ou une API de paroles que vous avez configurée</td><td>Uniquement lorsque votre serveur n’a pas de paroles et que la recherche de paroles est activée</td></tr>
+        <tr><td>Transfert d’appareil par QR</td><td>Images de la caméra ou une seule image que vous choisissez</td><td>Sur l’appareil uniquement</td><td>Uniquement tant que le scanner QR est ouvert. Jamais stocké ni transmis</td></tr>
+        <tr><td>Morceaux similaires AudioMuse-AI (mix sonore)</td><td>ID d’élément serveur du morceau de départ (<code>item_id</code>), paramètres de requête de morceaux similaires (nombre, nom du serveur, ambiance, etc.), jeton API <code>Authorization: Bearer</code></td><td>Le serveur AudioMuse-AI que vous avez installé et indiqué vous-même</td><td>Uniquement lorsque vous saisissez l’adresse du serveur et le jeton API dans Paramètres → AudioMuse-AI et activez l’utilisation. Exception : si vous appuyez vous-même sur « Tester la connexion », même lorsque l’utilisation est désactivée, l’Application envoie des requêtes d’état pour vérifier la connexion au serveur — <code>health</code> (sans authentification), <code>version</code> et <code>active_tasks</code> (authentifiées) ; aucun <code>item_id</code> ni paramètre de requête de morceaux similaires n’est envoyé</td></tr>
+      </table>
+      <p>Ces services tiers traitent les données selon leurs propres politiques de confidentialité. Votre clé AI et le contenu de vos requêtes ne sont jamais envoyés au développeur.</p>
+      <p><strong>AudioMuse-AI</strong> est un projet open source gratuit distinct (non affilié), sans relation officielle avec SoriFork Music. L’Application n’inclut pas ni ne modifie/distribue le moteur, le SDK, le code, les modèles d’analyse ou le conteneur AudioMuse-AI dans son APK ; elle envoie les requêtes uniquement directement à l’adresse de serveur que vous indiquez, jamais via un serveur du développeur. Les clés et jetons API, l’historique d’écoute et les fichiers audio originaux ne sont pas envoyés au développeur, à Sentry ou aux annonces. Vous pouvez tenter de supprimer le jeton API stocké sur l’appareil et désactiver l’utilisation pour arrêter les requêtes via « Déconnecter (supprimer le jeton) » dans Paramètres → AudioMuse-AI (si la suppression échoue à cause d’une erreur du stockage sécurisé de l’appareil, le jeton peut subsister ; réessayez « Déconnecter » ou effacez les données de l’Application ou désinstallez-la) ; le cache de session des morceaux similaires reste en mémoire et disparaît à la fermeture de l’Application, et les paramètres enregistrés sont supprimés en effaçant les données de l’Application ou en la désinstallant.</p>
+    </section>
+
+    <section class="card">
+      <h2>04 Diagnostic d’erreur (Sentry) et commentaires</h2>
+      <p>Pour améliorer la stabilité, l’Application peut envoyer automatiquement des informations d’erreur à <strong>Sentry</strong> (sentry.io). Cet envoi automatique est un <strong>élément facultatif</strong> sur l’écran de premier lancement et peut être désactivé à tout moment dans les Paramètres. Lorsqu’il est désactivé, aucun rapport automatique d’erreur ou de non-réponse n’est envoyé.</p>
+      <ul>
+        <li><strong>Envoyé</strong> : version de l’Application, système d’exploitation et modèle d’appareil, message d’erreur et trace de pile, fil d’Ariane (breadcrumbs) précédant le problème, ID utilisateur anonyme (le mot « 사용자 » suivi de 8 chiffres aléatoires)</li>
+        <li><strong>Non collecté</strong> : données personnelles telles que nom, e-mail ou téléphone ; mots de passe ; contenu des discussions ; jetons d’authentification et clés API ; captures d’écran ; traces de performances</li>
+        <li><strong>Masquage</strong> : juste avant l’envoi, les clés API, mots de passe, en-têtes Authorization/Bearer et paramètres de jeton Subsonic (<code>p=</code>, <code>t=</code>, <code>s=</code>) sont remplacés par <code>[REDACTED]</code></li>
+        <li><strong>Commentaires</strong> : « Envoyer des commentaires » dans les Paramètres n’envoie que le texte que vous avez saisi et l’ID anonyme. Cet envoi manuel fonctionne même lorsque l’envoi automatique est désactivé.</li>
+      </ul>
+      <p>Ces données servent uniquement à diagnostiquer les erreurs et les problèmes de non-réponse et à améliorer la qualité ; elles ne sont jamais utilisées pour la publicité, la vente ou le profilage.</p>
+    </section>
+
+    <section class="card">
+      <h2>05 Autorisations et finalités</h2>
+      <table>
+        <tr><th>Autorisation</th><th>Finalité</th><th>Requise</th></tr>
+        <tr><td>Caméra (<code>CAMERA</code>)</td><td>Uniquement pour scanner des codes QR afin de transférer les paramètres du serveur vers un autre appareil ; aucune photo n’est stockée ni envoyée</td><td>Facultative (transfert QR uniquement)</td></tr>
+        <tr><td>Localisation</td><td>Météo actuelle automatique dans l’onglet AI ; vous pouvez choisir une région manuellement en cas de refus</td><td>Facultative</td></tr>
+        <tr><td>Internet (<code>INTERNET</code>)</td><td>Streaming du serveur musical, paroles, météo et requêtes AI ; trafic des annonces et des achats du Store</td><td>Requise</td></tr>
+        <tr><td>ID publicitaire (<code>com.google.android.gms.permission.AD_ID</code>)</td><td>Diffusion d’annonces, limitation de fréquence, mesure et prévention de la fraude par le Google Mobile Ads SDK. Vous pouvez réinitialiser ou supprimer votre ID publicitaire dans les paramètres Android</td><td>Lorsque des annonces sont affichées (offre gratuite)</td></tr>
+        <tr><td>Achats intégrés (<code>com.android.vending.BILLING</code>)</td><td>Achat et restauration du produit Pro unique (<code>sorifork_pro_lifetime</code>) via Google Play</td><td>Facultative (lors de l’achat de Pro)</td></tr>
+        <tr><td>Lecture en arrière-plan</td><td>Continuer la lecture audio et les contrôles de notification multimédia/écran verrouillé lorsque l’écran est éteint</td><td>Requise (pendant la lecture)</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>06 Conservation et suppression</h2>
+      <ul>
+        <li><strong>Données sur l’appareil</strong> : désinstaller l’Application ou effacer son stockage dans les paramètres de l’appareil supprime tout. La déconnexion supprime le fichier de connexion au serveur.</li>
+        <li><strong>Diagnostics Sentry</strong> : conservés aussi longtemps que nécessaire pour l’analyse des erreurs, puis supprimés selon la rétention Sentry. Pour demander leur suppression, écrivez-nous ci-dessous.</li>
+        <li><strong>Services tiers</strong> : les requêtes envoyées à Open-Meteo, LRCLIB ou votre fournisseur AI sont conservées selon la politique de chaque service.</li>
+        <li><strong>Annonces et achats</strong> : les informations d’affichage et d’interaction avec les annonces sont traitées et conservées par Google selon ses propres politiques. L’historique d’achat Google Play reste dans votre compte Google Play ; l’Application ne stocke que son état de droit Pro sur l’appareil. Désinstaller l’Application ou effacer ses données supprime cet état local, et vous pouvez revérifier votre achat Play avec « Restaurer les achats ».</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>07 Partage avec des tiers, vente, annonces et achats intégrés</h2>
+      <p>Nous ne vendons ni ne louons d’informations et ne les partageons pas à des fins marketing ; il n’existe aucun SDK d’analyse comportementale ou de suivi d’affiliation créé par le développeur. L’Application inclut toutefois les SDK tiers ci-dessous.</p>
+      <table>
+        <tr><th>Catégorie</th><th>Tiers</th><th>Données traitées</th><th>Finalité / condition</th></tr>
+        <tr><td>Annonces</td><td>Google AdMob (Google Mobile Ads SDK)</td><td>Adresse IP (peut servir à estimer la localisation générale), interactions avec l’Application comme le lancement, les appuis et les vues vidéo, informations de diagnostic (journaux de crash, durée de lancement de l’Application, taux de blocage, consommation d’énergie, etc.), ID publicitaire Android et ID d’ensemble d’apps</td><td>Diffusion d’annonces, limitation de fréquence, mesure, analyse et prévention de la fraude. Lorsque des annonces sont demandées sur l’offre gratuite</td></tr>
+        <tr><td>Consentement aux annonces</td><td>Google UMP SDK</td><td>État de consentement et informations sur l’appareil/l’Application traitées lors de l’actualisation du consentement</td><td>Formulaires de consentement et options de confidentialité. L’actualisation du consentement peut s’exécuter au démarrage de l’Application ; le formulaire de consentement et la tuile d’options de confidentialité s’affichent selon votre région (EEE, Royaume-Uni, Suisse, etc.) et l’état du SDK</td></tr>
+        <tr><td>Achat intégré</td><td>Google Play Billing</td><td>ID de produit (<code>sorifork_pro_lifetime</code>), état d’achat et détails de confirmation d’achat</td><td>Achat Pro unique et restauration. Lorsque vous achetez Pro ou appuyez sur « Restaurer les achats », lorsque l’Application recherche le prix Pro, et au démarrage et à la reprise de l’Application lorsqu’elle s’abonne automatiquement à <code>purchaseStream</code> pour vérifier les transactions inachevées et le droit Pro</td></tr>
+      </table>
+      <h3>Annonces (Google AdMob · UMP)</h3>
+      <p>Sur l’offre gratuite, une annonce interstitielle (une fois par jour UTC) et des annonces récompensées facultatives que vous choisissez de regarder (débloquant une fonctionnalité réseau pendant 24 heures) peuvent être affichées via le <strong>Google Mobile Ads SDK (AdMob)</strong>. Pendant l’essai gratuit de 14 jours ou avec Pro, l’Application ne demande pas d’annonces.</p>
+      <ul>
+        <li>Le Google Mobile Ads SDK peut traiter automatiquement votre adresse IP, les enregistrements d’interaction avec l’Application, les informations de diagnostic et les identifiants d’appareil/compte (tels que l’ID publicitaire et l’ID d’ensemble d’apps). Le trafic est chiffré en transit avec TLS.</li>
+        <li>Les finalités sont la diffusion d’annonces personnalisées et non personnalisées, la limitation de fréquence, la mesure des annonces, l’analyse et la prévention de la fraude et des abus.</li>
+        <li>Vous pouvez réinitialiser ou supprimer votre ID publicitaire dans les paramètres Android.</li>
+        <li>Le consentement aux annonces est géré par le <strong>SDK Google UMP (User Messaging Platform)</strong>. Au démarrage de l’Application, celle-ci peut demander une actualisation du consentement (<code>requestConsentInfoUpdate</code>), durant laquelle des informations sur l’appareil et l’Application peuvent être envoyées à Google. Le formulaire de consentement et la tuile d’options de confidentialité s’affichent selon votre région (EEE, Royaume-Uni, Suisse, etc.) et l’état du SDK ; dans les régions où un consentement est requis, un formulaire de consentement apparaît lorsqu’une annonce est nécessaire, et votre choix détermine si des annonces sont demandées.</li>
+        <li>Vous pouvez consulter, modifier ou retirer votre consentement à tout moment dans Paramètres → <strong>À propos</strong> → <strong>Confidentialité · Journaux d’erreurs</strong> → <strong>Options de confidentialité des annonces</strong> (<code>settings-ad-privacy-options</code>) (cet élément s’affiche selon votre région et l’état du SDK).</li>
+      </ul>
+      <h3>Achats intégrés (Google Play Billing)</h3>
+      <ul>
+        <li>Le produit Pro <code>sorifork_pro_lifetime</code> est un produit unique (non consommable), et <strong>Google Play</strong> gère le paiement, les remboursements et les reçus. L’Application ne collecte ni ne stocke de coordonnées de paiement telles que numéros de carte ou de compte bancaire et n’exploite aucun serveur de paiement.</li>
+        <li>Pour rechercher les prix du Store (<code>queryProProduct</code>), confirmer et accuser réception (ACK) des achats et restaurer les achats, l’Application échange des informations d’achat telles que l’ID de produit et l’état d’achat avec le SDK Google Play. En outre, au démarrage et à la reprise de l’Application, celle-ci s’abonne automatiquement à <code>purchaseStream</code> et récupère à nouveau les transactions inachevées pour vérifier automatiquement le droit Pro (cela ne déclenche aucun nouveau débit ; cela reflète uniquement le résultat et le droit d’un achat déjà effectué). Ces informations ne sont envoyées à aucun serveur du développeur et servent uniquement à la confirmation d’achat. Les détails de confirmation d’achat tels que les jetons d’achat ne sont pas stockés séparément.</li>
+        <li>L’état actif de Pro, l’heure de début de l’essai et la progression d’affichage/visionnage des annonces sont stockés uniquement dans le stockage sécurisé de l’appareil.</li>
+      </ul>
+      <p>Pour en savoir plus sur le traitement par des tiers, consultez la <a href="https://policies.google.com/privacy?hl=fr">Politique de confidentialité de Google</a>, <a href="https://policies.google.com/technologies/partner-sites?hl=fr">Comment Google utilise les informations des sites ou applications qui utilisent nos services</a> et la <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">divulgation des données du Google Mobile Ads SDK</a>.</p>
+      <p><strong>AudioMuse-AI</strong> est un projet open source gratuit distinct (non affilié) et Pro est un paiement pour les fonctions du client SoriFork. L’achat Pro unique de SoriFork s’applique uniquement aux fonctions propres au client SoriFork telles que la suppression des annonces, la prise en charge de plusieurs stockages, les UI/thèmes avancés et l’automatisation ; la connexion de base à AudioMuse-AI et la lecture des morceaux similaires restent gratuites. Les requêtes AudioMuse-AI sont envoyées uniquement directement au serveur que vous indiquez et ne sont pas collectées par un serveur du développeur.</p>
+    </section>
+
+    <section class="card">
+      <h2>08 Enfants, sécurité et modifications</h2>
+      <p><strong>Enfants</strong> : L’Application ne s’adresse pas aux enfants de moins de 14 ans et ne collecte pas sciemment de données personnelles concernant les enfants.</p>
+      <p><strong>Sécurité</strong> : Les clés AI sont conservées dans le stockage sécurisé de l’appareil et les valeurs sensibles sont masquées avant l’envoi des erreurs/journaux. HTTPS est recommandé pour les serveurs musicaux externes.</p>
+      <p><strong>Modifications</strong> : En cas de modification de cette politique, la date d’entrée en vigueur en haut est mise à jour et les modifications importantes sont annoncées dans l’Application.</p>
+    </section>
+
+    <section class="card">
+      <h2>09 Contact</h2>
+      <blockquote>Questions sur cette politique, la suppression des données ou le diagnostic d’erreur : <a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a></blockquote>
+      <p>Développeur : SoriFork Music · Paquet : <code>com.sorifork.music</code></p>
+    </section>
+
+    <footer class="foot">© 2026 SoriFork Music. Ce document est la politique de confidentialité intégrée à l’Application.</footer>
+  </div>
+
+  <div class="lang-es">
+    <h1>Política de privacidad</h1>
+    <p class="meta">Vigente desde 2026-12-21 · Revisado 2026-12-26 · Paquete com.sorifork.music · SoriFork Music</p>
+    <!-- Borrador (2026-12-26): refleja anuncios (Google AdMob) y compras integradas (Google Play Billing). El texto queda sujeto a confirmación tras el manifiesto combinado del Release AAB, la comprobación de red antes del consentimiento, la prueba EEA UMP en dispositivo y la confirmación final de Google Play Data Safety. -->
+
+    <section class="card">
+      <h2>01 De un vistazo</h2>
+      <p>SoriFork Music (la «Aplicación») es un reproductor de música personal que se conecta a <strong>un servidor de música que usted mismo opera</strong> (compatible con Navidrome / OpenSubsonic). El desarrollador no opera ningún servidor de registro o cuentas y <strong>no recopila sus archivos de música, historial de reproducción, contraseñas, contenido de chats ni tokens de autenticación</strong>.</p>
+      <ul>
+        <li>La única información que el desarrollador recopila y conserva son los <strong>diagnósticos de error de la aplicación (registros de fallos e información de falta de respuesta)</strong> y los comentarios que usted envía directamente.</li>
+        <li>El envío automático de registros de error puede activarse o desactivarse en cualquier momento en la pantalla de primer inicio y en Ajustes; la Aplicación funciona plenamente con él desactivado.</li>
+        <li>Los datos de conexión al servidor, las claves API de AI, las cachés de letras y los ajustes permanecen <strong>solo en su dispositivo</strong>.</li>
+        <li>En el plan gratuito pueden mostrarse <strong>anuncios de Google AdMob</strong>, y el consentimiento publicitario se gestiona con el SDK Google UMP (User Messaging Platform). No existe ningún SDK de análisis o seguimiento creado por el desarrollador.</li>
+        <li>La compra integrada única de Pro (<code>sorifork_pro_lifetime</code>) la procesa <strong>Google Play</strong>; la Aplicación no recopila ni almacena datos de tarjetas o cuentas bancarias.</li>
+        <li>Las consultas externas (tiempo, AI, letras) se envían <strong>directamente desde su dispositivo</strong> al servicio correspondiente solo cuando usa la función o introduce su propia clave.</li>
+        <li>La <strong>conexión con AudioMuse-AI</strong>, opcional, conecta la Aplicación mediante una API HTTP independiente directamente a un servidor open source gratuito independiente (sin afiliación) que usted instala y opera; la Aplicación no incluye el motor AudioMuse-AI, ni SDK, ni código, ni modelos de análisis, ni contenedor. Sin esa conexión, las funciones básicas de la Aplicación (reproducción, búsqueda, letras, etc.) funcionan de forma independiente.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>02 Información almacenada solo en su dispositivo</h2>
+      <p>Lo siguiente permanece en el almacenamiento privado de la Aplicación y nunca se envía al desarrollador. Desinstalar la Aplicación o borrar sus datos en los ajustes del dispositivo lo elimina.</p>
+      <table>
+        <tr><th>Elemento</th><th>Finalidad</th><th>Almacenamiento</th></tr>
+        <tr><td>URL, usuario y contraseña del servidor de música</td><td>Conexión a su propio servidor</td><td>Archivo privado de la Aplicación <code>server_config.json</code> (se elimina al cerrar sesión)</td></tr>
+        <tr><td>Claves API de Gemini / compatibles con OpenAI</td><td>Llamar a funciones de AI con su propia clave (BYOK)</td><td>Almacenamiento seguro del dispositivo</td></tr>
+        <tr><td>Cachés de letras/traducciones, posiciones de reproducción, ajustes</td><td>Visualización rápida y conservación de preferencias</td><td>Almacenamiento privado de la Aplicación</td></tr>
+        <tr><td>Búfer circular de registros de fallos, ID de usuario anónimo</td><td>Diagnóstico de errores; etiqueta del autor del comentario (p. ej. <code>사용자15787246</code>)</td><td>Almacenamiento privado de la Aplicación</td></tr>
+        <tr><td>Derecho Pro, hora de inicio de la prueba, progreso de visualización/vista de anuncios, estado de consentimiento UMP</td><td>Mantener Pro activo; limitar el número de anuncios en el plan gratuito</td><td>Almacenamiento seguro del dispositivo (<code>pickle_music.entitlement.state.v1</code>) · información de consentimiento almacenada en el dispositivo por el SDK Google UMP</td></tr>
+        <tr><td>Dirección/ajustes del servidor AudioMuse-AI, token de API</td><td>Conexión al servidor AudioMuse-AI que usted instaló (canciones similares por sonido)</td><td>Dirección/ajustes en el almacenamiento privado de la Aplicación, token de API en el almacenamiento seguro del dispositivo. «Desconectar (eliminar token)» intenta eliminar el token del almacenamiento seguro del dispositivo y desactiva el uso. Si la eliminación falla por un error del almacenamiento seguro del dispositivo, el token puede permanecer en él; vuelva a intentar «Desconectar» o borre los datos de la Aplicación o desinstálela</td></tr>
+      </table>
+      <p>La Aplicación solo contacta con la dirección de servidor que usted introduce; el desarrollador no puede ver ese tráfico. Se permite <code>http://</code> para servidores locales; se recomienda <code>https://</code> para servidores externos.</p>
+    </section>
+
+    <section class="card">
+      <h2>03 Información enviada directamente a terceros solo cuando usted lo activa</h2>
+      <p>Estas funciones solo se ejecutan cuando usted las activa o introduce su propia clave, y la Aplicación realiza la solicitud <strong>directamente</strong> al servicio. No hay ningún servidor de retransmisión operado por el desarrollador.</p>
+      <table>
+        <tr><th>Función</th><th>Datos enviados</th><th>Destinatario</th><th>Condición</th></tr>
+        <tr><td>Recomendaciones AI / búsqueda conversacional (BYOK)</td><td>Texto de su consulta, metadatos de la biblioteca (título/artista/álbum), imágenes que elija</td><td>El proveedor que eligió (Google Gemini o un proveedor compatible con OpenAI)</td><td>Solo cuando introduce su propia clave API y ejecuta una solicitud de AI</td></tr>
+        <tr><td>Tiempo actual automático</td><td>Coordenadas aproximadas (latitud/longitud)</td><td>Open-Meteo</td><td>Solo si concede el permiso de ubicación</td></tr>
+        <tr><td>Búsqueda de letras (cuando su servidor no tiene)</td><td>Título, artista, nombre del álbum, duración</td><td>LRCLIB o una API de letras que haya configurado</td><td>Solo cuando su servidor no tiene letras y la búsqueda de letras está activada</td></tr>
+        <tr><td>Transferencia de dispositivo por QR</td><td>Fotogramas de la cámara o una sola imagen que elija</td><td>Solo en el dispositivo</td><td>Solo mientras el escáner QR está abierto. Nunca se almacena ni se transmite</td></tr>
+        <tr><td>Canciones similares de AudioMuse-AI (mezcla sonora)</td><td>ID de elemento de servidor de la canción semilla (<code>item_id</code>), parámetros de consulta de canciones similares (cantidad, nombre del servidor, estado de ánimo, etc.), token de API <code>Authorization: Bearer</code></td><td>El servidor AudioMuse-AI que usted instaló e indicó</td><td>Solo cuando introduce la dirección del servidor y el token de API en Ajustes → AudioMuse-AI y activa el uso. Excepción: si usted mismo pulsa «Probar conexión», aunque el uso esté desactivado, la Aplicación envía consultas de estado para comprobar la conexión al servidor: <code>health</code> (sin autenticación), <code>version</code> y <code>active_tasks</code> (autenticadas); no se envía <code>item_id</code> ni parámetros de consulta de canciones similares</td></tr>
+      </table>
+      <p>Esos servicios de terceros procesan los datos según sus propias políticas de privacidad. Su clave AI y el contenido de sus solicitudes nunca se envían al desarrollador.</p>
+      <p><strong>AudioMuse-AI</strong> es un proyecto open source gratuito independiente (sin afiliación), sin relación oficial con SoriFork Music. La Aplicación no incluye ni modifica/distribuye el motor, SDK, código, modelos de análisis o contenedor de AudioMuse-AI en su APK; envía las solicitudes únicamente de forma directa a la dirección de servidor que usted indica, nunca a través de un servidor del desarrollador. Las claves y tokens de API, el historial de escucha y los archivos de audio originales no se envían al desarrollador, a Sentry ni a los anuncios. Puede intentar eliminar el token de API guardado en el dispositivo y desactivar el uso para detener las solicitudes con «Desconectar (eliminar token)» en Ajustes → AudioMuse-AI (si la eliminación falla por un error del almacenamiento seguro del dispositivo, el token puede permanecer; vuelva a intentar «Desconectar» o borre los datos de la Aplicación o desinstálela); la caché de sesión de canciones similares solo está en memoria y desaparece al cerrar la Aplicación, y los ajustes guardados se eliminan al borrar los datos de la Aplicación o desinstalarla.</p>
+    </section>
+
+    <section class="card">
+      <h2>04 Diagnóstico de errores (Sentry) y comentarios</h2>
+      <p>Para mejorar la estabilidad, la Aplicación puede enviar automáticamente información de errores a <strong>Sentry</strong> (sentry.io). Este envío automático es un <strong>elemento opcional</strong> en la pantalla de primer inicio y puede desactivarse en cualquier momento en Ajustes. Cuando está desactivado, no se envían informes automáticos de errores ni de falta de respuesta.</p>
+      <ul>
+        <li><strong>Se envía</strong>: versión de la Aplicación, sistema operativo y modelo del dispositivo, mensaje de error y traza de pila, migas de pan (breadcrumbs) previas al problema, ID de usuario anónimo (la palabra «사용자» más 8 dígitos aleatorios)</li>
+        <li><strong>No se recopila</strong>: datos personales como nombre, correo electrónico o teléfono; contraseñas; contenido de chats; tokens de autenticación y claves API; capturas de pantalla; trazas de rendimiento</li>
+        <li><strong>Enmascarado</strong>: justo antes del envío, las claves API, contraseñas, cabeceras Authorization/Bearer y parámetros de token Subsonic (<code>p=</code>, <code>t=</code>, <code>s=</code>) se sustituyen por <code>[REDACTED]</code></li>
+        <li><strong>Comentarios</strong>: «Enviar comentario» en Ajustes envía solo el texto que escribió y el ID anónimo. Este envío manual sigue funcionando aunque el envío automático esté desactivado.</li>
+      </ul>
+      <p>Estos datos se usan únicamente para diagnosticar errores y problemas de falta de respuesta y mejorar la calidad; nunca se usan para publicidad, venta o elaboración de perfiles.</p>
+    </section>
+
+    <section class="card">
+      <h2>05 Permisos y finalidades</h2>
+      <table>
+        <tr><th>Permiso</th><th>Finalidad</th><th>Obligatorio</th></tr>
+        <tr><td>Cámara (<code>CAMERA</code>)</td><td>Solo escanear códigos QR para transferir los ajustes del servidor a otro dispositivo; no se almacenan ni se envían fotos</td><td>Opcional (solo transferencia QR)</td></tr>
+        <tr><td>Ubicación</td><td>Tiempo actual automático en la pestaña AI; puede elegir una región manualmente si se deniega</td><td>Opcional</td></tr>
+        <tr><td>Internet (<code>INTERNET</code>)</td><td>Streaming del servidor de música, letras, tiempo y solicitudes de AI; tráfico de anuncios y compras de la tienda</td><td>Obligatorio</td></tr>
+        <tr><td>ID de publicidad (<code>com.google.android.gms.permission.AD_ID</code>)</td><td>Entrega de anuncios, limitación de frecuencia, medición y prevención de fraude por el Google Mobile Ads SDK. Puede restablecer o eliminar su ID de publicidad en los ajustes de Android</td><td>Cuando se muestran anuncios (plan gratuito)</td></tr>
+        <tr><td>Compras integradas (<code>com.android.vending.BILLING</code>)</td><td>Compra y restauración del producto Pro único (<code>sorifork_pro_lifetime</code>) mediante Google Play</td><td>Opcional (al comprar Pro)</td></tr>
+        <tr><td>Reproducción en segundo plano</td><td>Mantener la reproducción de audio y los controles de notificación multimedia/pantalla de bloqueo mientras la pantalla está apagada</td><td>Obligatorio (durante la reproducción)</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>06 Conservación y eliminación</h2>
+      <ul>
+        <li><strong>Datos del dispositivo</strong>: desinstalar la Aplicación o borrar su almacenamiento en los ajustes del dispositivo lo elimina todo. Cerrar sesión elimina el archivo de conexión al servidor.</li>
+        <li><strong>Diagnósticos de Sentry</strong>: se conservan durante el tiempo necesario para analizar los errores y luego se eliminan según la retención de Sentry. Para solicitar su eliminación, escríbanos abajo.</li>
+        <li><strong>Servicios de terceros</strong>: las solicitudes enviadas a Open-Meteo, LRCLIB o su proveedor de AI se conservan según la política de cada servicio.</li>
+        <li><strong>Anuncios y compras</strong>: la información de visualización e interacción con anuncios la procesa y conserva Google según sus propias políticas. El historial de compras de Google Play permanece en su cuenta de Google Play; la Aplicación solo almacena su estado de derecho Pro en el dispositivo. Desinstalar la Aplicación o borrar sus datos elimina ese estado local, y puede volver a comprobar su compra de Play con «Restaurar compras».</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>07 Cesión a terceros, venta, anuncios y compras integradas</h2>
+      <p>No vendemos ni alquilamos información ni la compartimos con fines de marketing, y no existe ningún SDK de análisis de comportamiento ni seguimiento de afiliados creado por el desarrollador. Sin embargo, la Aplicación incluye los siguientes SDK de terceros.</p>
+      <table>
+        <tr><th>Categoría</th><th>Tercero</th><th>Datos procesados</th><th>Finalidad / condición</th></tr>
+        <tr><td>Anuncios</td><td>Google AdMob (Google Mobile Ads SDK)</td><td>Dirección IP (puede usarse para estimar la ubicación general), interacciones con la Aplicación como inicio, toques y vistas de vídeo, información de diagnóstico (registros de fallos, tiempo de inicio de la Aplicación, tasa de bloqueos, consumo de energía, etc.), ID de publicidad de Android e ID de conjunto de aplicaciones</td><td>Entrega de anuncios, limitación de frecuencia, medición, análisis y prevención de fraude. Cuando se solicitan anuncios en el plan gratuito</td></tr>
+        <tr><td>Consentimiento de anuncios</td><td>Google UMP SDK</td><td>Estado de consentimiento e información del dispositivo/aplicación procesada al actualizar el consentimiento</td><td>Formularios de consentimiento y opciones de privacidad. La actualización del consentimiento puede ejecutarse al inicio de la Aplicación; el formulario de consentimiento y el mosaico de opciones de privacidad se muestran según su región (EEE, Reino Unido, Suiza, etc.) y el estado del SDK</td></tr>
+        <tr><td>Compra integrada</td><td>Google Play Billing</td><td>ID del producto (<code>sorifork_pro_lifetime</code>), estado de compra y detalles de confirmación de compra</td><td>Compra Pro única y restauración. Cuando compra Pro o pulsa «Restaurar compras», cuando la Aplicación consulta el precio de Pro y al iniciar y reanudar la Aplicación cuando se suscribe automáticamente a <code>purchaseStream</code> para comprobar transacciones sin finalizar y el derecho Pro</td></tr>
+      </table>
+      <h3>Anuncios (Google AdMob · UMP)</h3>
+      <p>En el plan gratuito, a través del <strong>Google Mobile Ads SDK (AdMob)</strong> pueden mostrarse un anuncio intersticial (una vez por día UTC) y anuncios recompensados opcionales que usted elija ver (que desbloquean una función de red durante 24 horas). Durante la prueba gratuita de 14 días o con Pro, la Aplicación no solicita anuncios.</p>
+      <ul>
+        <li>El Google Mobile Ads SDK puede procesar automáticamente su dirección IP, registros de interacción con la Aplicación, información de diagnóstico e identificadores de dispositivo/cuenta (como el ID de publicidad y el ID de conjunto de aplicaciones). El tráfico se cifra en tránsito con TLS.</li>
+        <li>Las finalidades son la entrega de anuncios personalizados y no personalizados, la limitación de frecuencia, la medición de anuncios, el análisis y la prevención de fraude y abuso.</li>
+        <li>Puede restablecer o eliminar su ID de publicidad en los ajustes de Android.</li>
+        <li>El consentimiento publicitario se gestiona con el <strong>SDK Google UMP (User Messaging Platform)</strong>. Al iniciar la Aplicación, esta puede solicitar una actualización de la información de consentimiento (<code>requestConsentInfoUpdate</code>), durante la cual pueden enviarse información del dispositivo y de la Aplicación a Google. El formulario de consentimiento y el mosaico de opciones de privacidad se muestran según su región (EEE, Reino Unido, Suiza, etc.) y el estado del SDK; en las regiones donde se requiere consentimiento, aparece un formulario de consentimiento cuando se necesitan anuncios, y su elección determina si se solicitan anuncios.</li>
+        <li>Puede revisar, cambiar o retirar el consentimiento en cualquier momento en Ajustes → <strong>Acerca de</strong> → <strong>Privacidad · Registros de error</strong> → <strong>Opciones de privacidad de anuncios</strong> (<code>settings-ad-privacy-options</code>) (este elemento se muestra según su región y el estado del SDK).</li>
+      </ul>
+      <h3>Compras integradas (Google Play Billing)</h3>
+      <ul>
+        <li>El producto Pro <code>sorifork_pro_lifetime</code> es un producto único (no consumible) y <strong>Google Play</strong> gestiona el pago, los reembolsos y los recibos. La Aplicación no recopila ni almacena datos de pago como números de tarjeta o de cuenta bancaria y no opera ningún servidor de pagos.</li>
+        <li>Para consultar los precios de la tienda (<code>queryProProduct</code>), confirmar y reconocer (ACK) compras y restaurar compras, la Aplicación intercambia información de compra como el ID del producto y el estado de compra con el SDK de Google Play. Además, al iniciar y reanudar la Aplicación, esta se suscribe automáticamente a <code>purchaseStream</code> y vuelve a recoger transacciones sin finalizar para comprobar automáticamente el derecho Pro (esto no inicia un nuevo cobro; solo refleja el resultado y el derecho de una compra ya realizada). Esta información no se envía a ningún servidor del desarrollador y se usa solo para confirmar la compra. Los detalles de confirmación de compra, como los tokens de compra, no se almacenan por separado.</li>
+        <li>Si Pro está activo, la hora de inicio de la prueba y el progreso de visualización/vista de anuncios se almacenan solo en el almacenamiento seguro del dispositivo.</li>
+      </ul>
+      <p>Para obtener detalles sobre el procesamiento por terceros, consulte la <a href="https://policies.google.com/privacy?hl=es">Política de privacidad de Google</a>, <a href="https://policies.google.com/technologies/partner-sites?hl=es">Cómo utiliza Google la información de sitios o aplicaciones que usan nuestros servicios</a> y la <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">divulgación de datos del Google Mobile Ads SDK</a>.</p>
+      <p><strong>AudioMuse-AI</strong> es un proyecto open source gratuito independiente (sin afiliación) y Pro es un pago por funciones del cliente SoriFork. La compra única de SoriFork Pro se aplica solo a funciones propias del cliente SoriFork como eliminación de anuncios, varios almacenamientos, UI/temas avanzados y automatización; la conexión básica con AudioMuse-AI y la reproducción de canciones similares siguen siendo gratuitas. Las solicitudes de AudioMuse-AI se envían solo directamente al servidor que usted indica y no las recopila ningún servidor del desarrollador.</p>
+    </section>
+
+    <section class="card">
+      <h2>08 Niños, seguridad y cambios</h2>
+      <p><strong>Niños</strong>: La Aplicación no está dirigida a niños menores de 14 años y no recopila a sabiendas información personal de niños.</p>
+      <p><strong>Seguridad</strong>: Las claves de AI se guardan en el almacenamiento seguro del dispositivo y los valores sensibles se enmascaran antes de enviar errores/registros. Se recomienda HTTPS para servidores de música externos.</p>
+      <p><strong>Cambios</strong>: Cuando esta política cambie, se actualizará la fecha de vigencia en la parte superior y los cambios materiales se anunciarán en la Aplicación.</p>
+    </section>
+
+    <section class="card">
+      <h2>09 Contacto</h2>
+      <blockquote>Preguntas sobre esta política, eliminación de datos o diagnóstico de errores: <a href="mailto:sk661208@gmail.com">sk661208@gmail.com</a></blockquote>
+      <p>Desarrollador: SoriFork Music · Paquete: <code>com.sorifork.music</code></p>
+    </section>
+
+    <footer class="foot">© 2026 SoriFork Music. Este documento es la política de privacidad integrada en la Aplicación.</footer>
+  </div>
 </main>
 
 <script>
   function setLang(lang) {
-    var supported = ['ko', 'en', 'ja', 'zh'];
+    var supported = ['ko', 'en', 'ja', 'zh', 'zh-tw', 'de', 'fr', 'es'];
     if (supported.indexOf(lang) < 0) lang = 'en';
     document.body.className = lang;
-    document.documentElement.lang = lang;
+    document.documentElement.lang =
+      lang === 'zh-tw' ? 'zh-TW' : lang === 'zh' ? 'zh-CN' : lang;
     for (var i = 0; i < supported.length; i++) {
       var btn = document.getElementById('btn-' + supported[i]);
       if (btn) btn.setAttribute('aria-pressed', String(supported[i] === lang));
@@ -508,7 +1158,12 @@
       var nav = (navigator.language || 'ko').toLowerCase();
       saved = nav.indexOf('ko') === 0 ? 'ko'
         : nav.indexOf('ja') === 0 ? 'ja'
-        : nav.indexOf('zh') === 0 ? 'zh' : 'en';
+        : nav.indexOf('zh') === 0
+          ? (nav.indexOf('zh-tw') === 0 || nav.indexOf('zh-hant') === 0 ||
+              nav.indexOf('zh-hk') === 0 || nav.indexOf('zh-mo') === 0) ? 'zh-tw' : 'zh'
+        : nav.indexOf('de') === 0 ? 'de'
+        : nav.indexOf('fr') === 0 ? 'fr'
+        : nav.indexOf('es') === 0 ? 'es' : 'en';
     }
     setLang(saved);
   })();
