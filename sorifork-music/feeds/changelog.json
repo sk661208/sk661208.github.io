@@ -1,0 +1,2026 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "v0.6.1248",
+      "version": "v0.6.1248",
+      "date": "2027-01-01",
+      "locales": {
+        "ko": {
+          "round": "30차",
+          "title": "Dropbox·OneDrive·WebDAV 라이브러리 통합 · 태그 보강·가사·커버 아트 · 새 기본 화면값",
+          "body": [
+            "저장소·재생 안정성 — 사용 중인 저장소를 켜면 홈·전체 곡·추천 콘텐츠가 자동으로 다시 표시되고, 꺼 둔 저장소의 곡은 캐시에 없는 스트리밍·자동 오프라인 저장·자동 다음 곡 이동에서 제외. 오디오 캐시는 길이 정보로 무결성을 검사하고 손상된 항목을 복구.",
+            "홈·추천 — 저장소가 꺼져 있을 때 홈에 원인과 설정에서 켜는 안내를 표시. 저장소를 켜고 끌 때 로컬 추천 믹스가 복원되고, 기본 저장소를 다시 켜면 부분 카탈로그를 다시 불러오며, 로딩 중에도 준비된 로컬 믹스를 먼저 보여 주고 전체 로딩이 끝나면 최종 믹스를 바로 다시 계산. 추천 로딩 상태를 구분하고 조용한 동기화가 끝나면 안내.",
+            "검색 — 색인이 갱신되면 현재 검색 결과를 자동으로 새로고침. '음악감상' 단독 검색의 결과 개수에 인덱스 저장소 결과 수를 합산하고 단어 시작 일치 결과를 우선 정렬. WebDAV·Dropbox·OneDrive의 태그 보강 결과가 검색에 반영.",
+            "Dropbox·OneDrive — 클라우드 곡의 목록·검색·재생 경로와 트랙·폴더 선택, 앨범 아트 표시를 통합하고, 폴더 범위를 고르지 않은 오류에서는 폴더 선택을 바로 열 수 있게 안내. OneDrive 스트림 주소 조회를 수정하고 오류 안내에 원인 코드를 유지. 태그 보강·커버 아트 재사용·Dropbox 동기화 화면·내장 가사 수집을 통합하고, 클라우드 카드 안내 문구를 현재 기능에 맞게 갱신.",
+            "동기화·가사·커버 — 클라우드 라이브러리 자동 동기화와 증분 태그 보강을 추가하고, 같은 곡의 LRC 파일과 내장 가사를 함께 표시. 내장 커버 이미지를 읽을 수 있는 파일 형식을 MP4·Ogg·ID3v2.4까지 확장.",
+            "WebDAV — HTTPS 연결에서 WebDAV 라이브러리 동기화·태그 보강·커버 아트·가사를 지원하고, 태그 보강 전에 저장소 곡을 먼저 확인하며 수동 스캔을 추가. 일시적 오류나 403 오류로 스캔이 실패해도 기존 라이브러리를 유지. 평문 http:// 연결은 암호화되지 않은 연결임을 안내하고, 위험을 확인해 동의한 경우에만 태그 보강을 사용하며 동의를 저장하지 못하면 시작하지 않고 다시 확인하도록 안내.",
+            "플레이어 화면 — 최초 설치·변경 전 기본값을 반투명 패널 그라데이션 효과, 배경 밝기 40%, 가사 박스 불투명도 55%, 배경 그라데이션 강도 30%로 적용. 기존에 저장한 값은 덮어쓰지 않고 '기본값 복원'도 같은 기본값으로 되돌림.",
+            "내 기기·안내 — 내 기기 폴더를 라이브러리 소스로 연결해 폴더 탭에서 곡을 보고 검색할 수 있게 함. OAuth 계정 데이터 사용 안내는 요약해 보여 주고 '자세히 보기'로 펼쳐 볼 수 있게 정리. 설정 → 정보의 공지사항·변경 이력은 앱에 포함된 공용 데이터로 표시."
+          ]
+        },
+        "en": {
+          "round": "Round 30",
+          "title": "Dropbox, OneDrive, and WebDAV library integration · Tag enrichment, lyrics, and cover art · New default player look",
+          "body": [
+            "Storage and playback stability — Turning on your active storage brings back Home, all tracks, and recommendation content automatically, and songs from storage you turned off are excluded from uncached streaming, automatic offline saving, and auto-next. The audio cache checks its integrity with length information and recovers damaged entries.",
+            "Home and recommendations — When storage is off, Home shows the reason and a shortcut to turn it on in Settings. Local recommendation mixes are restored when storage is toggled, the partial catalog reloads when the primary storage is turned back on, ready local mixes appear first even while loading, and final mixes are recalculated immediately once full loading completes. Recommendation loading states are distinguished, and a notice appears when a silent sync finishes.",
+            "Search — Current search results refresh automatically after the index updates. A single-token Music search adds index storage results to its result count and ranks word-start matches first. Tag enrichment results from WebDAV, Dropbox, and OneDrive are reflected in search.",
+            "Dropbox and OneDrive — Cloud song lists, search, and playback paths are integrated along with track and folder selection and album art display, and a folder-scope error now offers a shortcut to open the folder picker. OneDrive stream lookup is fixed and the cause code is kept in error messages. Tag enrichment, cover art reuse, the Dropbox sync screen, and embedded lyrics collection are integrated, and cloud card notices are updated to match current features.",
+            "Sync, lyrics, and covers — Automatic cloud library sync and incremental tag enrichment are added, and LRC files and embedded lyrics for the same song are shown together. Embedded cover images can now be read from more file formats (MP4, Ogg, ID3v2.4).",
+            "WebDAV — Over HTTPS connections, WebDAV library sync, tag enrichment, cover art, and lyrics are supported; tag enrichment checks the storage's songs first, and manual scan is added. Existing libraries are kept when a scan fails from a transient or 403 error. For plain http:// connections, the app explains the connection is not encrypted and uses tag enrichment only after you confirm the risk; if your consent can't be saved, it doesn't start and asks you to confirm again.",
+            "Player screen — Fresh installs and unsaved values now default to the translucent panel gradient effect, 40% background brightness, 55% lyrics box opacity, and 30% background gradient strength. Values you already saved are not overwritten, and Reset to defaults restores the same defaults.",
+            "On-device and guidance — On-device folders can be connected as a library source, so songs can be browsed and searched in the folder tab. The OAuth account data-use notice is shown as a summary with See details to expand it. Notices and Changelog under Settings → About are shown from shared data bundled in the app."
+          ]
+        },
+        "ja": {
+          "round": "第30弾",
+          "title": "Dropbox・OneDrive・WebDAV ライブラリ連携 · タグ補完・歌詞・カバーアート · 新しい既定の画面設定",
+          "body": [
+            "ストレージ・再生の安定性 — 使用中のストレージをオンにすると、ホーム・全曲・おすすめコンテンツが自動で再表示され、オフにしたストレージの曲は未キャッシュのストリーミング・自動オフライン保存・自動次の曲移動から除外されます。オーディオキャッシュは長さ情報で整合性を検査し、破損した項目を復旧します。",
+            "ホーム・おすすめ — ストレージがオフのときはホームに理由と設定でオンにする案内を表示します。ストレージの切り替えでローカルおすすめミックスが復元され、基本ストレージを再びオンにすると部分カタログを再読み込みし、読み込み中も準備できたローカルミックスを先に表示して、全体の読み込み完了直後に最終ミックスをすぐ再計算します。おすすめの読み込み状態を区別し、静かな同期が終わると案内します。",
+            "検索 — インデックスが更新されると現在の検索結果を自動で更新します。「音楽鑑賞」単独検索の件数にインデックスストレージの結果数も合算し、単語の先頭一致を優先して並べます。WebDAV・Dropbox・OneDrive のタグ補完結果が検索に反映されます。",
+            "Dropbox・OneDrive — クラウド曲の一覧・検索・再生経路と、トラック・フォルダ選択、アルバムアート表示を統合し、フォルダ範囲を選んでいないエラーではフォルダ選択をすぐ開けるよう案内します。OneDrive のストリーム取得を修正し、エラー案内に原因コードを残します。タグ補完・カバーアートの再利用・Dropbox 同期画面・内蔵歌詞の取得を統合し、クラウドカードの案内文を現在の機能に合わせて更新しました。",
+            "同期・歌詞・カバー — クラウドライブラリの自動同期と差分タグ補完を追加し、同じ曲の LRC ファイルと内蔵歌詞をあわせて表示します。内蔵カバー画像を読み取れるファイル形式を MP4・Ogg・ID3v2.4 まで広げました。",
+            "WebDAV — HTTPS 接続で WebDAV ライブラリの同期・タグ補完・カバーアート・歌詞に対応し、タグ補完の前にストレージの曲を確認するようにして手動スキャンを追加しました。一時的なエラーや 403 エラーでスキャンが失敗しても既存のライブラリを保持します。平文 http:// 接続では暗号化されていない接続であることを案内し、リスクを確認して同意した場合にのみタグ補完を使用し、同意を保存できなかったときは開始せず再確認を促します。",
+            "プレーヤー画面 — 初回インストール時の既定値と未保存の既定値を、半透明パネルのグラデーション効果・背景の明るさ 40%・歌詞ボックスの不透明度 55%・背景グラデーションの強さ 30% にしました。既存の保存値は上書きせず、「既定値に戻す」も同じ既定値に戻します。",
+            "端末内・案内 — 端末内フォルダをライブラリソースとして接続し、フォルダタブで曲を表示・検索できるようにしました。OAuth アカウントのデータ利用案内は要約して表示し、「詳細を見る」で展開できるようにしました。設定 → 情報の「お知らせ」と「変更履歴」は、アプリに含まれる共通データから表示します。"
+          ]
+        },
+        "zh": {
+          "round": "第30轮",
+          "title": "Dropbox、OneDrive、WebDAV 资料库整合 · 标签补全、歌词与封面图 · 新的默认画面设置",
+          "body": [
+            "存储与播放稳定性——开启正在使用的存储后，主页、全部歌曲和推荐内容会自动重新显示；已关闭存储的歌曲会从无缓存串流、自动离线保存和自动播放下一首中排除。音频缓存会根据长度信息校验完整性并修复损坏项。",
+            "主页与推荐——存储关闭时，主页会显示原因和在设置中开启的入口。切换存储时会恢复本地推荐混合，重新开启主存储时会重新加载部分目录，加载期间也会先显示已准备好的本地混合，完整加载结束后立即重新计算最终混合。区分推荐加载状态，并在安静同步结束时提示。",
+            "搜索——索引更新后会自动刷新当前搜索结果。“音乐欣赏”单词搜索的结果数量会合并索引存储的结果数，并优先排列词首匹配的结果。WebDAV、Dropbox、OneDrive 的标签补全结果会反映到搜索中。",
+            "Dropbox、OneDrive——整合云端歌曲的列表、搜索与播放路径，以及曲目和文件夹选择、专辑封面显示；未选择文件夹范围的错误会直接提供打开文件夹选择的入口。修复 OneDrive 串流地址查询，并在错误提示中保留原因代码。整合标签补全、封面图复用、Dropbox 同步界面与内嵌歌词读取，并按当前功能更新云端卡片提示文案。",
+            "同步、歌词与封面——新增云端资料库自动同步和增量标签补全，并把同一歌曲的 LRC 文件与内嵌歌词一起显示；可读取内嵌封面图的文件格式扩展到 MP4、Ogg、ID3v2.4。",
+            "WebDAV——在 HTTPS 连接下支持 WebDAV 资料库同步、标签补全、封面图和歌词，标签补全前会先检查存储中的歌曲，并新增手动扫描。即使因暂时性错误或 403 错误导致扫描失败，也会保留原有资料库。对于明文 http:// 连接，会提示连接未加密，只有确认风险并同意后才使用标签补全；如果同意无法保存，则不会开始并提示再次确认。",
+            "播放器画面——首次安装和更改前的默认值设为半透明面板渐变效果、背景亮度 40%、歌词框不透明度 55%、背景渐变强度 30%。不会覆盖已保存的值，“恢复默认值”也恢复为相同默认值。",
+            "本机与提示——可将本设备文件夹连接为资料库来源，并在文件夹标签中浏览和搜索歌曲。OAuth 账号数据使用说明改为摘要显示，并可用“查看详情”展开。设置 → 信息中的公告和更新记录由应用内置的共用数据显示。"
+          ]
+        },
+        "zh-TW": {
+          "round": "第30輪",
+          "title": "Dropbox、OneDrive、WebDAV 資料庫整合 · 標籤補全、歌詞與封面圖 · 新的預設畫面設定",
+          "body": [
+            "儲存與播放穩定性——開啟正在使用的儲存空間後，首頁、全部歌曲與推薦內容會自動重新顯示；已關閉儲存空間的歌曲會從無快取串流、自動離線儲存與自動播放下一首中排除。音訊快取會依長度資訊檢查完整性並復原損壞項目。",
+            "首頁與推薦——儲存空間關閉時，首頁會顯示原因與在設定中開啟的入口。切換儲存空間時會還原本地推薦混合，重新開啟主要儲存空間時會重新載入部分目錄，載入期間也會先顯示已準備好的本地混合，完整載入結束後立即重新計算最終混合。區分推薦載入狀態，並在安靜同步結束時提示。",
+            "搜尋——索引更新後會自動重新整理目前搜尋結果。「音樂欣賞」單字搜尋的結果數量會合併索引儲存空間的結果數，並優先排列詞首相符的結果。WebDAV、Dropbox、OneDrive 的標籤補全結果會反映到搜尋。",
+            "Dropbox、OneDrive——整合雲端歌曲的列表、搜尋與播放路徑，以及曲目與資料夾選擇、專輯封面顯示；未選擇資料夾範圍的錯誤會直接提供開啟資料夾選擇的入口。修正 OneDrive 串流位址查詢，並在錯誤提示中保留原因代碼。整合標籤補全、封面圖重複使用、Dropbox 同步畫面與內嵌歌詞讀取，並依目前功能更新雲端卡片提示文案。",
+            "同步、歌詞與封面——新增雲端資料庫自動同步與增量標籤補全，並將同一歌曲的 LRC 檔案與內嵌歌詞一併顯示；可讀取內嵌封面圖的檔案格式擴充至 MP4、Ogg、ID3v2.4。",
+            "WebDAV——在 HTTPS 連線下支援 WebDAV 資料庫同步、標籤補全、封面圖與歌詞，標籤補全前會先檢查儲存空間中的歌曲，並新增手動掃描。即使因暫時性錯誤或 403 錯誤導致掃描失敗，也會保留原有資料庫。對於明文 http:// 連線，會提示連線未加密，只有確認風險並同意後才使用標籤補全；如果同意無法儲存，則不會開始並提示再次確認。",
+            "播放器畫面——首次安裝與變更前的預設值設為半透明面板漸層效果、背景亮度 40%、歌詞框不透明度 55%、背景漸層強度 30%。不會覆寫已儲存的值，「恢復預設值」也恢復為相同預設值。",
+            "本機與提示——可將本裝置資料夾連接為資料庫來源，並在資料夾分頁瀏覽與搜尋歌曲。OAuth 帳號資料使用說明改為摘要顯示，並可用「查看詳情」展開。設定 → 資訊中的公告和更新記錄由應用程式內建的共用資料顯示。"
+          ]
+        },
+        "de": {
+          "round": "Runde 30",
+          "title": "Dropbox-, OneDrive- und WebDAV-Bibliotheksintegration · Tag-Anreicherung, Liedtexte und Cover · Neue Standardansicht des Spielers",
+          "body": [
+            "Speicher- und Wiedergabestabilität — Wird der aktive Speicher eingeschaltet, erscheinen Startseite, alle Titel und Empfehlungen automatisch wieder, und Titel aus ausgeschaltetem Speicher werden von nicht zwischengespeichertem Streaming, automatischem Offline-Speichern und automatischem Weiterschalten ausgeschlossen. Der Audio-Cache prüft seine Integrität anhand der Längeninformation und stellt beschädigte Einträge wieder her.",
+            "Startseite und Empfehlungen — Ist der Speicher aus, zeigt die Startseite den Grund und einen Weg, ihn in den Einstellungen einzuschalten. Beim Umschalten des Speichers werden lokale Empfehlungs-Mixes wiederhergestellt, beim erneuten Einschalten des Hauptspeichers wird der Teilkatalog neu geladen, bereite lokale Mixes erscheinen schon während des Ladens zuerst, und nach abgeschlossenem Laden werden die endgültigen Mixes sofort neu berechnet. Ladezustände der Empfehlungen werden unterschieden, und wenn eine stille Synchronisierung endet, erscheint ein Hinweis.",
+            "Suche — Nach einer Indexaktualisierung werden die aktuellen Suchergebnisse automatisch neu geladen. Die Einzelbegriff-Suche „Musik“ zählt Ergebnisse aus Indexspeichern mit und sortiert Treffer am Wortanfang zuerst. Tag-Anreicherungsergebnisse aus WebDAV, Dropbox und OneDrive fließen in die Suche ein.",
+            "Dropbox und OneDrive — Cloud-Titel lassen sich jetzt in Listen, Suche und Wiedergabewegen nutzen, dazu Titel- und Ordnerauswahl sowie Albumcover-Anzeige; bei einem Fehler wegen nicht gewähltem Ordnerbereich wird direkt zur Ordnerauswahl geführt. Die OneDrive-Stream-Abfrage ist korrigiert, und Fehlermeldungen behalten den Ursachencode. Tag-Anreicherung, Wiederverwendung von Covern, der Dropbox-Synchronisierungsbildschirm und das Sammeln eingebetteter Liedtexte sind integriert; Hinweise auf Cloud-Karten wurden an die aktuellen Funktionen angepasst.",
+            "Synchronisierung, Liedtexte und Cover — Automatische Synchronisierung der Cloud-Bibliothek und inkrementelle Tag-Anreicherung sind neu, und LRC-Dateien sowie eingebettete Liedtexte desselben Titels werden zusammen angezeigt. Eingebettete Coverbilder lassen sich jetzt aus weiteren Dateiformaten lesen (MP4, Ogg, ID3v2.4).",
+            "WebDAV — Über HTTPS-Verbindungen werden WebDAV-Bibliothekssynchronisierung, Tag-Anreicherung, Cover und Liedtexte unterstützt; die Tag-Anreicherung prüft zuerst die Titel im Speicher, und ein manueller Scan ist hinzugekommen. Schlägt ein Scan durch einen vorübergehenden oder 403-Fehler fehl, bleibt die bestehende Bibliothek erhalten. Bei einfachem http:// wird auf die unverschlüsselte Verbindung hingewiesen; die Tag-Anreicherung läuft nur nach Bestätigung des Risikos, und wenn die Einwilligung nicht gespeichert werden kann, startet sie nicht und fragt erneut nach.",
+            "Spieleransicht — Bei Neuinstallationen und ungespeicherten Werten gelten jetzt der halbtransparente Panel-Verlaufseffekt, 40 % Hintergrundhelligkeit, 55 % Deckkraft des Liedtextfelds und 30 % Stärke des Hintergrundverlaufs. Bereits gespeicherte Werte werden nicht überschrieben, und „Auf Standard zurücksetzen“ stellt dieselben Standards wieder her.",
+            "Gerät und Hinweise — Ordner auf dem Gerät lassen sich als Bibliotheksquelle verbinden, sodass Titel im Ordner-Tab angezeigt und durchsucht werden können. Der Hinweis zur Datennutzung des OAuth-Kontos wird zusammengefasst und lässt sich über „Details anzeigen“ aufklappen. Mitteilungen und Änderungsprotokoll unter Einstellungen → Info werden aus in der App mitgelieferten gemeinsamen Daten angezeigt."
+          ]
+        },
+        "fr": {
+          "round": "Série 30",
+          "title": "Intégration des bibliothèques Dropbox, OneDrive et WebDAV · Enrichissement des tags, paroles et pochettes · Nouveaux réglages d'affichage par défaut",
+          "body": [
+            "Stabilité du stockage et de la lecture — Réactiver le stockage actif fait réapparaître automatiquement l'accueil, tous les morceaux et les recommandations, et les morceaux du stockage désactivé sont exclus du streaming non mis en cache, de l'enregistrement hors ligne automatique et du passage automatique au morceau suivant. Le cache audio vérifie son intégrité à l'aide de la durée et récupère les entrées endommagées.",
+            "Accueil et recommandations — Quand le stockage est désactivé, l'accueil en indique la raison et propose de l'activer dans Paramètres. Les mix de recommandation locaux sont restaurés lors du basculement du stockage, le catalogue partiel est rechargé quand le stockage principal est réactivé, les mix locaux prêts s'affichent en premier pendant le chargement, et les mix finaux sont recalculés immédiatement une fois le chargement complet terminé. Les états de chargement des recommandations sont distingués et une annonce apparaît à la fin d'une synchronisation silencieuse.",
+            "Recherche — Les résultats de recherche actuels s'actualisent automatiquement après la mise à jour de l'index. La recherche à terme unique « Musique » additionne les résultats des stockages indexés à son total et classe d'abord les correspondances en début de mot. Les résultats d'enrichissement des tags de WebDAV, Dropbox et OneDrive sont pris en compte dans la recherche.",
+            "Dropbox et OneDrive — Les listes, la recherche et la lecture des morceaux cloud sont reliées, avec la sélection des morceaux et dossiers et l'affichage des pochettes d'album ; en cas d'erreur de dossier non sélectionné, un raccourci ouvre directement le sélecteur de dossier. La requête du flux OneDrive est corrigée et le code de cause est conservé dans les messages d'erreur. L'enrichissement des tags, la réutilisation des pochettes, l'écran de synchronisation Dropbox et la récupération des paroles intégrées sont intégrés, et les messages des cartes cloud sont mis à jour selon les fonctions actuelles.",
+            "Synchronisation, paroles et pochettes — La synchronisation automatique de la bibliothèque cloud et l'enrichissement incrémental des tags sont ajoutés, et les fichiers .lrc et les paroles intégrées d'un même morceau s'affichent ensemble. Les pochettes intégrées peuvent désormais être lues dans davantage de formats de fichier (MP4, Ogg, ID3v2.4).",
+            "WebDAV — Sur une connexion HTTPS, la synchronisation de la bibliothèque WebDAV, l'enrichissement des tags, les pochettes et les paroles sont pris en charge ; l'enrichissement vérifie d'abord les morceaux du stockage et une analyse manuelle est ajoutée. En cas d'échec d'analyse dû à une erreur temporaire ou 403, la bibliothèque existante est conservée. Pour une adresse http:// en clair, l'application signale que la connexion n'est pas chiffrée et n'utilise l'enrichissement des tags qu'après confirmation du risque ; si le consentement ne peut pas être enregistré, elle ne démarre pas et demande de confirmer à nouveau.",
+            "Écran du lecteur — À l'installation et pour les valeurs non enregistrées, les valeurs par défaut sont désormais l'effet de dégradé de panneau translucide, la luminosité de l'arrière-plan à 40 %, l'opacité du cadre des paroles à 55 % et l'intensité du dégradé d'arrière-plan à 30 %. Les valeurs déjà enregistrées ne sont pas écrasées, et « Rétablir les valeurs par défaut » restaure ces mêmes valeurs.",
+            "Appareil et informations — Les dossiers de l'appareil peuvent être connectés comme source de bibliothèque, pour afficher et rechercher les morceaux dans l'onglet des dossiers. Le message d'utilisation des données du compte OAuth est résumé et peut être déplié via « Voir les détails ». Annonces et Historique des modifications dans Paramètres → À propos s'affichent à partir de données communes intégrées à l'application."
+          ]
+        },
+        "es": {
+          "round": "Ronda 30",
+          "title": "Integración de bibliotecas Dropbox, OneDrive y WebDAV · Enriquecimiento de etiquetas, letras y portadas · Nueva configuración visual predeterminada",
+          "body": [
+            "Estabilidad de almacenamiento y reproducción — Al activar el almacenamiento en uso reaparecen automáticamente Inicio, todas las canciones y las recomendaciones, y las canciones del almacenamiento desactivado quedan excluidas del streaming sin caché, del guardado sin conexión automático y del avance automático. La caché de audio comprueba su integridad con la información de duración y recupera los elementos dañados.",
+            "Inicio y recomendaciones — Si el almacenamiento está desactivado, Inicio muestra el motivo y un acceso para activarlo en Ajustes. Las mezclas de recomendación locales se restauran al cambiar el almacenamiento, el catálogo parcial se vuelve a cargar al reactivar el almacenamiento principal, las mezclas locales listas se muestran primero durante la carga y las mezclas finales se recalculan de inmediato al terminar la carga completa. Se distinguen los estados de carga de recomendaciones y se avisa cuando termina una sincronización silenciosa.",
+            "Búsqueda — Los resultados actuales se renuevan automáticamente cuando se actualiza el índice. La búsqueda de un solo término «Música» suma los resultados de los almacenamientos indexados a su recuento y ordena primero las coincidencias al inicio de palabra. Los resultados del enriquecimiento de etiquetas de WebDAV, Dropbox y OneDrive se reflejan en la búsqueda.",
+            "Dropbox y OneDrive — Se integran las listas, la búsqueda y las rutas de reproducción de canciones en la nube, junto con la selección de pistas y carpetas y la visualización de portadas; ante un error de carpeta sin seleccionar se ofrece directamente el selector de carpeta. Se corrige la consulta de transmisión de OneDrive y se conserva el código de causa en los mensajes de error. Se integran el enriquecimiento de etiquetas, la reutilización de portadas, la pantalla de sincronización de Dropbox y la lectura de letras incrustadas, y se actualizan los avisos de las tarjetas en la nube según las funciones actuales.",
+            "Sincronización, letras y portadas — Se añaden la sincronización automática de la biblioteca en la nube y el enriquecimiento incremental de etiquetas, y los archivos .lrc y las letras incrustadas de una misma canción se muestran juntos. Las portadas incrustadas ahora se pueden leer de más formatos de archivo (MP4, Ogg, ID3v2.4).",
+            "WebDAV — En conexiones HTTPS se admiten la sincronización de la biblioteca WebDAV, el enriquecimiento de etiquetas, las portadas y las letras; el enriquecimiento comprueba primero las canciones del almacenamiento y se añade el análisis manual. Si un análisis falla por un error temporal o 403, se conserva la biblioteca existente. En conexiones http:// sin cifrar, la app avisa de que la conexión no está cifrada y solo usa el enriquecimiento de etiquetas tras confirmar el riesgo; si no se puede guardar el consentimiento, no empieza y pide confirmar de nuevo.",
+            "Pantalla del reproductor — En instalaciones nuevas y valores sin guardar, los valores predeterminados pasan a ser el efecto de degradado de panel translúcido, brillo de fondo del 40 %, opacidad del cuadro de letras del 55 % e intensidad del degradado de fondo del 30 %. Los valores ya guardados no se sobrescriben y «Restaurar valores predeterminados» restaura esos mismos valores.",
+            "Dispositivo y avisos — Las carpetas del dispositivo se pueden conectar como origen de biblioteca, para ver y buscar canciones en la pestaña de carpetas. El aviso de uso de datos de la cuenta OAuth se muestra resumido y se puede desplegar con «Ver detalles». Avisos y Novedades en Ajustes → Acerca de se muestran desde datos comunes incluidos en la app."
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.1161",
+      "version": "v0.6.1161",
+      "locales": {
+        "ko": {
+          "round": "29차",
+          "title": "홈 추천 플레이리스트 · Dropbox·OneDrive 연결 · 새 위젯 · WebDAV 폴더 재생",
+          "body": [
+            "기본 홈 순서 맨 앞에 '소리포크 뮤직 추천 플레이리스트' — 취향 기록으로 만든 추천 믹스 카드를 기본 3곡·앨범아트 2장으로 압축해 보여 주고, 설정 → 추천 플레이리스트에서 홈 표시·순서와 제외 장르·아티스트를 관리. AudioMuse 설정을 바꾸거나 해제해도 홈 추천이 자동으로 다시 계산되고, 실제 음향 점수가 반영되면 배지로 표시",
+            "Dropbox·OneDrive 계정 연결과 폴더 선택 — 카드에 '연결 가능' 배지가 붙고, 계정을 연결해 폴더를 고르면 폴더 목록과 검색을 쓸 수 있어요(읽기 전용). 폴더 선택 화면(폴더 고르기·전체 사용·계속 색인)과 재인증·범위 재선택 안내를 추가하고, OneDrive 트랙·디스크 번호와 빈 아티스트 '알 수 없는 아티스트' 표시를 정리. Google Drive는 준비 중, 클라우드 곡 재생은 최신 빌드에서 확인 중",
+            "앨범 상세 상단의 아티스트 이름을 누르면 아티스트 상세로 이동(서버가 아티스트 ID를 줄 때). 홈 화면 위젯 2×1·4×1을 새 Liquid Glass 바로 다듬고 2×1 우측 잘림·4×1 앨범명 잘림을 수정, 위젯 아트워크 캐시 크기를 제한. 큰 글꼴 2.0배에서 홈 앨범·아티스트 카드 넘침을 수정",
+            "재생·저장소 — 폴더 탭에서 WebDAV 파일 바로 재생(설정 → 저장소에 같은 서버를 등록해 켜 두면)과 모드별 동기화 WebDAV 경로 안내. 설정 → 재생 향상에 'AI 자동 이어듣기' 토글 — 다음 일반 재생부터 같은 서버 보유곡 3~4곡을 큐 끝에 한 번 추가(외부 AI 미사용). 어학·오디오북 이어듣기 위치가 모드 전환·복원 중 0:00으로 덮이던 문제와 로딩 중 경과 시간 표시를 수정",
+            "AI·안정성 — AI 추천에서 라이브러리가 일부만 색인됐을 때 보유곡이 '미보유'로 보이던 문제를 수정(확인 중·미확인 배지), AI 탭 추천을 미리 불러오고 설정을 바꾸면 새로 반영. 앱으로 돌아올 때 조건이 맞으면 최근 추가 앨범을 확인해 홈을 갱신하고, 이어질 곡을 미리 불러올 때 삭제된 저장소의 곡을 요청하지 않게 차단. 오프라인 저장 표시를 오른쪽에 고정하고 상태 갱신·삭제 확인 안전을 보강",
+            "Pro·체험 안내 문구를 정리",
+            "AI 탭의 '날씨 없음' 칩을 누를 때 위치 권한이 없으면 대략적 위치 권한을 허용할지 묻고, 허용하면 현재 날씨를 다시 불러와 추천에 반영"
+          ]
+        },
+        "en": {
+          "round": "Round 29",
+          "title": "Home recommendation playlists · Dropbox and OneDrive connection · New widgets · WebDAV folder playback",
+          "body": [
+            "'SoriFork Music recommended playlists' now comes first in the default Home order — recommendation mix cards built from your listening history show 3 songs with 2 stacked album covers in a compact layout, and Settings → Recommended playlists lets you manage Home visibility, order, and excluded genres/artists. Changing or turning off AudioMuse settings recalculates Home recommendations automatically, and an AudioMuse badge appears when its sonic score is applied",
+            "Dropbox and OneDrive account connection and folder selection — cards now show a Ready to connect badge, and after connecting an account and choosing a folder you can use the folder list and search (read-only). Added the folder picker (choose folder, use all, continue indexing) plus re-sign-in and re-select-scope notices, OneDrive track/disc number display, and a consistent Unknown artist label for blank artists. Google Drive is still coming soon, and cloud song playback is being verified on the latest build",
+            "Tap the artist name at the top of an album detail screen to open the artist details (when the server provides an artist ID). The 2×1 and 4×1 Home screen widgets were refined with the new Liquid Glass bar design, fixing right-edge clipping on 2×1 and album-name clipping on 4×1, with size limits for widget artwork caches. Fixed Home album and artist cards overflowing at 2.0× large font",
+            "Playback and storage — play WebDAV files directly from the Folders tab (register and enable the same server in Settings → Storage), with a WebDAV path hint for per-mode sync. Settings → Playback enhancement adds an AI autoplay switch that appends 3–4 songs from the same server to the end of the queue once, starting with the next normal playback in this session (no external AI). Fixed language-learning and audiobook resume positions being overwritten with 0:00 during mode switches or restore, and the loading elapsed-time display",
+            "AI and stability — fixed owned songs appearing as not owned in AI recommendations when only part of the library is indexed (Checking/Unverified badge), AI tab recommendations now load ahead and refresh when settings change. When you return to the app, recent albums are checked to refresh Home if conditions are met, and preloading upcoming audio no longer requests songs from a removed storage. The offline save badge is pinned to the right edge, with refreshed state and safer remove confirmation",
+            "Refined Pro and trial guidance messages",
+            "Tapping the No weather chip in the AI tab without location permission now asks whether to allow approximate location, and reloads the current weather into recommendations if allowed"
+          ]
+        },
+        "ja": {
+          "round": "第29弾",
+          "title": "ホームのおすすめプレイリスト · Dropbox・OneDrive 連携 · 新しいウィジェット · WebDAV フォルダ再生",
+          "body": [
+            "ホームの既定の並びの先頭に「おすすめプレイリスト」— 視聴履歴から作ったおすすめミックスカードを基本3曲・アルバムアート2枚のコンパクト表示にし、設定 → おすすめプレイリストでホームでの表示・順番・除外ジャンル・アーティストを管理できます。AudioMuse の設定を変更・解除してもホームのおすすめが自動で再計算され、実際の音響スコアが反映された曲にはバッジを表示します",
+            "Dropbox・OneDrive のアカウント接続とフォルダ選択 — カードに「接続可能」バッジが付き、アカウントを接続してフォルダを選ぶと、フォルダ一覧と検索を利用できます（読み取り専用）。フォルダ選択画面（フォルダを選ぶ・全体を使用・インデックスを続ける）や再認証・範囲の再選択の案内を追加し、OneDrive のトラック・ディスク番号と、空のアーティストを「不明なアーティスト」と表示するよう統一しました。Google Drive は準備中、クラウド曲の再生は最新ビルドで確認中です",
+            "アルバム詳細の上部にあるアーティスト名をタップすると、アーティスト詳細へ移動します（サーバーがアーティスト ID を返す場合）。ホーム画面ウィジェットの 2×1・4×1 を新しい Liquid Glass バーで整え、2×1 の右端切れ・4×1 のアルバム名切れを修正し、ウィジェットのアートワークキャッシュにサイズ制限を追加しました。大きな文字 2.0 倍でホームのアルバム・アーティストカードがはみ出す問題を修正しました",
+            "再生・ストレージ — フォルダタブで WebDAV ファイルを直接再生できるようにし（設定 → ストレージに同じサーバーを登録してオンにすると利用可能）、モード別同期の WebDAV パス案内を追加しました。設定 → 再生エンハンスに「AI 自動再生」スイッチを追加 — 今回のセッションでは次の通常再生から、音楽キューの末尾に同じサーバーの曲を3〜4曲一度だけ追加します（外部 AI は使いません）。言語学習・オーディオブックの続きの位置がモード切替や復元中に 0:00 で上書きされる問題と、読み込み中の経過時間表示を修正しました",
+            "AI・安定性 — ライブラリが一部だけインデックスされた状態で、AI おすすめの所持曲が「未所持」と表示される問題を修正し（確認中・未確認バッジ）、AI タブのおすすめを事前に読み込み、設定変更時に反映し直すようにしました。アプリに戻ったとき、条件が合えば最近追加されたアルバムを確認してホームを更新し、次に再生する曲の事前読み込みが削除されたストレージの曲を要求しないようにしました。オフライン保存表示を右端に固定し、状態更新と削除確認の安全性を強化しました",
+            "Pro・トライアルの案内文を整理しました",
+            "AI タブの「天気なし」チップをタップしたときに位置情報の権限がない場合、おおよその位置情報の許可を尋ね、許可すると現在の天気を読み込み直しておすすめに反映します"
+          ]
+        },
+        "zh": {
+          "round": "第29轮",
+          "title": "主页推荐播放列表 · Dropbox、OneDrive 连接 · 新小组件 · WebDAV 文件夹播放",
+          "body": [
+            "默认主页顺序最前面新增“推荐播放列表”——把根据收听记录生成的推荐混合卡片压缩为默认 3 首歌曲、2 张专辑封面，并可在设置 → 推荐播放列表里管理主页显示、顺序以及排除的曲风和歌手。更改或关闭 AudioMuse 设置后，主页推荐会自动重新计算，实际应用音质评分时会显示徽章",
+            "Dropbox、OneDrive 账号连接与文件夹选择——卡片会显示“可连接”徽章，连接账号并选择文件夹后，可使用文件夹列表和搜索（只读）。新增选择文件夹画面（选择文件夹、使用整个 Dropbox/OneDrive、继续建立索引）以及重新登录、重新选择范围的提示，并统一 OneDrive 曲目、碟片编号及空白歌手显示为“未知艺术家”。Google Drive 即将推出，云端歌曲播放正在最新版本中确认",
+            "点击专辑详情顶部的歌手名称可进入歌手详情（服务器提供歌手 ID 时）。主页小组件 2×1、4×1 应用了新的 Liquid Glass 条设计，修复了 2×1 右侧裁切和 4×1 专辑名裁切，并限制小组件封面缓存大小。修复了大字体 2.0 倍时主页专辑和歌手卡片溢出的问题",
+            "播放与存储——在文件夹标签页可直接播放 WebDAV 文件（在设置 → 存储中注册并开启同一服务器即可），并新增按模式同步的 WebDAV 路径提示。设置 → 播放增强新增“AI 自动续播”开关——本次会话从下一次普通播放开始，在音乐队列末尾追加一次来自同一服务器的 3–4 首歌曲（不使用外部 AI）。修复了语言学习和有声书续听位置在切换模式或恢复时被 0:00 覆盖的问题，以及加载中的已播时间显示",
+            "AI 与稳定性——修复了资料库只建立部分索引时，AI 推荐中已拥有的歌曲显示为“未拥有”的问题（确认中、未确认徽章），并提前加载 AI 标签页推荐，在设置更改时重新更新。满足条件时，回到应用会检查最近添加的专辑并刷新主页，同时，提前加载即将播放的曲目时，不再请求已删除存储中的歌曲。离线保存标记固定在右侧，并加强状态刷新和删除确认的安全性",
+            "整理了 Pro 与试用提示文案",
+            "在 AI 标签页点击“不限天气”按钮时，如果没有位置权限，会询问是否允许大致位置权限；允许后会重新获取当前天气并应用到推荐"
+          ]
+        },
+        "zh-TW": {
+          "round": "第29輪",
+          "title": "首頁推薦播放清單 · Dropbox、OneDrive 連線 · 新小工具 · WebDAV 資料夾播放",
+          "body": [
+            "預設首頁順序最前面新增「推薦播放清單」——把根據收聽紀錄產生的推薦混合卡片壓縮為預設 3 首歌曲、2 張專輯封面，並可在設定 → 推薦播放清單中管理首頁顯示、順序與排除的曲風、藝術家。變更或關閉 AudioMuse 設定後，首頁推薦會自動重新計算，實際套用音質評分時會顯示徽章",
+            "Dropbox、OneDrive 帳號連線與資料夾選擇——卡片會顯示「可連線」徽章，連線帳號並選擇資料夾後，可使用資料夾清單和搜尋（唯讀）。新增選擇資料夾畫面（選擇資料夾、使用整個 Dropbox/OneDrive、繼續建立索引）以及重新登入、重新選擇範圍的提示，並統一 OneDrive 曲目、唱片編號及空白藝術家顯示為「未知藝人」。Google Drive 即將推出，雲端歌曲播放正在最新版本中確認",
+            "點擊專輯詳情頂部的藝人名稱可進入藝人詳情（伺服器提供藝人 ID 時）。首頁小工具 2×1、4×1 套用新的 Liquid Glass 條設計，修正了 2×1 右側裁切與 4×1 專輯名稱裁切，並限制小工具封面快取大小。修正了大字型 2.0 倍時首頁專輯與藝人卡片溢出的問題",
+            "播放與儲存——在資料夾分頁可直接播放 WebDAV 檔案（在設定 → 儲存空間登錄並開啟同一部伺服器即可），並新增各模式同步的 WebDAV 路徑提示。設定 → 播放增強新增「AI 自動續播」開關——本次工作階段從下一次一般播放開始，在音樂佇列末尾追加一次來自同一伺服器的 3–4 首歌曲（不使用外部 AI）。修正了語言學習與有聲書續聽位置在切換模式或還原時被 0:00 覆蓋的問題，以及載入中的已播時間顯示",
+            "AI 與穩定性——修正了資料庫只建立部分索引時，AI 推薦中已擁有的歌曲顯示為「未擁有」的問題（確認中、未確認徽章），並提前載入 AI 分頁推薦，在設定變更時重新更新。符合條件時，回到應用程式會檢查最近新增的專輯並重新整理首頁，同時，提前載入即將播放的曲目時，不再要求已刪除儲存空間的歌曲。離線儲存標記固定在右側，並加強狀態更新與刪除確認的安全性",
+            "整理了 Pro 與試用提示文案",
+            "在 AI 分頁點擊「不限天氣」按鈕時，如果沒有位置權限，會詢問是否允許大致位置權限；允許後會重新取得目前天氣並套用到推薦"
+          ]
+        },
+        "de": {
+          "round": "Runde 29",
+          "title": "Start-Empfehlungsplaylists · Dropbox- und OneDrive-Verbindung · Neue Widgets · WebDAV-Ordnerwiedergabe",
+          "body": [
+            "„Empfohlene Playlists“ steht jetzt standardmäßig zuerst auf der Startseite — die aus deinem Hörverlauf erstellten Mix-Karten zeigen kompakt 3 Titel und 2 gestapelte Albumcover; unter Einstellungen → Empfohlene Playlists verwaltest du Anzeige, Reihenfolge sowie ausgeschlossene Genres und Künstler. Änderungen oder das Ausschalten der AudioMuse-Einstellungen berechnen die Start-Empfehlungen automatisch neu, und ein AudioMuse-Badge erscheint, wenn die akustische Bewertung angewendet wurde",
+            "Dropbox- und OneDrive-Kontoverbindung und Ordnerauswahl — Karten zeigen jetzt das Badge „Verbindbar“; nach dem Verbinden eines Kontos und Auswählen eines Ordners kannst du die Ordnerliste und die Suche nutzen (schreibgeschützt). Neu sind der Ordnerauswahl-Bildschirm (Ordner wählen, ganzes Dropbox/OneDrive verwenden, Indexierung fortsetzen), Hinweise zum erneuten Anmelden und erneuten Auswählen des Bereichs, die Anzeige von Track- und Disc-Nummern bei OneDrive sowie die einheitliche Kennzeichnung leerer Künstler als „Unbekannter Künstler“. Google Drive ist weiterhin demnächst, die Cloud-Titelwiedergabe wird in der neuesten Version noch geprüft",
+            "Tippe auf den Künstlernamen oben in der Albumdetailansicht, um die Künstlerdetails zu öffnen (wenn der Server eine Künstler-ID liefert). Die Start-Widgets 2×1 und 4×1 wurden mit der neuen Liquid-Glass-Leiste überarbeitet; rechts abgeschnittene Inhalte bei 2×1 und abgeschnittene Albumnamen bei 4×1 sind behoben, und Widget-Artwork-Caches sind größenbegrenzt. Ein Überlaufen der Start-Album- und Künstlerkarten bei großer Schrift (2,0×) wurde behoben",
+            "Wiedergabe und Speicher — WebDAV-Dateien lassen sich jetzt direkt im Ordner-Tab abspielen (denselben Server unter Einstellungen → Speicher registrieren und aktivieren), dazu ein WebDAV-Pfadhinweis für die Synchronisierung je Modus. Unter Einstellungen → Wiedergabeverbesserung gibt es den Schalter „KI-Autoplay“: Ab der nächsten normalen Wiedergabe in dieser Sitzung werden einmalig 3–4 Titel desselben Servers an das Ende der Musikwarteschlange gehängt (ohne externe KI). Die Weiterhörposition bei Sprachlerninhalten und Hörbüchern wird beim Moduswechsel oder Wiederherstellen nicht mehr mit 0:00 überschrieben, und die Zeitangabe beim Laden wurde korrigiert",
+            "KI und Stabilität — behoben: In KI-Empfehlungen erschienen eigene Titel als „nicht vorhanden“, wenn nur ein Teil der Bibliothek indexiert war (Badges „Wird geprüft“/„Ungeprüft“); Empfehlungen im KI-Tab werden jetzt im Voraus geladen und bei Einstellungsänderungen neu übernommen. Beim Zurückkehren zur App werden neu hinzugefügte Alben geprüft und die Startseite aktualisiert, wenn die Bedingungen erfüllt sind; das Laden bevorstehender Titel im Voraus fordert keine Titel mehr aus entfernten Speichern an. Die Offline-Speichermarkierung ist rechts fixiert, mit aktualisiertem Status und sichererer Löschbestätigung",
+            "Hinweise zu Pro und Testphase überarbeitet",
+            "Beim Tippen auf den Chip „Kein Wetter“ im KI-Tab wird ohne Standortzugriff gefragt, ob der ungefähre Standort erlaubt werden soll; nach Zustimmung wird das aktuelle Wetter neu geladen und in die Empfehlungen einbezogen"
+          ]
+        },
+        "fr": {
+          "round": "Série 29",
+          "title": "Playlists recommandées sur l'accueil · Connexion Dropbox et OneDrive · Nouveaux widgets · Lecture des dossiers WebDAV",
+          "body": [
+            "« Playlists recommandées » apparaît désormais en premier dans l'ordre par défaut de l'accueil — les cartes de mix créées à partir de votre historique affichent en format compact 3 morceaux et 2 pochettes d'album empilées, et Paramètres → Playlists recommandées permet de gérer l'affichage sur l'accueil, l'ordre et les genres/artistes exclus. Modifier ou désactiver les réglages AudioMuse recalcule automatiquement les recommandations de l'accueil, et un badge AudioMuse s'affiche lorsque le score sonore est appliqué",
+            "Connexion des comptes Dropbox et OneDrive et choix du dossier — les cartes affichent le badge « Connexion possible » ; après avoir connecté un compte et choisi un dossier, vous pouvez utiliser la liste des dossiers et la recherche (lecture seule). Ajout de l'écran de sélection de dossier (choisir un dossier, utiliser tout Dropbox/OneDrive, continuer l'indexation), des messages de reconnexion et de re-sélection de la portée, des numéros de piste et de disque OneDrive, et du libellé uniforme « Artiste inconnu » pour les artistes vides. Google Drive est toujours bientôt disponible et la lecture des morceaux cloud est encore en cours de vérification sur la dernière version",
+            "Touchez le nom de l'artiste en haut de la fiche d'un album pour ouvrir les détails de l'artiste (lorsque le serveur fournit un identifiant d'artiste). Les widgets 2×1 et 4×1 de l'écran d'accueil sont repensés avec la nouvelle barre Liquid Glass ; correction de la coupure à droite du 2×1 et du nom d'album coupé du 4×1, avec une limite de taille pour le cache des pochettes du widget. Correction du débordement des cartes d'album et d'artiste de l'accueil en grande police (2,0×)",
+            "Lecture et stockage — les fichiers WebDAV se lisent directement depuis l'onglet Dossiers (ajoutez et activez le même serveur dans Paramètres → Stockage) avec une indication de chemin WebDAV pour la synchronisation par mode. Paramètres → Améliorations de lecture ajoute l'interrupteur « Lecture automatique IA » : dès la prochaine lecture normale de cette session, ajoute une fois 3 à 4 morceaux du même serveur à la fin de la file musicale (sans IA externe). Correction de la position de reprise des contenus d'apprentissage et des livres audio écrasée par 0:00 lors d'un changement de mode ou d'une restauration, et de l'affichage du temps écoulé pendant le chargement",
+            "IA et stabilité — correction des morceaux possédés affichés comme « non possédés » dans les recommandations IA lorsque seule une partie de la bibliothèque est indexée (badges Vérification/Non vérifié) ; les recommandations de l'onglet IA sont désormais chargées à l'avance et actualisées lorsque les réglages changent. Au retour dans l'application, les albums récemment ajoutés sont vérifiés pour actualiser l'accueil si les conditions sont réunies, et le chargement à l'avance des morceaux à venir ne demande plus de morceaux à un stockage supprimé. Le badge d'enregistrement hors ligne est fixé à droite, avec actualisation de l'état et confirmation de suppression plus sûre",
+            "Aides Pro et essai reformulées",
+            "Toucher le bouton « Aucune météo » dans l'onglet IA sans autorisation de localisation demande maintenant si vous autorisez la localisation approximative ; si vous acceptez, la météo actuelle est rechargée et prise en compte dans les recommandations"
+          ]
+        },
+        "es": {
+          "round": "Ronda 29",
+          "title": "Listas recomendadas en Inicio · Conexión con Dropbox y OneDrive · Nuevos widgets · Reproducción de carpetas WebDAV",
+          "body": [
+            "«Listas recomendadas» aparece ahora primero en el orden predeterminado de Inicio — las tarjetas de mezclas creadas con tu historial muestran en formato compacto 3 canciones y 2 portadas de álbum apiladas, y en Ajustes → Listas recomendadas puedes gestionar la visibilidad en Inicio, el orden y los géneros y artistas excluidos. Cambiar o desactivar los ajustes de AudioMuse recalcula automáticamente las recomendaciones de Inicio, y se muestra una insignia de AudioMuse cuando se aplica la puntuación sonora",
+            "Conexión de cuentas Dropbox y OneDrive y selección de carpeta — las tarjetas muestran la insignia «Conexión posible»; tras conectar una cuenta y elegir una carpeta, puedes usar la lista de carpetas y la búsqueda (solo lectura). Se añadieron la pantalla de selección de carpeta (elegir carpeta, usar todo Dropbox/OneDrive, seguir indexando), avisos para volver a iniciar sesión y volver a elegir el alcance, números de pista y disco de OneDrive y la etiqueta uniforme «Artista desconocido» para artistas vacíos. Google Drive sigue próximamente y la reproducción de canciones en la nube se está verificando en la última versión",
+            "Toca el nombre del artista en la parte superior del detalle de un álbum para abrir los detalles del artista (cuando el servidor proporciona un ID de artista). Los widgets 2×1 y 4×1 de Inicio se renuevan con la nueva barra Liquid Glass; se corrigió el corte derecho del 2×1 y el corte del nombre del álbum en el 4×1, con límite de tamaño para la caché de portadas del widget. Se corrigió el desbordamiento de las tarjetas de álbum y artista de Inicio con letra grande 2,0×",
+            "Reproducción y almacenamiento — los archivos WebDAV se reproducen directamente desde la pestaña Carpetas (registra y activa el mismo servidor en Ajustes → Almacenamiento), con una indicación de ruta WebDAV para la sincronización por modo. Ajustes → Mejoras de reproducción añade el interruptor «Reproducción automática con IA»: desde la siguiente reproducción normal de esta sesión, añade una vez de 3 a 4 canciones del mismo servidor al final de la cola de música (sin IA externa). Se corrigió la posición de continuación de contenidos de idiomas y audiolibros que se sobrescribía con 0:00 al cambiar de modo o restaurar, y el tiempo transcurrido durante la carga",
+            "IA y estabilidad — se corrigió que canciones propias aparecieran como «no propias» en las recomendaciones de IA cuando solo una parte de la biblioteca está indexada (insignias Comprobando/Sin verificar); las recomendaciones de la pestaña IA ahora se cargan con antelación y se actualizan al cambiar los ajustes. Al volver a la aplicación, los álbumes añadidos recientemente se comprueban para actualizar Inicio si se cumplen las condiciones, y la carga anticipada de lo que se reproduce a continuación ya no pide canciones de un almacenamiento eliminado. La insignia de guardado sin conexión queda fija a la derecha, con actualización de estado y confirmación de borrado más segura",
+            "Mensajes sobre Pro y la prueba reformulados",
+            "Al tocar el botón «Sin clima» en la pestaña IA sin permiso de ubicación, ahora se pregunta si permitir la ubicación aproximada; si lo permites, se vuelve a cargar el tiempo actual y se aplica a las recomendaciones"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.995",
+      "version": "v0.6.995",
+      "locales": {
+        "ko": {
+          "round": "28차",
+          "title": "넓은 화면 미니플레이어 싱크 가사 · OAuth 연결 오류 안내 · 자동 동기화 진단",
+          "body": [
+            "넓은 화면(600dp 이상 펼친 폴더블·태블릿)에서 가사가 있는 곡을 재생할 때 미니플레이어 가운데에 현재 원문 싱크 가사 1줄 표시",
+            "OAuth 연결 오류 안내 개선 — 승인 대기 중 현재 시도의 오류를 폴더 카드·시트·설정·온보딩에 표시하고, 늦게 누른 재시도가 새 연결 시도를 취소하지 않도록 보호",
+            "설정 → 고급 진단에 무음 자동 동기화 진단 2줄 — 마지막 실행·결과·트리거·사유, 마지막 완전 성공·백오프·타이머 상태",
+            "안정성 — 가사 번역의 일시적 HTTP 503 오류 1회 자동 재시도, 소개 없는 부분 아티스트 정보는 5분 뒤 다시 불러오도록 단축"
+          ]
+        },
+        "en": {
+          "round": "Round 28",
+          "title": "Synced lyrics in the wide mini player · OAuth connection error notice · Silent sync diagnostics",
+          "body": [
+            "On wide screens (600dp+: unfolded foldables and tablets), when playing a track with lyrics, the center of the mini player shows 1 line of the current original synced lyrics",
+            "OAuth connection error notice improved — the error of the current pending attempt is shown on folder cards, sheets, settings and onboarding, and a late retry tap no longer cancels a new connection attempt",
+            "Silent auto-sync diagnostics (2 lines) under Settings → Advanced diagnostics — last run, result, trigger and reason, plus last full success, backoff and timer state",
+            "Stability — one automatic retry for transient HTTP 503 errors during lyrics translation, and partial artist info without a biography now refreshes after 5 minutes"
+          ]
+        },
+        "ja": {
+          "round": "第28弾",
+          "title": "ワイド画面ミニプレーヤーの同期歌詞 · OAuth 連携エラー表示 · 自動同期の診断",
+          "body": [
+            "ワイド画面（600dp以上の展開したフォルダブル・タブレット）で歌詞のある曲を再生すると、ミニプレーヤー中央に現在の原文同期歌詞を1行表示",
+            "OAuth連携エラーの表示改善 — 承認待機中の現在の試行のエラーをフォルダカード・シート・設定・オンボーディングに表示し、遅れて押した再試行が新しい接続試行をキャンセルしないよう保護",
+            "設定 → 詳細診断に無音自動同期の診断2行を追加 — 最後の実行・結果・トリガー・理由、最後の完全成功・バックオフ・タイマー状態",
+            "安定性 — 歌詞翻訳で一時的なHTTP 503エラー時に1回自動再試行、紹介文のない部分的なアーティスト情報は5分後に再取得するよう短縮"
+          ]
+        },
+        "zh": {
+          "round": "第28轮",
+          "title": "宽屏迷你播放器同步歌词 · OAuth 连接错误提示 · 自动同步诊断",
+          "body": [
+            "在宽屏（600dp 以上，展开的折叠屏与平板）播放有歌词的歌曲时，迷你播放器中央显示当前原文同步歌词 1 行",
+            "OAuth 连接错误提示改进 — 在文件夹卡片、面板、设置和引导页显示当前等待中这次尝试的错误，并防止晚按的重试取消新的连接尝试",
+            "设置 → 高级诊断新增静默自动同步诊断 2 行 — 上次执行、结果、触发方式与原因，以及上次完全成功、退避和定时器状态",
+            "稳定性 — 歌词翻译遇到临时 HTTP 503 错误时自动重试 1 次；没有简介的部分艺术家信息改为 5 分钟后重新获取"
+          ]
+        },
+        "zh-TW": {
+          "round": "第28輪",
+          "title": "寬螢幕迷你播放器同步歌詞 · OAuth 連線錯誤提示 · 自動同步診斷",
+          "body": [
+            "在寬螢幕（600dp 以上，展開的摺疊螢幕與平板）播放有歌詞的歌曲時，迷你播放器中央顯示目前原文同步歌詞 1 行",
+            "OAuth 連線錯誤提示改進 — 在資料夾卡片、面板、設定與引導頁顯示目前等待中這次嘗試的錯誤，並防止晚按的重試取消新的連線嘗試",
+            "設定 → 進階診斷新增靜默自動同步診斷 2 行 — 上次執行、結果、觸發方式與原因，以及上次完全成功、退避與計時器狀態",
+            "穩定性 — 歌詞翻譯遇到暫時性 HTTP 503 錯誤時自動重試 1 次；沒有簡介的部分藝術家資訊改為 5 分鐘後重新取得"
+          ]
+        },
+        "de": {
+          "round": "Runde 28",
+          "title": "Synchronisierte Songtexte im breiten Mini-Player · OAuth-Verbindungsfehler · Diagnose der automatischen Synchronisierung",
+          "body": [
+            "Auf breiten Bildschirmen (ab 600 dp: aufgeklappte Foldables und Tablets) zeigt der Mini-Player in der Mitte eine Zeile des aktuellen originalen, zeitgleichen Songtexts an, wenn ein Titel mit Songtext läuft",
+            "OAuth-Verbindungsfehler klarer angezeigt — der Fehler des aktuell wartenden Versuchs erscheint auf Ordnerkarte, Sheet, Einstellungen und Onboarding; ein verspäteter Tipp auf „Erneut versuchen“ bricht keinen neuen Verbindungsversuch mehr ab",
+            "Diagnose der stillen automatischen Synchronisierung (2 Zeilen) unter Einstellungen → Erweiterte Diagnose — letzte Ausführung, Ergebnis, Auslöser und Grund sowie letzter voller Erfolg, Backoff und Timer-Status",
+            "Stabilität — einmalige automatische Wiederholung bei vorübergehenden HTTP-503-Fehlern der Songtext-Übersetzung; teilweise Künstlerinfos ohne Biografie werden nach 5 Minuten aktualisiert"
+          ]
+        },
+        "fr": {
+          "round": "Série 28",
+          "title": "Paroles synchronisées dans le mini-lecteur large · Erreurs de connexion OAuth · Diagnostic de synchronisation automatique",
+          "body": [
+            "Sur grand écran (600 dp et plus : pliables dépliés et tablettes), lors de la lecture d'un morceau avec paroles, le mini-lecteur affiche au centre 1 ligne des paroles synchronisées originales en cours",
+            "Erreurs de connexion OAuth mieux signalées — l'erreur de la tentative en attente s'affiche sur la carte dossier, la feuille, les réglages et l'accueil, et un appui retardé sur Réessayer n'annule plus une nouvelle tentative de connexion",
+            "Diagnostic de la synchronisation automatique silencieuse (2 lignes) dans Réglages → Diagnostic avancé — dernière exécution, résultat, déclencheur et raison, ainsi que dernier succès complet, backoff et état du minuteur",
+            "Stabilité — une nouvelle tentative automatique unique sur erreur HTTP 503 passagère de la traduction des paroles ; les infos d'artiste partielles sans biographie sont rafraîchies après 5 minutes"
+          ]
+        },
+        "es": {
+          "round": "Ronda 28",
+          "title": "Letra sincronizada en el minirreproductor ancho · Aviso de errores de conexión OAuth · Diagnóstico de sincronización automática",
+          "body": [
+            "En pantalla ancha (600dp o más: plegables desplegados y tabletas), al reproducir una canción con letra, el minirreproductor muestra en el centro 1 línea de la letra sincronizada original en curso",
+            "Errores de conexión OAuth más visibles — el error del intento pendiente actual se muestra en la tarjeta de carpeta, la hoja, los ajustes y la bienvenida, y un toque tardío en Reintentar ya no cancela un nuevo intento de conexión",
+            "Diagnóstico de la sincronización automática silenciosa (2 líneas) en Ajustes → Diagnóstico avanzado — última ejecución, resultado, disparador y motivo, además del último éxito completo, backoff y estado del temporizador",
+            "Estabilidad — un reintento automático ante errores HTTP 503 transitorios al traducir letras, y la información parcial de artista sin biografía se actualiza a los 5 minutos"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.978",
+      "version": "v0.6.978",
+      "locales": {
+        "ko": {
+          "round": "27차",
+          "title": "아티스트 사진·소개 표시 개선 · OneDrive OAuth 연결 콜백 안정화",
+          "body": [
+            "아티스트 사진·소개 표시 개선 — 상세 화면에서 소개를 바로 표시하고, 서버 인증 아티스트 아트워크를 1차 메모리 캐시로 우선 표시하며 실패 시 기존 이미지 유지",
+            "OneDrive OAuth 로그인·연결 콜백 안정화 — Microsoft 로그인 후 redirect 주소 끝에 /가 붙어 돌아와도 활성 OneDrive 연결 대기에서만 정규화 (OneDrive 카드의 '준비 중' 표기는 그대로)"
+          ]
+        },
+        "en": {
+          "round": "Round 27",
+          "title": "Artist photo & bio display improved · OneDrive OAuth sign-in callback stabilized",
+          "body": [
+            "Artist photo and bio display improved — shows the bio right away on the detail screen and prefers server-authenticated artist artwork through a first-level memory cache, keeping the existing image on failure",
+            "OneDrive OAuth sign-in and callback stabilized — a trailing / that Microsoft appends to the redirect URL is normalized only while an OneDrive sign-in is pending (the OneDrive card still shows \"Coming soon\")"
+          ]
+        },
+        "ja": {
+          "round": "第27弾",
+          "title": "アーティスト写真・紹介の表示改善 · OneDrive OAuth 連携コールバックの安定化",
+          "body": [
+            "アーティスト写真・紹介の表示改善 — 詳細画面で紹介をすぐに表示し、サーバー認証のアーティストアートを1次メモリキャッシュで優先表示、失敗時は既存の画像を維持",
+            "OneDrive OAuth ログイン・連携コールバックの安定化 — Microsoftログイン後の redirect URL の末尾に / が付いて戻っても、OneDrive連携の待機中のみ正規化（OneDriveカードの「準備中」表記はそのまま）"
+          ]
+        },
+        "zh": {
+          "round": "第27轮",
+          "title": "艺术家照片与简介显示改进 · OneDrive OAuth 连接回调稳定化",
+          "body": [
+            "艺术家照片与简介显示改进 — 详情页立即显示简介，服务器验证的艺术家图片通过一级内存缓存优先显示，失败时保留原有图片",
+            "OneDrive OAuth 登录与连接回调稳定化 — Microsoft 登录返回的 redirect 地址末尾多出 / 时，仅在 OneDrive 连接等待中规范化（OneDrive 卡片仍显示「即将推出」）"
+          ]
+        },
+        "zh-TW": {
+          "round": "第27輪",
+          "title": "藝術家照片與簡介顯示改進 · OneDrive OAuth 連線回呼穩定化",
+          "body": [
+            "藝術家照片與簡介顯示改進 — 詳情頁立即顯示簡介，伺服器驗證的藝術家圖片透過第一層記憶體快取優先顯示，失敗時保留原有圖片",
+            "OneDrive OAuth 登入與連線回呼穩定化 — Microsoft 登入返回的 redirect 網址結尾多出 / 時，僅在 OneDrive 連線等待中正規化（OneDrive 卡片仍顯示「即將推出」）"
+          ]
+        },
+        "de": {
+          "round": "Runde 27",
+          "title": "Künstlerfoto & -biografie verbessert · OneDrive-OAuth-Anmelde-Callback stabilisiert",
+          "body": [
+            "Künstlerfoto und -biografie verbessert — zeigt die Biografie auf der Detailseite sofort an und bevorzugt serverauthentifiziertes Künstler-Artwork über einen ersten Speicher-Cache; bei Fehlern bleibt das vorhandene Bild erhalten",
+            "OneDrive-OAuth-Anmeldung und -Callback stabilisiert — ein von Microsoft angehängtes abschließendes / in der Redirect-URL wird nur bei laufender OneDrive-Anmeldung normalisiert (die OneDrive-Karte zeigt weiterhin „Demnächst“)"
+          ]
+        },
+        "fr": {
+          "round": "Série 27",
+          "title": "Photo et bio d'artiste améliorées · Callback de connexion OneDrive OAuth stabilisé",
+          "body": [
+            "Photo et bio d'artiste améliorées — affiche la bio immédiatement sur l'écran de détail et privilégie la pochette d'artiste authentifiée par le serveur via un cache mémoire de premier niveau, en conservant l'image existante en cas d'échec",
+            "Connexion et callback OneDrive OAuth stabilisés — le / final ajouté par Microsoft à l'URL de redirection est normalisé uniquement lorsqu'une connexion OneDrive est en attente (la carte OneDrive affiche toujours « Bientôt disponible »)"
+          ]
+        },
+        "es": {
+          "round": "Ronda 27",
+          "title": "Foto y biografía del artista mejorados · Callback de conexión OneDrive OAuth estabilizado",
+          "body": [
+            "Foto y biografía del artista mejorados — muestra la biografía al instante en la pantalla de detalle y prioriza la imagen del artista autenticada por el servidor mediante una caché en memoria de primer nivel, manteniendo la imagen existente si falla",
+            "Inicio de sesión y callback de conexión OneDrive OAuth estabilizados — la / final que añade Microsoft a la URL de redirección se normaliza solo mientras hay una conexión OneDrive en espera (la tarjeta de OneDrive sigue mostrando «Próximamente»)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.959",
+      "version": "v0.6.959",
+      "locales": {
+        "ko": {
+          "round": "26차",
+          "title": "앨범아트·앰비언트 플레이어 리뉴얼 · 로컬 시작 · 아티스트 정보 · 3G 자동 복구 · AudioMuse 무료",
+          "body": [
+            "전체 플레이어 앨범아트·앰비언트 배경 리뉴얼 — 반투명 유리 가사 패널과 배경 밝기·그라데이션 강도·가사 박스 불투명도 슬라이더 3종(0~100% 실제 반영)",
+            "온보딩 '내 기기' 로컬 폴더로 바로 시작 — 서버 없이 첫 로컬 곡 재생, 비-Subsonic 폴더 모드 읽기, 폴더 색인이 일부만 표시될 때 8개 언어 안내",
+            "아티스트 메타데이터 — 원형 아바타·소개 접기/펼치기·비슷한 아티스트·서버 인증 아티스트 아트워크를 불러오는 기반 정리(실제 화면 적용은 27차)",
+            "3G 버퍼링 정체 자동 복구와 글로벌 통신 상태 배너, 전경/복귀 30분 주기 무음 증분 동기화 — 앱 복귀 시 재생목록도 조용히 갱신",
+            "AudioMuse-AI 기본 연결·유사곡 재생 무료 유지, 콜드부팅·업데이트 후 자동 재연결, AudioMuse·OpenAI 호환 설정 소실 방지",
+            "재생·언어·안정성 — 모바일 스트리밍 기본 320kbps, 가사 번역 언어가 앱 언어를 따름, 풀플레이어 '가사 설정' 버튼 라벨 8개 언어 고정 표기, 딥링크 크래시·320dp 넘침 수정, 중국어 간체 라벨 '简体中文'"
+          ]
+        },
+        "en": {
+          "round": "Round 26",
+          "title": "Album art & ambient player renewal · Start locally · Artist info · 3G auto-recovery · Free AudioMuse",
+          "body": [
+            "Full-player album art and ambient backdrop renewal — translucent glass lyrics panel plus 3 sliders for background brightness, gradient strength and lyrics-box opacity (true 0–100%)",
+            "Start right from \"On this device\" — select a local folder in onboarding, play the first local track without a server, read non-Subsonic folder modes, and show an 8-language notice when a folder index is only partly shown",
+            "Artist metadata — circular avatars, expandable biography, similar artists, and groundwork for loading server-authenticated artist artwork (shown on screen from Round 27)",
+            "3G buffering-stall auto-recovery and a global network status banner, plus silent incremental sync every 30 minutes in foreground or on resume — playlists refresh quietly on return",
+            "AudioMuse-AI basic connection and similar-track playback stay free, auto-reconnect after cold boot or update, and protection against AudioMuse / OpenAI-compatible settings loss",
+            "Playback, language and stability — mobile streaming default raised to 320 kbps, lyrics translation follows the app language, full-player 'Lyrics settings' button label fixed in all 8 languages, deep-link crash and 320dp overflow fixes, Simplified Chinese label 简体中文"
+          ]
+        },
+        "ja": {
+          "round": "第26弾",
+          "title": "アルバムアート・アンビエントプレイヤー刷新 · ローカルから開始 · アーティスト情報 · 3G自動復旧 · AudioMuse無料",
+          "body": [
+            "フルプレイヤーのアルバムアート・アンビエント背景刷新 — 半透明ガラス歌詞パネルと背景の明るさ・グラデーション強度・歌詞ボックスの不透明度のスライダー3種（0〜100%を実際に反映）",
+            "オンボーディングの「この端末」ローカルフォルダからすぐ開始 — サーバーなしで最初のローカル曲を再生、非Subsonicフォルダモードの読み込み、フォルダ索引が一部だけ表示される場合の8言語案内",
+            "アーティストメタデータ — 円形アバター・紹介文の折りたたみ/展開・似ているアーティスト・サーバー認証アーティストアートワークを読み込むための下地づくり（実際の画面への適用は第27弾）",
+            "3Gバッファリング停滞の自動復旧とグローバル通信状態バナー、フォアグラウンド/復帰時の30分周期の無音増分同期 — アプリ復帰時にプレイリストも静かに更新",
+            "AudioMuse-AIの基本接続・類似曲再生を無料で維持、コールドブート・アップデート後の自動再接続、AudioMuse・OpenAI互換設定の消失防止",
+            "再生・言語・安定性 — モバイルストリーミングの既定を320kbpsに、歌詞翻訳の言語がアプリ言語に追従、フルプレイヤーの「歌詞設定」ボタンラベルを8言語で固定表記、ディープリンククラッシュ・320dpはみ出し修正、簡体字中国語ラベル「简体中文」"
+          ]
+        },
+        "zh": {
+          "round": "第26轮",
+          "title": "专辑封面与氛围播放器焕新 · 本地开始播放 · 艺术家信息 · 3G 自动恢复 · 免费 AudioMuse",
+          "body": [
+            "全屏播放器专辑封面与氛围背景焕新 — 半透明玻璃歌词面板及背景亮度、渐变强度、歌词框不透明度 3 个滑块（真实反映 0~100%）",
+            "引导页「本设备」本地文件夹直接开始 — 无需服务器即可播放第一首本地歌曲、读取非 Subsonic 文件夹模式、文件夹索引仅部分显示时以 8 种语言提示",
+            "艺术家元数据 — 圆形头像、简介折叠/展开、相似艺术家，以及为加载服务器认证的艺术家图片打基础（实际画面应用在第 27 轮）",
+            "3G 缓冲停滞自动恢复与全局网络状态横幅，前台/恢复时每 30 分钟静默增量同步 — 返回应用时也悄悄刷新播放列表",
+            "AudioMuse-AI 默认连接与相似曲目播放保持免费，冷启动/更新后自动重连，防止 AudioMuse·OpenAI 兼容设置丢失",
+            "播放·语言·稳定性 — 移动端流媒体默认上调至 320kbps、歌词翻译跟随应用语言、全屏播放器「歌词设置」按钮标签固定为 8 种语言、修复深链崩溃与 320dp 溢出、简体中文标签「简体中文」"
+          ]
+        },
+        "zh-TW": {
+          "round": "第26輪",
+          "title": "專輯封面與氛圍播放器煥新 · 從本機開始 · 藝術家資訊 · 3G 自動復原 · 免費 AudioMuse",
+          "body": [
+            "全螢幕播放器專輯封面與氛圍背景煥新 — 半透明玻璃歌詞面板及背景亮度、漸層強度、歌詞框不透明度 3 個滑桿（真實反映 0~100%）",
+            "引導頁「本裝置」本機資料夾直接開始 — 不需伺服器即可播放第一首本機歌曲、讀取非 Subsonic 資料夾模式、資料夾索引僅部分顯示時以 8 種語言提示",
+            "藝術家中繼資料 — 圓形頭像、簡介摺疊/展開、相似藝術家，以及為載入伺服器驗證的藝術家圖片打好基礎（實際畫面套用於第 27 輪）",
+            "3G 緩衝停滯自動復原與全域網路狀態橫幅，前景/恢復時每 30 分鐘靜默增量同步 — 返回應用程式時也悄悄更新播放清單",
+            "AudioMuse-AI 預設連線與相似曲目播放維持免費，冷啟動/更新後自動重連，防止 AudioMuse·OpenAI 相容設定遺失",
+            "播放·語言·穩定性 — 行動端串流預設調高至 320kbps、歌詞翻譯跟隨應用程式語言、全螢幕播放器「歌詞設定」按鈕標籤固定為 8 種語言、修正深層連結當機與 320dp 溢位、簡體中文語言標籤改用其原稱"
+          ]
+        },
+        "de": {
+          "round": "Runde 26",
+          "title": "Albumcover & Ambient-Player erneuert · Lokal starten · Künstlerinfos · 3G-Auto-Wiederherstellung · AudioMuse kostenlos",
+          "body": [
+            "Albumcover und Ambient-Hintergrund des Vollbild-Players erneuert — durchscheinendes Glas-Lyrics-Panel sowie 3 Regler für Hintergrundhelligkeit, Verlaufsintensität und Deckkraft des Lyrics-Felds (echte 0–100 %)",
+            "Direkt vom lokalen Ordner „Auf diesem Gerät“ starten — erste lokale Titel ohne Server abspielen, Nicht-Subsonic-Ordner-Modus lesen und Hinweis in 8 Sprachen, wenn der Ordnerindex nur teilweise angezeigt wird",
+            "Künstler-Metadaten — runde Avatare, ein-/ausklappbare Biografie, ähnliche Künstler und die Grundlage für das Laden serverauthentifizierten Künstler-Artworks (auf dem Bildschirm seit Runde 27)",
+            "Automatische Wiederherstellung bei 3G-Pufferstockungen und globales Netzwerkstatus-Banner sowie stille inkrementelle Synchronisierung alle 30 Minuten im Vordergrund/bei Rückkehr — Playlists aktualisieren sich bei Rückkehr still",
+            "AudioMuse-AI-Grundverbindung und Wiedergabe ähnlicher Titel bleiben kostenlos, automatische Wiederverbindung nach Kaltstart oder Update, Schutz vor Verlust der AudioMuse-/OpenAI-kompatiblen Einstellungen",
+            "Wiedergabe, Sprache und Stabilität — mobiles Streaming standardmäßig auf 320 kbps erhöht, Lyrics-Übersetzung folgt der App-Sprache, feste Beschriftung der Schaltfläche „Songtext-Einstellungen“ im Vollbild-Player in 8 Sprachen, Deep-Link-Absturz und 320dp-Überläufe behoben, vereinfachtes chinesisches Label 简体中文"
+          ]
+        },
+        "fr": {
+          "round": "Série 26",
+          "title": "Pochettes et lecteur ambiant repensés · Démarrage local · Infos artistes · Récupération auto 3G · AudioMuse gratuit",
+          "body": [
+            "Refonte des pochettes et de l'arrière-plan ambiant du lecteur plein écran — panneau de paroles en verre translucide et 3 curseurs de luminosité du fond, d'intensité du dégradé et d'opacité du bloc de paroles (0–100 % réel)",
+            "Démarre directement depuis le dossier local « Sur cet appareil » — lit le premier morceau local sans serveur, lit les dossiers en mode non-Subsonic et affiche une notice en 8 langues quand l'index du dossier n'est que partiellement affiché",
+            "Métadonnées d'artiste — avatars ronds, biographie repliable, artistes similaires et bases pour charger la pochette d'artiste authentifiée par le serveur (affichée à l'écran depuis la série 27)",
+            "Récupération automatique des blocages de mise en tampon 3G et bannière globale d'état réseau, plus synchronisation incrémentale silencieuse toutes les 30 minutes au premier plan/au retour — les playlists se rafraîchissent en silence",
+            "La connexion de base AudioMuse-AI et la lecture de morceaux similaires restent gratuites, reconnexion automatique après démarrage à froid ou mise à jour, protection contre la perte des réglages AudioMuse/compatibles OpenAI",
+            "Lecture, langue et stabilité — streaming mobile par défaut porté à 320 kbps, la traduction des paroles suit la langue de l'app, libellé « Paramètres des paroles » du lecteur plein écran fixé dans les 8 langues, correction du crash de deep link et des débordements à 320dp, libellé 简体中文"
+          ]
+        },
+        "es": {
+          "round": "Ronda 26",
+          "title": "Portada y reproductor ambiental renovados · Inicio local · Info de artistas · Recuperación automática 3G · AudioMuse gratis",
+          "body": [
+            "Renovación de la portada y el fondo ambiental del reproductor completo — panel de letras de vidrio translúcido y 3 deslizadores de brillo de fondo, intensidad del degradado y opacidad del cuadro de letras (0–100 % real)",
+            "Empieza directo desde la carpeta local «En este dispositivo» — reproduce la primera pista local sin servidor, lee carpetas en modo no Subsonic y muestra un aviso en 8 idiomas cuando el índice de la carpeta solo se muestra en parte",
+            "Metadatos de artista — avatares circulares, biografía expandible, artistas similares y bases para cargar la portada del artista autenticada por el servidor (se muestra en pantalla desde la ronda 27)",
+            "Recuperación automática de atascos de búfer en 3G y banner global de estado de red, más sincronización incremental silenciosa cada 30 minutos en primer plano/al volver — las listas se actualizan en silencio al volver",
+            "La conexión básica de AudioMuse-AI y la reproducción de pistas similares siguen siendo gratis, reconexión automática tras arranque en frío o actualización y protección contra la pérdida de ajustes de AudioMuse/compatibles con OpenAI",
+            "Reproducción, idioma y estabilidad — streaming móvil por defecto a 320 kbps, la traducción de letras sigue el idioma de la app, etiqueta «Ajustes de la letra» del reproductor completo fijada en los 8 idiomas, corregidos el cierre por enlace profundo y el desbordamiento a 320dp, etiqueta 简体中文"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.728",
+      "version": "v0.6.728",
+      "locales": {
+        "ko": {
+          "round": "25차",
+          "title": "8개국어 완성 · Pro 체험·광고 UI · 멀티 저장소 · 검색/홈 개편 · 시작 크래시 수정",
+          "body": [
+            "8개국어 UI 완성 — 중국어 번체(zh-TW) 추가·미지원 언어 영어 폴백·일본어 앱 이름 ソリフォーク",
+            "Pro 업그레이드 시트·14일 체험 D-day 배너·보상형 광고 카드·광고 개인정보 동의 설정 8개국어",
+            "멀티 저장소 설정 개편 — 온보딩 소스 선택·저장소 ON/OFF·서버 별칭 편집·WebDAV 연결 폼·통합 검색·다중 저장소 가사 폴백",
+            "검색·홈·가사 UX — AI 검색 3열 앨범아트 그리드·트랙/앨범 단위 결과 토글·홈 개편 3종·가사 컴팩트 헤더·탭 재탭 시 맨 위로",
+            "안정성 — 시작 직후 종료되던 P0 스플래시 크래시 R8 keep 규칙 수정·재생 큐/이어듣기 계정 격리·AI 추천 캐시 분리·429 대기 카운트다운"
+          ]
+        },
+        "en": {
+          "round": "Round 25",
+          "title": "8 languages complete · Pro trial & ads UI · Multi-source library · Search & Home redesign · Startup crash fix",
+          "body": [
+            "8-language UI complete — added Traditional Chinese (zh-TW), unsupported languages fall back to English, Japanese app name ソリフォーク",
+            "Pro upgrade sheet, 14-day trial D-day banner, rewarded ad card and ad privacy consent settings in 8 languages",
+            "Multi-source settings — onboarding source picker, source on/off, server alias editing, WebDAV setup form, unified search and multi-source lyrics fallback",
+            "Search, Home and lyrics UX — AI search 3-column album art grid, track/album result toggle, 3 Home redesigns, compact lyrics header, re-tap a tab to scroll to top",
+            "Stability — fixed the P0 splash crash right after launch (R8 keep rule), per-account playback queue and resume isolation, AI recommendation cache separation, 429 wait countdown"
+          ]
+        },
+        "ja": {
+          "round": "第25弾",
+          "title": "8言語対応が完成 · Pro体験・広告UI · マルチストレージ · 検索・ホーム刷新 · 起動クラッシュ修正",
+          "body": [
+            "8言語UIが完成 — 繁体字中国語(zh-TW)追加・未対応言語は英語にフォールバック・日本語アプリ名「ソリフォーク」",
+            "Proアップグレードシート・14日間体験のD-dayバナー・リワード広告カード・広告プライバシー同意設定（8言語）",
+            "マルチストレージ設定の刷新 — オンボーディングのソース選択・ストレージON/OFF・サーバー別名編集・WebDAV接続フォーム・統合検索・マルチストレージ歌詞フォールバック",
+            "検索・ホーム・歌詞UX — AI検索3列アルバムアートグリッド・トラック/アルバム単位の結果切替・ホーム刷新3種・歌詞コンパクトヘッダー・タブ再タップで先頭へ",
+            "安定性 — 起動直後に終了するP0スプラッシュクラッシュをR8 keep規則で修正・再生キュー/続き再生のアカウント分離・AIおすすめキャッシュ分離・429待機カウントダウン"
+          ]
+        },
+        "zh": {
+          "round": "第25轮",
+          "title": "8 种语言完成 · Pro 体验与广告界面 · 多存储源 · 搜索与首页改版 · 启动崩溃修复",
+          "body": [
+            "8 种语言界面完成 — 新增繁体中文(zh-TW)、未支持语言回退英语、日语应用名「ソリフォーク」",
+            "Pro 升级弹窗、14 天试用 D-day 横幅、激励广告卡片与广告隐私同意设置（8 种语言）",
+            "多存储源设置改版 — 引导页存储源选择、存储源开关、服务器别名编辑、WebDAV 连接表单、多源统一搜索与多存储源歌词回退",
+            "搜索、首页与歌词体验 — AI 搜索三列专辑封面网格、单曲/专辑单位结果切换、首页改版 3 项、歌词紧凑标题栏、再次点击标签回到顶部",
+            "稳定性 — 修复启动即退出的 P0 闪屏崩溃（R8 keep 规则）、播放队列/续听按账号隔离、AI 推荐缓存分源、429 等待倒计时"
+          ]
+        },
+        "zh-TW": {
+          "round": "第25輪",
+          "title": "8 種語言完成 · Pro 體驗與廣告介面 · 多儲存源 · 搜尋與首頁改版 · 啟動當機修復",
+          "body": [
+            "8 種語言介面完成 — 新增繁體中文 (zh-TW)、未支援語言改以英文顯示、日文應用程式名稱「ソリフォーク」",
+            "Pro 升級視窗、14 天試用 D-day 橫幅、獎勵廣告卡片與廣告隱私同意設定（8 種語言）",
+            "多儲存源設定改版 — 引導頁來源選擇、儲存源開關、伺服器別名編輯、WebDAV 連線表單、多源統一搜尋與多儲存源歌詞備援",
+            "搜尋、首頁與歌詞體驗 — AI 搜尋三欄專輯封面格狀檢視、單曲/專輯單位結果切換、首頁改版 3 項、精簡歌詞標題列、再點分頁回到頂端",
+            "穩定性 — 修正啟動即退出的 P0 啟動畫面當機（R8 keep 規則）、播放佇列/續聽依帳號隔離、AI 推薦快取分離、429 等待倒數"
+          ]
+        },
+        "de": {
+          "round": "Runde 25",
+          "title": "8 Sprachen komplett · Pro-Test & Werbe-UI · Multi-Quellen · Suche & Start neu gestaltet · Startabsturz behoben",
+          "body": [
+            "8-sprachige Oberfläche komplett — Traditionelles Chinesisch (zh-TW) ergänzt, nicht unterstützte Sprachen fallen auf Englisch zurück, japanischer App-Name „ソリフォーク“",
+            "Pro-Upgrade-Sheet, D-Day-Banner für den 14-Tage-Test, Rewarded-Ad-Karte und Einstellungen für Werbe-Datenschutz-Einwilligung in 8 Sprachen",
+            "Multi-Quellen-Einstellungen — Quellenauswahl im Onboarding, Quelle AN/AUS, Server-Alias bearbeiten, WebDAV-Verbindungsformular, quellenübergreifende Suche und Lyrics-Fallback aus mehreren Quellen",
+            "Suche, Startseite und Lyrics — 3-spaltiges Album-Cover-Raster der KI-Suche, Umschaltung Titel/Album, 3 Startseiten-Neuerungen, kompakter Lyrics-Kopf, Tab erneut antippen scrollt nach oben",
+            "Stabilität — P0-Startabsturz direkt nach dem Start (R8-keep-Regel) behoben, Warteschlange/Weiterhören pro Konto isoliert, KI-Empfehlungs-Cache getrennt, 429-Warte-Countdown"
+          ]
+        },
+        "fr": {
+          "round": "Série 25",
+          "title": "8 langues complètes · Essai Pro & pub · Multi-sources · Recherche et accueil repensés · Crash au démarrage corrigé",
+          "body": [
+            "Interface en 8 langues complète — chinois traditionnel (zh-TW) ajouté, repli en anglais pour les langues non prises en charge, nom japonais de l'application « ソリフォーク »",
+            "Fiche de mise à niveau Pro, bannière D-day de l'essai de 14 jours, carte de pub récompensée et réglages de consentement à la confidentialité publicitaire en 8 langues",
+            "Paramètres multi-sources — choix de source à l'accueil, source ON/OFF, édition d'alias de serveur, formulaire WebDAV, recherche multi-sources et repli des paroles depuis plusieurs sources",
+            "Recherche, accueil et paroles — grille de pochettes 3 colonnes de la recherche IA, bascule titre/album, 3 nouveautés d'accueil, en-tête compact des paroles, re-toucher un onglet remonte en haut",
+            "Stabilité — correction du crash au démarrage P0 (règle keep R8), file de lecture/reprise isolée par compte, cache des recommandations IA séparé, compte à rebours d'attente 429"
+          ]
+        },
+        "es": {
+          "round": "Ronda 25",
+          "title": "8 idiomas completos · Prueba Pro y anuncios · Multi-fuente · Búsqueda e Inicio renovados · Cierre al iniciar corregido",
+          "body": [
+            "Interfaz completa en 8 idiomas — añadido chino tradicional (zh-TW), idiomas no admitidos usan inglés, nombre japonés de la app « ソリフォーク »",
+            "Hoja de mejora Pro, banner D-day de la prueba de 14 días, tarjeta de anuncio recompensado y ajustes de consentimiento de privacidad de anuncios en 8 idiomas",
+            "Ajustes multi-fuente — selector de fuente en la introducción, fuente ON/OFF, edición de alias del servidor, formulario WebDAV, búsqueda multi-fuente y respaldo de letras de varias fuentes",
+            "Búsqueda, Inicio y letras — rejilla de portadas en 3 columnas de la búsqueda IA, cambio pista/álbum, 3 novedades de Inicio, cabecera compacta de letras, tocar otra vez la pestaña vuelve arriba",
+            "Estabilidad — corregido el cierre P0 al iniciar (regla keep de R8), cola de reproducción/reanudación aislada por cuenta, caché de recomendaciones IA separada, cuenta atrás de espera 429"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.402",
+      "version": "v0.6.402",
+      "locales": {
+        "ko": {
+          "round": "24차",
+          "title": "Play 심사 대비 · 개인정보 동의·방침 · 보안 저장소 · 위치 권한 최소화",
+          "body": [
+            "첫 실행 1회 개인정보 동의·내장 개인정보처리방침·Sentry 오류 로그 기본 OFF 게이트",
+            "위치 권한 COARSE 전용·날씨 사용 시점 사전 안내 — 시작 시 자동 권한 요청 제거",
+            "한줄 감상 로컬 신고·차단 + 콘텐츠 등급·데이터 보안표 정합화",
+            "서버 비밀번호 flutter_secure_storage 보안 저장소 이전·평문 마이그레이션·allowBackup 정리",
+            "정보 → 진단·기기 디스크 가사 캐시 곡 수 표시·세션 검색 색인 비동기 워밍업"
+          ]
+        },
+        "en": {
+          "round": "Round 24",
+          "title": "Play review prep · Privacy consent & policy · Secure storage · Minimal location permission",
+          "body": [
+            "One-time first-launch privacy consent, built-in privacy policy, Sentry error log off-by-default gate",
+            "COARSE-only location permission and pre-explanation when weather is used — no auto permission request at startup",
+            "Local report and block for one-line reviews + content rating and Data safety form alignment",
+            "Server password moved to flutter_secure_storage with plaintext migration · allowBackup cleanup",
+            "About → Diagnostics & device: disk lyrics cache song count and async session search index warm-up"
+          ]
+        },
+        "ja": {
+          "round": "第24弾",
+          "title": "Play審査準備・プライバシー同意/方針・安全な保存先・位置権限の最小化",
+          "body": [
+            "初回起動時に1回のプライバシー同意・内蔵プライバシーポリシー・Sentryエラーログ既定OFFゲート",
+            "位置権限COARSE専用・天気使用時の事前説明 — 起動時の自動権限要求を削除",
+            "一言感想のローカル通報・ブロック + コンテンツレーティング・データセーフティ表の整合",
+            "サーバーパスワードをflutter_secure_storageへ移行・平文マイグレーション・allowBackup整理",
+            "情報 → 診断・デバイスにディスク歌詞キャッシュ曲数表示・セッション検索索引の非同期ウォームアップ"
+          ]
+        },
+        "zh": {
+          "round": "第24轮",
+          "title": "Play 审核准备 · 隐私同意与政策 · 安全存储 · 位置权限最小化",
+          "body": [
+            "首次启动一次性隐私同意、内置隐私政策、Sentry 错误日志默认关闭开关",
+            "位置权限仅用 COARSE、使用天气时提前说明 — 移除启动时自动请求权限",
+            "一行感想本地举报与屏蔽 + 内容分级、数据安全表对齐",
+            "服务器密码迁移至 flutter_secure_storage 安全存储、明文迁移、allowBackup 清理",
+            "信息 → 诊断·设备显示磁盘歌词缓存曲数、会话搜索索引异步预热"
+          ]
+        },
+        "zh-TW": {
+          "round": "第24輪",
+          "title": "Play 稽核準備 · 隱私同意與政策 · 安全儲存 · 位置權限最小化",
+          "body": [
+            "首次啟動一次性隱私同意、內建隱私權政策、Sentry 錯誤日誌預設關閉開關",
+            "位置權限僅用 COARSE、使用天氣時提前說明 — 移除啟動時自動請求權限",
+            "一行感想本機檢舉與封鎖 + 內容分級、資料安全表對齊",
+            "伺服器密碼遷移至 flutter_secure_storage 安全儲存、明文遷移、allowBackup 清理",
+            "資訊 → 診斷·裝置顯示磁碟歌詞快取曲數、工作階段搜尋索引非同步預熱"
+          ]
+        },
+        "de": {
+          "round": "Runde 24",
+          "title": "Vorbereitung auf die Play-Prüfung · Datenschutz-Einwilligung & -Richtlinie · Sicherer Speicher · Minimale Standortberechtigung",
+          "body": [
+            "Einmalige Datenschutzeinwilligung beim ersten Start, integrierte Datenschutzrichtlinie, Sentry-Fehlerprotokoll standardmäßig aus",
+            "Standortberechtigung nur GROB und Vorab-Erklärung bei Wetter-Nutzung – keine automatische Berechtigungsabfrage beim Start",
+            "Lokales Melden und Blockieren von Ein-Satz-Bewertungen + Alterseinstufung und Abstimmung mit dem Formular „Datensicherheit“",
+            "Server-Passwort nach flutter_secure_storage verschoben mit Klartext-Migration · allowBackup bereinigt",
+            "Info → Diagnose & Gerät: Titelanzahl im Songtext-Festplattencache und asynchrones Aufwärmen des Sitzungs-Suchindex"
+          ]
+        },
+        "fr": {
+          "round": "Série 24",
+          "title": "Préparation à l'examen Play · Consentement et politique de confidentialité · Stockage sécurisé · Autorisation de localisation minimale",
+          "body": [
+            "Consentement unique à la confidentialité au premier lancement, politique de confidentialité intégrée, envoi des journaux Sentry désactivé par défaut",
+            "Autorisation de localisation approximative uniquement (COARSE) et explication préalable lors de l'utilisation de la météo — aucune demande automatique au démarrage",
+            "Signalement et blocage locaux pour les avis d'une ligne + classification du contenu et alignement du formulaire Sécurité des données",
+            "Mot de passe serveur déplacé vers flutter_secure_storage avec migration depuis le texte en clair · nettoyage de allowBackup",
+            "À propos → Diagnostic et appareil : nombre de morceaux du cache de paroles disque et préchauffage asynchrone de l'index de recherche de session"
+          ]
+        },
+        "es": {
+          "round": "Ronda 24",
+          "title": "Preparación para la revisión de Play · Consentimiento y política de privacidad · Almacenamiento seguro · Permiso de ubicación mínimo",
+          "body": [
+            "Consentimiento de privacidad único en el primer inicio, política de privacidad integrada y envío de registros de error de Sentry desactivado por defecto",
+            "Permiso de ubicación solo aproximada (COARSE) y explicación previa cuando se usa el clima: sin solicitud automática de permiso al iniciar",
+            "Informe y bloqueo locales para notas de una línea + clasificación de contenido y alineación del formulario Data safety",
+            "Contraseña del servidor movida a flutter_secure_storage con migración desde texto plano · limpieza de allowBackup",
+            "Acerca de → Diagnóstico y dispositivo: recuento de canciones en la caché de letras en disco y precarga asíncrona del índice de búsqueda de sesión"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.365",
+      "version": "v0.6.365",
+      "locales": {
+        "ko": {
+          "round": "23차",
+          "title": "Amperfy UX 정리 · 3종 강조색 프리셋 · 태블릿 2~3열 · 토글형 차량 호환 모드",
+          "body": [
+            "iPhone Amperfy 감성 UX — 라이브러리·트랙 타일·섹션 헤더·미니플레이어 정리",
+            "앨범·아티스트·플레이리스트 상세·풀 플레이어·재생 큐 시트 Amperfy UX",
+            "3종 강조색 프리셋(코랄 골드·라벤더·민트) + 코어 테마·설정 스와치 UI 4개국어",
+            "태블릿 아티스트 상세/목록 2~3열·우측 열 폭 확장",
+            "토글형 차량 호환 모드 — pause→play→pause 3연속 토글 AI 음성 검색"
+          ]
+        },
+        "en": {
+          "round": "Round 23",
+          "title": "Amperfy UX polish · 3 accent color presets · Tablet 2–3 columns · Toggle car compatibility mode",
+          "body": [
+            "iPhone Amperfy-style UX — library, track tiles, section headers and mini player",
+            "Album, artist and playlist detail, full player, queue sheet Amperfy UX",
+            "3 accent presets (Coral Gold, Lavender, Mint) + core theme and settings swatch UI in 4 languages",
+            "Tablet artist detail/list 2–3 columns and wider right column",
+            "Toggle-type car compatibility mode — pause→play→pause triple toggle AI voice search"
+          ]
+        },
+        "ja": {
+          "round": "第23弾",
+          "title": "Amperfy UX整理・3種アクセントカラー・タブレット2〜3列・トグル式カー互換モード",
+          "body": [
+            "iPhone Amperfy風UX — ライブラリ・トラックタイル・セクションヘッダー・ミニプレーヤー",
+            "アルバム・アーティスト・プレイリスト詳細、フルプレーヤー、再生キューシートのAmperfy UX",
+            "3種アクセントカラープリセット（コーラルゴールド・ラベンダー・ミント）+ コアテーマ・設定スウォッチUI 4言語",
+            "タブレットのアーティスト詳細/一覧を2〜3列・右列の幅を拡張",
+            "トグル式カー互換モード — pause→play→pause 3連トグルでAI音声検索"
+          ]
+        },
+        "zh": {
+          "round": "第23轮",
+          "title": "Amperfy UX 整理 · 3 种强调色预设 · 平板 2~3 列 · 切换式车载兼容模式",
+          "body": [
+            "iPhone Amperfy 风格 UX — 曲库、曲目行、分区标题与迷你播放器整理",
+            "专辑、艺人、歌单详情、全屏播放器、播放队列表 Amperfy UX",
+            "3 种强调色预设（珊瑚金、薰衣草、薄荷）+ 核心主题与设置色板 UI 四语言",
+            "平板艺人详情/列表 2~3 列、右侧栏宽度扩展",
+            "切换式车载兼容模式 — pause→play→pause 三连切触发 AI 语音搜索"
+          ]
+        },
+        "zh-TW": {
+          "round": "第23輪",
+          "title": "Amperfy UX 整理 · 3 種強調色預設 · 平板 2~3 列 · 切換式車用相容模式",
+          "body": [
+            "iPhone Amperfy 風格 UX — 音樂庫、曲目列、區段標題與迷你播放器整理",
+            "專輯、藝人、歌單詳情、全螢幕播放器、播放佇列 Amperfy UX",
+            "3 種強調色預設（珊瑚金、薰衣草、薄荷）+ 核心主題與設定色板 UI 四語言",
+            "平板藝人詳情／清單 2~3 列、右側欄寬度擴充",
+            "切換式車用相容模式 — pause→play→pause 三連切觸發 AI 語音搜尋"
+          ]
+        },
+        "de": {
+          "round": "Runde 23",
+          "title": "Amperfy-UX-Politur · 3 Akzentfarben-Voreinstellungen · Tablet 2–3 Spalten · Umschalter für Auto-Kompatibilitätsmodus",
+          "body": [
+            "iPhone-Amperfy-UX – Bibliothek, Titelkacheln, Abschnittsüberschriften und Mini-Player",
+            "Album-, Künstler- und Playlist-Detailansicht, Vollplayer und Warteschlangen-Bottom-Sheet im Amperfy-UX",
+            "3 Akzentfarben-Voreinstellungen (Korallgold, Lavendel, Minze) + Kern-Design und Einstellungs-Farbauswahl in 4 Sprachen",
+            "Tablet-Ansicht von Künstlern und Listen mit 2–3 Spalten und breiterer rechter Spalte",
+            "Umschaltbarer Auto-Kompatibilitätsmodus – Pause→Play→Pause dreifach schalten für KI-Sprachsuche"
+          ]
+        },
+        "fr": {
+          "round": "Série 23",
+          "title": "Finition UX style Amperfy · 3 préréglages de couleur d'accentuation · Tablette 2–3 colonnes · Mode compatibilité voiture à bascule",
+          "body": [
+            "UX style Amperfy (iPhone) — bibliothèque, lignes de morceaux, en-têtes de section et mini-lecteur",
+            "Détail album, artiste et playlist, lecteur plein écran, feuille de file d'attente style Amperfy",
+            "3 préréglages d'accentuation (Or corail, Lavande, Menthe) + thème de base et interface de nuancier dans les paramètres en 4 langues",
+            "Détail/liste d'artistes sur tablette en 2–3 colonnes et colonne de droite plus large",
+            "Mode compatibilité voiture à bascule — triple bascule pause→lecture→pause pour la recherche vocale IA"
+          ]
+        },
+        "es": {
+          "round": "Ronda 23",
+          "title": "Pulido de UX estilo Amperfy · 3 colores de acento · 2–3 columnas en tableta · Modo de compatibilidad con coche",
+          "body": [
+            "UX estilo Amperfy de iPhone: biblioteca, fichas de pista, cabeceras de sección y mini reproductor",
+            "Detalle de álbum, artista y lista, reproductor completo y hoja de cola con UX Amperfy",
+            "3 presets de acento (Oro coral, Lavanda, Menta) + UI de tema y muestras de ajustes en 4 idiomas",
+            "Detalle/lista de artistas en tableta a 2–3 columnas y columna derecha más ancha",
+            "Modo de compatibilidad con coche tipo toggle: triple pulsación pausa→reproducir→pausa para la búsqueda por voz con IA"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.345",
+      "version": "v0.6.345",
+      "locales": {
+        "ko": {
+          "round": "22차",
+          "title": "4개국어 l10n 대대적 정비 · 가사 오프셋 · AI 모델 폴백",
+          "body": [
+            "한/영/일/중 4개국어 l10n 대대적 정비 — Home·Library·Search·폴더·AI·가사·플레이어·위젯·서버 오류 전 화면",
+            "가사 오프셋 현재값 강조·가사 없음 수동 검색 버튼 개선",
+            "Gemini 기본 모델 gemini-3-flash-lite 전환·404 모델 폴백·오류 원문 정제",
+            "풀플레이어·AI 모드 프리셋·지역 4개국어 l10n 치환·320dp/720dp 검증",
+            "AI 폴백 사유 표기·기본 곡 수 점검 + 서버·컨트롤러·플레이어 오류 4개국어"
+          ]
+        },
+        "en": {
+          "round": "Round 22",
+          "title": "Major 4-language l10n polish · Lyrics offset · AI model fallback",
+          "body": [
+            "Major ko/en/ja/zh l10n polish across Home, Library, Search, folders, AI, lyrics, player, widgets and server errors",
+            "Lyrics offset current value highlight and manual search button when lyrics are missing",
+            "Gemini default model switched to gemini-3-flash-lite, 404 model fallback and raw error cleanup",
+            "Full player, AI mode presets and region in 4 languages, 320dp/720dp overflow checks",
+            "AI fallback reason labels and default song count check + 4-language server, controller and player errors"
+          ]
+        },
+        "ja": {
+          "round": "第22弾",
+          "title": "4言語l10nの大規模整備・歌詞オフセット・AIモデルフォールバック",
+          "body": [
+            "韓/英/日/中の4言語l10nを大規模整備 — Home・Library・Search・フォルダ・AI・歌詞・プレーヤー・ウィジェット・サーバーエラーの全画面",
+            "歌詞オフセット現在値の強調・歌詞なし時の手動検索ボタンを改善",
+            "Gemini既定モデルをgemini-3-flash-liteへ切替・404モデルフォールバック・生エラー文言の整理",
+            "フルプレーヤー・AIモードプリセット・地域の4言語化、320dp/720dp検証",
+            "AIフォールバック理由の表示・既定曲数点検 + サーバー・コントローラー・プレーヤーエラーの4言語化"
+          ]
+        },
+        "zh": {
+          "round": "第22轮",
+          "title": "四语言 l10n 全面整理 · 歌词偏移 · AI 模型回退",
+          "body": [
+            "韩/英/日/中四语言 l10n 全面整理 — Home、Library、Search、文件夹、AI、歌词、播放器、小组件、服务器错误全界面",
+            "歌词偏移当前值高亮、无歌词时手动搜索按钮改进",
+            "Gemini 默认模型切换为 gemini-3-flash-lite、404 模型回退、原始错误文案清理",
+            "全屏播放器、AI 模式预设、地区四语言化及 320dp/720dp 验证",
+            "显示 AI 回退原因、默认曲数检查 + 服务器、控制器、播放器错误四语言化"
+          ]
+        },
+        "zh-TW": {
+          "round": "第22輪",
+          "title": "四語言 l10n 全面整理 · 歌詞偏移 · AI 模型回退",
+          "body": [
+            "韓/英/日/中四語言 l10n 全面整理 — Home、Library、Search、資料夾、AI、歌詞、播放器、小工具、伺服器錯誤全介面",
+            "歌詞偏移目前值高亮、無歌詞時手動搜尋按鈕改進",
+            "Gemini 預設模型切換為 gemini-3-flash-lite、404 模型回退、原始錯誤文案清理",
+            "全螢幕播放器、AI 模式預設、地區四語言化及 320dp/720dp 驗證",
+            "顯示 AI 回退原因、預設曲數檢查 + 伺服器、控制器、播放器錯誤四語言化"
+          ]
+        },
+        "de": {
+          "round": "Runde 22",
+          "title": "Große Politur der 4-sprachigen Lokalisierung · Songtext-Versatz · KI-Modell-Fallback",
+          "body": [
+            "Große ko/en/ja/zh-Lokalisierungspolitur für Start, Bibliothek, Suche, Ordner, KI, Songtexte, Player, Widgets und Serverfehler",
+            "Hervorhebung des aktuellen Songtext-Versatzes und manuelle Suchschaltfläche bei fehlenden Songtexten",
+            "Gemini-Standardmodell auf gemini-3-flash-lite umgestellt, Fallback bei 404-Modellen und Bereinigung roher Fehlermeldungen",
+            "Vollplayer, KI-Modus-Voreinstellungen und Region in 4 Sprachen, Überlaufprüfungen bei 320dp/720dp",
+            "Beschriftungen für KI-Fallback-Gründe und Prüfung der Standard-Titelanzahl + Server-, Controller- und Player-Fehler in 4 Sprachen"
+          ]
+        },
+        "fr": {
+          "round": "Série 22",
+          "title": "Finition majeure de la localisation en 4 langues · Décalage des paroles · Repli de modèle IA",
+          "body": [
+            "Finition majeure ko/en/ja/zh sur Accueil, Bibliothèque, Rechercher, dossiers, IA, paroles, lecteur, widgets et erreurs serveur",
+            "Mise en évidence de la valeur actuelle du décalage des paroles et bouton de recherche manuelle lorsque les paroles manquent",
+            "Modèle Gemini par défaut passé à gemini-3-flash-lite, repli de modèle sur 404 et nettoyage des erreurs brutes",
+            "Lecteur plein écran, préréglages de mode IA et région en 4 langues, vérifications de débordement 320dp/720dp",
+            "Libellés de raison de repli IA et vérification du nombre de morceaux par défaut + erreurs serveur, contrôleur et lecteur en 4 langues"
+          ]
+        },
+        "es": {
+          "round": "Ronda 22",
+          "title": "Pulido mayor de l10n en 4 idiomas · Desfase de letras · Respaldo de modelos de IA",
+          "body": [
+            "Pulido mayor de l10n ko/en/ja/zh en Inicio, Biblioteca, Búsqueda, carpetas, IA, letras, reproductor, widgets y errores de servidor",
+            "Resaltado del valor actual del desfase de letras y botón de búsqueda manual cuando faltan letras",
+            "Modelo predeterminado de Gemini cambiado a gemini-3-flash-lite, respaldo de modelos en 404 y limpieza de errores brutos",
+            "Reproductor completo, presets de modo de IA y región en 4 idiomas, comprobaciones de desbordamiento a 320dp/720dp",
+            "Etiquetas de motivo de respaldo de IA y comprobación del número de canciones por defecto + errores de servidor, controlador y reproductor en 4 idiomas"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.307",
+      "version": "v0.6.307",
+      "locales": {
+        "ko": {
+          "round": "21차",
+          "title": "드라이브 음성 토글 실연결 · 가사 버전/오프셋 · 플레이어 안정화",
+          "body": [
+            "드라이브 음성 AI 설정 토글 2종 실연결 — 차량 음성 검색·TTS 낭독 ON/OFF 제어",
+            "MediaSession 일시정지 2연타 ↔ 드라이브 음성 토글 게이팅 연동",
+            "가사 버전 선택·매칭 점수/Synced 배지·±0.1s/±0.5s 오프셋 저장",
+            "배터리 최적화 재진입 안내 시인성 개선",
+            "한글 기본값 4개국어 l10n 치환 착수"
+          ]
+        },
+        "en": {
+          "round": "Round 21",
+          "title": "Drive voice toggles wired · Lyrics versions/offset · Player stability",
+          "body": [
+            "Both drive voice AI setting toggles wired — car voice search and TTS reading on/off",
+            "MediaSession double pause gated by the drive voice toggle",
+            "Lyrics version picker, match score/Synced badge, ±0.1s/±0.5s offset save",
+            "Battery optimization re-entry guide readability improved",
+            "Korean defaults moved to 4-language l10n (start)"
+          ]
+        },
+        "ja": {
+          "round": "第21弾",
+          "title": "ドライブ音声トグル実接続・歌詞バージョン/オフセット・プレーヤー安定化",
+          "body": [
+            "ドライブ音声AI設定トグル2種を実接続 — 車載音声検索・TTS読み上げのON/OFF制御",
+            "MediaSession一時停止2連打 ↔ ドライブ音声トグルのゲーティング連動",
+            "歌詞バージョン選択・マッチスコア/Syncedバッジ・±0.1s/±0.5sオフセット保存",
+            "バッテリー最適化再入ガイドの視認性を改善",
+            "韓国語既定値を4言語l10n化に着手"
+          ]
+        },
+        "zh": {
+          "round": "第21轮",
+          "title": "驾驶语音开关实连接 · 歌词版本/偏移 · 播放器稳定性",
+          "body": [
+            "驾驶语音 AI 设置开关 2 项实连接 — 车载语音搜索与 TTS 朗读 ON/OFF 控制",
+            "MediaSession 连按两次暂停 ↔ 驾驶语音开关门控联动",
+            "歌词版本选择、匹配分数/Synced 徽章、±0.1s/±0.5s 偏移保存",
+            "电池优化重新进入引导可读性改善",
+            "韩语默认值开始四语言 l10n 化"
+          ]
+        },
+        "zh-TW": {
+          "round": "第21輪",
+          "title": "駕駛語音開關實連線 · 歌詞版本/偏移 · 播放器穩定性",
+          "body": [
+            "駕駛語音 AI 設定開關 2 項實連線 — 車用語音搜尋與 TTS 朗讀 ON/OFF 控制",
+            "MediaSession 連按兩次暫停 ↔ 駕駛語音開關門控連動",
+            "歌詞版本選擇、比對分數/Synced 徽章、±0.1s/±0.5s 偏移儲存",
+            "電池最佳化重新進入引導可讀性改善",
+            "韓語預設值開始四語言 l10n 化"
+          ]
+        },
+        "de": {
+          "round": "Runde 21",
+          "title": "Auto-Sprachschalter verdrahtet · Songtext-Versionen/Versatz · Player-Stabilität",
+          "body": [
+            "Beide KI-Einstellungsschalter für die Auto-Sprache verdrahtet – Auto-Sprachsuche und TTS-Vorlesen an/aus",
+            "Doppeltes Pausieren der MediaSession durch den Auto-Sprachschalter begrenzt",
+            "Songtext-Versionsauswahl, Übereinstimmungswert/Synchronisiert-Badge, Versatz von ±0,1 s/±0,5 s speichern",
+            "Lesbarkeit der Anleitung zum erneuten Öffnen der Akku-Optimierung verbessert",
+            "Koreanische Standardwerte in die 4-sprachige Lokalisierung übernommen (Beginn)"
+          ]
+        },
+        "fr": {
+          "round": "Série 21",
+          "title": "Bascules voix en voiture connectées · Versions/décalage des paroles · Stabilité du lecteur",
+          "body": [
+            "Les deux bascules de paramètres de l'IA vocale en voiture sont connectées — recherche vocale en voiture et lecture TTS activées/désactivées",
+            "Double pause MediaSession conditionnée par la bascule voix en voiture",
+            "Sélecteur de version des paroles, score de correspondance/badge Synchronisé, enregistrement du décalage ±0,1 s/±0,5 s",
+            "Lisibilité du guide de ré-entrée pour l'optimisation de la batterie améliorée",
+            "Valeurs par défaut coréennes déplacées vers la localisation 4 langues (début)"
+          ]
+        },
+        "es": {
+          "round": "Ronda 21",
+          "title": "Interruptores de voz en coche · Versiones/desfase de letras · Estabilidad del reproductor",
+          "body": [
+            "Ambos interruptores de IA para voz en coche conectados: búsqueda por voz en coche y lectura TTS activadas/desactivadas",
+            "Doble pausa de MediaSession controlada por el interruptor de voz en coche",
+            "Selector de versión de letras, puntuación de coincidencia/insignia Sincronizado, guardado de desfase ±0.1 s/±0.5 s",
+            "Mejorada la legibilidad de la guía de exención de optimización de batería",
+            "Valores predeterminados coreanos movidos a l10n de 4 idiomas (inicio)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.303",
+      "version": "v0.6.303",
+      "locales": {
+        "ko": {
+          "round": "20차",
+          "title": "드라이브 음성 AI · 차량 음성 검색 · 내장 TTS 낭독 · 4개국어",
+          "body": [
+            "차량 MEDIA_PLAY_FROM_SEARCH 음성 인텐트 → AI 추천·자동 재생",
+            "Android 내장 TTS MethodChannel 브리지 — 자동 재생 직전 한 줄 안내 낭독",
+            "MediaSession 일시정지 2회 → AI 음성 검색 트리거",
+            "드라이브 음성 AI 4개국어 l10n 8키·17~19차 변경 이력 4개국어 최신화",
+            "MediaStore import 컴파일 오류 핫픽스"
+          ]
+        },
+        "en": {
+          "round": "Round 20",
+          "title": "Drive voice AI · Car voice search · Built-in TTS reading · 4 languages",
+          "body": [
+            "Car MEDIA_PLAY_FROM_SEARCH voice intent → AI recommendations and auto-play",
+            "Android built-in TTS MethodChannel bridge — reads a one-line guide right before auto-play",
+            "MediaSession double pause → AI voice search trigger",
+            "Drive voice AI l10n 8 keys in 4 languages and 17th–19th release notes in 4 languages",
+            "MediaStore import compile error hotfix"
+          ]
+        },
+        "ja": {
+          "round": "第20弾",
+          "title": "ドライブ音声AI・車載音声検索・内蔵TTS読み上げ・4言語対応",
+          "body": [
+            "車載 MEDIA_PLAY_FROM_SEARCH 音声インテント → AI推薦・自動再生",
+            "Android 内蔵TTS MethodChannel ブリッジ — 自動再生直前に一行ガイドを読み上げ",
+            "MediaSession 一時停止2回 → AI音声検索トリガー",
+            "ドライブ音声AI 4言語 l10n 8キー・第17〜19弾変更履歴の4言語最新化",
+            "MediaStore import コンパイルエラーのホットフィックス"
+          ]
+        },
+        "zh": {
+          "round": "第20轮",
+          "title": "驾驶语音 AI · 车载语音搜索 · 内置 TTS 朗读 · 四语言",
+          "body": [
+            "车载 MEDIA_PLAY_FROM_SEARCH 语音意图 → AI 推荐与自动播放",
+            "Android 内置 TTS MethodChannel 桥接 — 自动播放前朗读一行提示",
+            "MediaSession 连按两次暂停 → 触发 AI 语音搜索",
+            "驾驶语音 AI 四语言 l10n 8 个键 · 第17~19轮变更历史四语言更新",
+            "MediaStore import 编译错误热修复"
+          ]
+        },
+        "zh-TW": {
+          "round": "第20輪",
+          "title": "駕駛語音 AI · 車用語音搜尋 · 內建 TTS 朗讀 · 四語言",
+          "body": [
+            "車用 MEDIA_PLAY_FROM_SEARCH 語音意圖 → AI 推薦與自動播放",
+            "Android 內建 TTS MethodChannel 橋接 — 自動播放前朗讀一行提示",
+            "MediaSession 連按兩次暫停 → 觸發 AI 語音搜尋",
+            "駕駛語音 AI 四語言 l10n 8 個鍵 · 第17~19輪變更歷史四語言更新",
+            "MediaStore import 編譯錯誤熱修復"
+          ]
+        },
+        "de": {
+          "round": "Runde 20",
+          "title": "Auto-Sprach-KI · Auto-Sprachsuche · Eingebautes TTS-Vorlesen · 4 Sprachen",
+          "body": [
+            "Auto-Sprachbefehl MEDIA_PLAY_FROM_SEARCH → KI-Empfehlungen und automatische Wiedergabe",
+            "Android-MethodChannel-Brücke für eingebautes TTS – liest kurz vor der automatischen Wiedergabe einen Ein-Satz-Hinweis vor",
+            "Doppeltes Pausieren der MediaSession → Start der KI-Sprachsuche",
+            "Auto-Sprach-KI-Lokalisierung mit 8 Schlüsseln in 4 Sprachen und Versionshinweise der Runden 17–19 in 4 Sprachen",
+            "Korrektur des Kompilierungsfehlers beim MediaStore-Import"
+          ]
+        },
+        "fr": {
+          "round": "Série 20",
+          "title": "IA vocale en voiture · Recherche vocale en voiture · Lecture TTS intégrée · 4 langues",
+          "body": [
+            "Intention vocale voiture MEDIA_PLAY_FROM_SEARCH → recommandations IA et lecture automatique",
+            "Pont MethodChannel TTS intégré Android — lit un guide d'une ligne juste avant la lecture automatique",
+            "Double pause MediaSession → déclenchement de la recherche vocale IA",
+            "8 clés de localisation IA vocale en voiture en 4 langues et notes de version 17e–19e en 4 langues",
+            "Correctif express de l'erreur de compilation de l'import MediaStore"
+          ]
+        },
+        "es": {
+          "round": "Ronda 20",
+          "title": "IA de voz en coche · Búsqueda por voz en coche · Lectura TTS integrada · 4 idiomas",
+          "body": [
+            "Intent de voz MEDIA_PLAY_FROM_SEARCH del coche → recomendaciones de IA y reproducción automática",
+            "Puente MethodChannel del TTS integrado de Android: lee una guía de una línea justo antes de la reproducción automática",
+            "Doble pausa de MediaSession → activación de la búsqueda por voz con IA",
+            "8 claves de l10n de IA de voz en coche en 4 idiomas y notas de las versiones 17–19 en 4 idiomas",
+            "Hotfix de error de compilación de importación de MediaStore"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.278",
+      "version": "v0.6.278",
+      "locales": {
+        "ko": {
+          "round": "19차",
+          "title": "검색 음성 입력 · 배터리 최적화 제외 안내 · 4개국어",
+          "body": [
+            "Android 시스템 음성 인식(RecognizerIntent) 브리지 — RECORD_AUDIO 권한 0건",
+            "검색 입력창 우측 마이크 버튼 — 미지원 기기 자동 숨김·인식 즉시 검색",
+            "음성 검색 4개국어 l10n 키 4개",
+            "최초 실행 배터리 최적화 제외 안내 — 차량·백그라운드 재생 끊김 방지",
+            "설정 '배터리 최적화 제외 설정' 바로가기·상태 4개국어 l10n 11키"
+          ]
+        },
+        "en": {
+          "round": "Round 19",
+          "title": "Voice search input · Battery optimization exemption guide · 4 languages",
+          "body": [
+            "Android system speech recognition (RecognizerIntent) bridge — zero RECORD_AUDIO permission",
+            "Microphone button on the right of the search field — auto-hidden on unsupported devices, instant search",
+            "4 voice search l10n keys in 4 languages",
+            "First-launch battery optimization exemption guide — prevents playback cuts in car/background",
+            "Settings \"Battery optimization exemption\" shortcut and status in 11 l10n keys across 4 languages"
+          ]
+        },
+        "ja": {
+          "round": "第19弾",
+          "title": "検索の音声入力・バッテリー最適化除外ガイド・4言語",
+          "body": [
+            "Androidシステム音声認識（RecognizerIntent）ブリッジ — RECORD_AUDIO権限0件",
+            "検索入力欄右側のマイクボタン — 非対応端末では自動非表示・認識後すぐ検索",
+            "音声検索の4言語l10nキー4個",
+            "初回起動時のバッテリー最適化除外ガイド — 車載・バックグラウンド再生の途切れ防止",
+            "設定「バッテリー最適化除外設定」ショートカット・状態を4言語l10nキー11個で表示"
+          ]
+        },
+        "zh": {
+          "round": "第19轮",
+          "title": "搜索语音输入 · 电池优化豁免引导 · 四语言",
+          "body": [
+            "新增 Android 系统语音识别（RecognizerIntent）桥接 — 零 RECORD_AUDIO 权限",
+            "搜索输入框右侧麦克风按钮 — 不支持设备自动隐藏·识别后立即搜索",
+            "语音搜索四语言 l10n 4 键",
+            "首次启动电池优化豁免引导 — 防止车载/后台播放中断",
+            "设置“电池优化豁免设置”快捷入口及状态，四语言 l10n 11 键"
+          ]
+        },
+        "zh-TW": {
+          "round": "第19輪",
+          "title": "搜尋語音輸入 · 電池最佳化豁免引導 · 四語言",
+          "body": [
+            "新增 Android 系統語音辨識（RecognizerIntent）橋接 — 零 RECORD_AUDIO 權限",
+            "搜尋輸入框右側麥克風按鈕 — 不支援裝置自動隱藏·辨識後立即搜尋",
+            "語音搜尋四語言 l10n 4 鍵",
+            "首次啟動電池最佳化豁免引導 — 防止車用/背景播放中斷",
+            "設定「電池最佳化豁免設定」快捷入口及狀態，四語言 l10n 11 鍵"
+          ]
+        },
+        "de": {
+          "round": "Runde 19",
+          "title": "Sprachsucheingabe · Anleitung zur Akku-Optimierungs-Ausnahme · 4 Sprachen",
+          "body": [
+            "Android-Systemspracherkennung (RecognizerIntent) Bridge – keine RECORD_AUDIO-Berechtigung nötig",
+            "Mikrofon-Schaltfläche rechts im Suchfeld – auf nicht unterstützten Geräten automatisch ausgeblendet, Suche sofort",
+            "4 Lokalisierungsschlüssel für Sprachsuche in 4 Sprachen",
+            "Anleitung zur Akku-Optimierungs-Ausnahme beim ersten Start – verhindert Wiedergabeabbrüche im Auto/Hintergrund",
+            "Einstellungen: Verknüpfung und Status „Akku-Optimierung-Ausnahme“ in 11 Lokalisierungsschlüsseln in 4 Sprachen"
+          ]
+        },
+        "fr": {
+          "round": "Série 19",
+          "title": "Saisie de recherche vocale · Guide d'exemption d'optimisation de batterie · 4 langues",
+          "body": [
+            "Pont de reconnaissance vocale système Android (RecognizerIntent) — aucune autorisation RECORD_AUDIO",
+            "Bouton de micro à droite du champ de recherche — masqué automatiquement sur les appareils non pris en charge, recherche instantanée",
+            "4 clés de localisation de recherche vocale en 4 langues",
+            "Guide d'exemption d'optimisation de batterie au premier lancement — évite les coupures de lecture en voiture/arrière-plan",
+            "Raccourci et état « Exemption d'optimisation de la batterie » dans les paramètres, en 11 clés de localisation sur 4 langues"
+          ]
+        },
+        "es": {
+          "round": "Ronda 19",
+          "title": "Entrada de búsqueda por voz · Guía de exención de optimización de batería · 4 idiomas",
+          "body": [
+            "Puente de reconocimiento de voz del sistema Android (RecognizerIntent): sin permiso RECORD_AUDIO",
+            "Botón de micrófono a la derecha del campo de búsqueda: se oculta en dispositivos no compatibles, búsqueda instantánea",
+            "4 claves de l10n de búsqueda por voz en 4 idiomas",
+            "Guía de exención de optimización de batería en el primer inicio: evita cortes de reproducción en coche/segundo plano",
+            "Acceso directo y estado de «Exención de optimización de batería» en Ajustes con 11 claves de l10n en 4 idiomas"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.269",
+      "version": "v0.6.269",
+      "locales": {
+        "ko": {
+          "round": "18차",
+          "title": "AudioMuse-AI 실연결 · 라이브러리 정렬/필터 · 풀플레이어 UX · 4개국어",
+          "body": [
+            "AudioMuse-AI 실연결 — 설정 카드·음향 분석·게이트웨이·4개국어 l10n 23키",
+            "라이브러리 탭 검색·정렬·필터 및 곡 롱프레스 액션 시트",
+            "풀플레이어 핵심 액션 바로 노출·재생 큐 위치/자동 스크롤·320dp 상단 바 오버플로 수정",
+            "미니 플레이어 이전 곡 버튼·스와이프 제스처·제어 안전 가드",
+            "앨범 상세 1단 스크롤 접힘 시 앱바 제목 노출·Groq 429 원문 오류 제거"
+          ]
+        },
+        "en": {
+          "round": "Round 18",
+          "title": "AudioMuse-AI live integration · Library sort/filter · Full player UX · 4 languages",
+          "body": [
+            "AudioMuse-AI live integration — settings card, sonic analysis, gateway, 23 l10n keys in 4 languages",
+            "Library tab search, sort, filter, and song long-press action sheet",
+            "Full player key actions upfront, queue position/auto scroll, 320dp top bar overflow fix",
+            "Mini player previous button, swipe gestures, playback control safety guards",
+            "Album detail collapsed AppBar title on single scroll · Groq 429 raw error removed"
+          ]
+        },
+        "ja": {
+          "round": "第18弾",
+          "title": "AudioMuse-AI実接続・ライブラリ並べ替え/絞り込み・フルプレーヤーUX・4言語",
+          "body": [
+            "AudioMuse-AI実接続 — 設定カード・音響分析・ゲートウェイ・4言語l10nキー23個",
+            "ライブラリタブの検索・並べ替え・絞り込みと曲長押しアクションシート",
+            "フルプレーヤーの主要アクション即時表示・再生キューの位置/自動スクロール・320dp上部バーあふれ修正",
+            "ミニプレーヤーの前曲ボタン・スワイプ操作・再生制御の安全ガード",
+            "アルバム詳細の1段スクロール折りたたみ時アプリバー題名表示・Groq 429原文エラー除去"
+          ]
+        },
+        "zh": {
+          "round": "第18轮",
+          "title": "AudioMuse-AI 实连 · 曲库排序/筛选 · 全屏播放器 UX · 四语言",
+          "body": [
+            "AudioMuse-AI 实连 — 设置卡片·音频分析·网关·四语言 l10n 23 键",
+            "曲库标签页搜索、排序、筛选及歌曲长按操作表",
+            "全屏播放器核心操作即时显示·播放队列位置/自动滚动·320dp 顶栏溢出修复",
+            "迷你播放器上一曲按钮、滑动操作、播放控制安全防护",
+            "专辑详情单段滚动折叠时顶栏显示标题·移除 Groq 429 原始错误"
+          ]
+        },
+        "zh-TW": {
+          "round": "第18輪",
+          "title": "AudioMuse-AI 實連 · 音樂庫排序/篩選 · 全螢幕播放器 UX · 四語言",
+          "body": [
+            "AudioMuse-AI 實連 — 設定卡片·音訊分析·閘道器·四語言 l10n 23 鍵",
+            "音樂庫分頁搜尋、排序、篩選及歌曲長按操作表",
+            "全螢幕播放器核心操作即時顯示·播放佇列位置/自動捲動·320dp 頂部列溢位修復",
+            "迷你播放器上一曲按鈕、滑動操作、播放控制安全防護",
+            "專輯詳情單段捲動摺疊時頂部列顯示標題·移除 Groq 429 原始錯誤"
+          ]
+        },
+        "de": {
+          "round": "Runde 18",
+          "title": "Live-Integration von AudioMuse-AI · Bibliothek sortieren/filtern · Vollplayer-UX · 4 Sprachen",
+          "body": [
+            "Live-Integration von AudioMuse-AI – Einstellungskarte, Klanganalyse, Gateway, 23 Lokalisierungsschlüssel in 4 Sprachen",
+            "Suche, Sortierung, Filter und Aktionsmenü per Langdruck auf Titel im Bibliothek-Tab",
+            "Wichtige Aktionen im Vollplayer vorn, Warteschlangenposition/Auto-Scroll, Korrektur des Überlaufs der oberen Leiste bei 320dp",
+            "Vorherige-Schaltfläche im Mini-Player, Wischgesten, Schutzregeln für die Wiedergabesteuerung",
+            "Album-Detail: AppBar-Titel beim einfachen Scrollen eingeklappt · rohe Groq-429-Fehlermeldung entfernt"
+          ]
+        },
+        "fr": {
+          "round": "Série 18",
+          "title": "Intégration en direct d'AudioMuse-AI · Tri/filtre de la bibliothèque · UX du lecteur plein écran · 4 langues",
+          "body": [
+            "Intégration en direct d'AudioMuse-AI — carte de paramètres, analyse sonique, passerelle, 23 clés de localisation en 4 langues",
+            "Recherche, tri, filtre de l'onglet Bibliothèque et feuille d'actions par appui long sur un morceau",
+            "Actions clés du lecteur plein écran mises en avant, position dans la file/défilement auto, correction de débordement de la barre supérieure 320dp",
+            "Bouton précédent du mini-lecteur, gestes de balayage, gardes de sécurité des commandes de lecture",
+            "Titre d'AppBar replié sur le détail d'album en défilement simple · erreur brute 429 de Groq supprimée"
+          ]
+        },
+        "es": {
+          "round": "Ronda 18",
+          "title": "Integración en vivo con AudioMuse-AI · Orden/filtro de biblioteca · UX del reproductor completo · 4 idiomas",
+          "body": [
+            "Integración en vivo con AudioMuse-AI: tarjeta de ajustes, análisis sonoro, pasarela y 23 claves de l10n en 4 idiomas",
+            "Búsqueda, orden y filtro en la pestaña Biblioteca y hoja de acciones al mantener pulsada una canción",
+            "Acciones clave del reproductor completo a la vista, posición de cola/desplazamiento automático, corrección de desbordamiento de la barra superior a 320dp",
+            "Botón anterior del mini reproductor, gestos de deslizamiento, protecciones de seguridad en controles de reproducción",
+            "Título de AppBar colapsado en el detalle del álbum con un solo desplazamiento · Error bruto 429 de Groq eliminado"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.249",
+      "version": "v0.6.249",
+      "locales": {
+        "ko": {
+          "round": "17차",
+          "title": "가사 바로 공유 · Groq 대량 추천 안정화 · 검색 1곡 재생 · AudioMuse 직결",
+          "body": [
+            "캐시 사용량 실시간 동기화·EQ 프리셋 복원·Wi-Fi 전용 스위치 구분",
+            "가사 카드 '바로 공유' 버튼·앨범아트 블러 배경",
+            "폰 검색 1곡 재생·곡 행 '재생큐에 추가' 버튼 4개국어",
+            "Groq 대량 곡 수 추천 429·JSON 오류 수정 — 10곡 분할 합산·재시도 안내",
+            "AudioMuse-AI 직결 스펙 문서·'불러온 가사(세션)' 라벨 4개국어"
+          ]
+        },
+        "en": {
+          "round": "Round 17",
+          "title": "Share lyrics · Groq bulk picks stabilized · 1-tap play from search · AudioMuse spec",
+          "body": [
+            "Live cache usage sync, EQ preset restore, distinct Wi-Fi-only switch",
+            "Lyrics card \"Share now\" button and blurred album art background",
+            "Play single song from phone search · \"Add to queue\" on song rows in 4 languages",
+            "Groq bulk picks 429/JSON fixes — 10-song chunking and retry guidance",
+            "AudioMuse-AI direct spec doc · \"Loaded Lyrics (Session)\" label in 4 languages"
+          ]
+        },
+        "ja": {
+          "round": "第17弾",
+          "title": "歌詞の即時共有・Groq大量推薦の安定化・検索1曲再生・AudioMuse仕様",
+          "body": [
+            "キャッシュ使用量のリアルタイム同期・EQプリセット復元・Wi-Fi専用スイッチの区別",
+            "歌詞カードの「今すぐ共有」ボタン・アルバムアートのブラー背景",
+            "スマホ検索からの1曲再生・曲行の「再生キューに追加」ボタンを4言語化",
+            "Groq大量曲推薦の429・JSONエラー修正 — 10曲分割合算・再試行案内",
+            "AudioMuse-AI直結仕様書・「読み込み済み歌詞（セッション）」ラベルを4言語化"
+          ]
+        },
+        "zh": {
+          "round": "第17轮",
+          "title": "歌词即时分享 · Groq 批量推荐稳定 · 搜索单曲播放 · AudioMuse 规格",
+          "body": [
+            "缓存用量实时同步·EQ 预设还原·区分仅 Wi-Fi 开关",
+            "歌词卡片“立即分享”按钮·专辑封面模糊背景",
+            "手机搜索单曲播放·歌曲行“加入播放队列”按钮支持四语言",
+            "Groq 大批量推荐 429·JSON 错误修复 — 10 首拆分合并·重试提示",
+            "AudioMuse-AI 直连规格文档·“已加载歌词（会话）”标签支持四语言"
+          ]
+        },
+        "zh-TW": {
+          "round": "第17輪",
+          "title": "歌詞即時分享 · Groq 批次推薦穩定 · 搜尋單曲播放 · AudioMuse 規格",
+          "body": [
+            "快取用量即時同步·EQ 預設還原·區分僅 Wi-Fi 開關",
+            "歌詞卡片「立即分享」按鈕·專輯封面模糊背景",
+            "手機搜尋單曲播放·歌曲行「加入播放佇列」按鈕支援四語言",
+            "Groq 大批次推薦 429·JSON 錯誤修復 — 10 首拆分合並·重試提示",
+            "AudioMuse-AI 直連規格文件·「已載入歌詞（工作階段）」標籤支援四語言"
+          ]
+        },
+        "de": {
+          "round": "Runde 17",
+          "title": "Songtexte teilen · Groq-Massenauswahl stabilisiert · 1-Tipp-Wiedergabe aus der Suche · AudioMuse-Spezifikation",
+          "body": [
+            "Live-Synchronisierung des Cache-Verbrauchs, Wiederherstellung von EQ-Voreinstellungen, eigener Nur-WLAN-Schalter",
+            "Schaltfläche „Jetzt teilen“ auf der Songtextkarte und unscharfer Albumcover-Hintergrund",
+            "Einzelnen Titel aus der Telefonsuche abspielen · „Zur Warteschlange hinzufügen“ auf Titelzeilen in 4 Sprachen",
+            "Groq-Massenauswahl: Korrekturen für 429/JSON – Aufteilung in 10er-Blöcke und Hinweise zum erneuten Versuch",
+            "Direkte Spezifikation für AudioMuse-AI · Beschriftung „Geladene Songtexte (Sitzung)“ in 4 Sprachen"
+          ]
+        },
+        "fr": {
+          "round": "Série 17",
+          "title": "Partager les paroles · Sélections en masse Groq stabilisées · Lecture en un geste depuis la recherche · Spécification AudioMuse",
+          "body": [
+            "Synchronisation en direct de l'utilisation du cache, restauration des préréglages EQ, interrupteur Wi-Fi uniquement distinct",
+            "Bouton « Partager maintenant » de la carte de paroles et arrière-plan de pochette flouté",
+            "Lire un seul morceau depuis la recherche du téléphone · « Ajouter à la file » sur les lignes de morceaux en 4 langues",
+            "Corrections 429/JSON des sélections en masse Groq — découpage par 10 morceaux et conseils de nouvelle tentative",
+            "Document de spécification directe AudioMuse-AI · libellé « Paroles chargées (session) » en 4 langues"
+          ]
+        },
+        "es": {
+          "round": "Ronda 17",
+          "title": "Compartir letras · Selecciones masivas de Groq estabilizadas · Reproducción con 1 toque desde búsqueda · Especificación de AudioMuse",
+          "body": [
+            "Sincronización en vivo del uso de caché, restauración de presets de EQ, interruptor Wi-Fi-only independiente",
+            "Botón «Compartir ahora» en la tarjeta de letras y fondo de portada desenfocado",
+            "Reproducir una sola canción desde la búsqueda del teléfono · «Añadir a la cola» en filas de canción en 4 idiomas",
+            "Correcciones de 429/JSON en selecciones masivas de Groq: lotes de 10 canciones y guía de reintento",
+            "Documento de especificación directa de AudioMuse-AI · Etiqueta «Letras cargadas (sesión)» en 4 idiomas"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.230",
+      "version": "v0.6.230",
+      "locales": {
+        "ko": {
+          "round": "16차",
+          "title": "SAF 폴더 마무리 · Wi-Fi 자동 캐시 · 다중 EQ 백업 · 4개국어 라벨",
+          "body": [
+            "SAF 로컬 폴더 숨김 항목 제외·연결 해제/폴더 변경·content:// 재생",
+            "Wi-Fi 자동 오프라인 캐시·용량 상한·진행률/취소 패널",
+            "다중 EQ 프리셋 백업/복원·언어 칩 위치 고정(오터치 수정)",
+            "진단·기기 '불러온 가사(세션)' 라벨 4개국어 적용"
+          ]
+        },
+        "en": {
+          "round": "Round 16",
+          "title": "SAF folder polish · Wi-Fi auto cache · multi EQ backup · 4-language labels",
+          "body": [
+            "SAF local folders: hide hidden items, unlink/change folder, content:// playback",
+            "Wi-Fi auto offline cache with size cap, progress and cancel",
+            "Multi EQ preset backup/restore and fixed language-chip grid (mis-tap fix)",
+            "Diagnostics & device: \"Loaded Lyrics (Session)\" label in 4 languages"
+          ]
+        },
+        "ja": {
+          "round": "第16弾",
+          "title": "SAFフォルダー仕上げ・Wi-Fi自動キャッシュ・複数EQバックアップ・4言語ラベル",
+          "body": [
+            "ローカルSAFフォルダーの隠し項目除外・接続解除/フォルダー変更・content://再生",
+            "Wi-Fi自動オフラインキャッシュ・容量上限・進捗/キャンセル",
+            "複数EQプリセットのバックアップ/復元・言語チップ位置固定（誤タップ修正）",
+            "診断・デバイスの「読み込み済み歌詞（セッション）」ラベルを4言語化"
+          ]
+        },
+        "zh": {
+          "round": "第16轮",
+          "title": "SAF 文件夹收尾 · Wi-Fi 自动缓存 · 多 EQ 备份 · 四语言标签",
+          "body": [
+            "SAF 本地文件夹排除隐藏项·解除连接/更换文件夹·content:// 播放",
+            "Wi-Fi 自动离线缓存·容量上限·进度/取消",
+            "多 EQ 预设备份/还原·语言芯片位置固定（误触修正）",
+            "诊断·设备“已加载歌词（会话）”标签支持四语言"
+          ]
+        },
+        "zh-TW": {
+          "round": "第16輪",
+          "title": "SAF 資料夾收尾 · Wi-Fi 自動快取 · 多 EQ 備份 · 四語言標籤",
+          "body": [
+            "SAF 本機資料夾排除隱藏項·解除連線/更換資料夾·content:// 播放",
+            "Wi-Fi 自動離線快取·容量上限·進度/取消",
+            "多 EQ 預設備份／還原 · 語言標籤位置固定（誤觸修正）",
+            "診斷·裝置「已載入歌詞（工作階段）」標籤支援四語言"
+          ]
+        },
+        "de": {
+          "round": "Runde 16",
+          "title": "SAF-Ordner-Politur · Automatischer WLAN-Cache · Mehrfach-EQ-Sicherung · Beschriftungen in 4 Sprachen",
+          "body": [
+            "SAF-lokale Ordner: versteckte Einträge ausblenden, Ordner trennen/wechseln, content://-Wiedergabe",
+            "Automatischer Offline-Cache bei WLAN mit Größenlimit, Fortschritt und Abbruch",
+            "Sicherung/Wiederherstellung mehrerer EQ-Voreinstellungen und festes Raster der Sprachauswahl (Falschtippen behoben)",
+            "Diagnose & Gerät: Beschriftung „Geladene Songtexte (Sitzung)“ in 4 Sprachen"
+          ]
+        },
+        "fr": {
+          "round": "Série 16",
+          "title": "Finition des dossiers SAF · Cache automatique Wi-Fi · Sauvegarde multi-EQ · Libellés en 4 langues",
+          "body": [
+            "Dossiers locaux SAF : masquer les éléments cachés, dissocier/changer de dossier, lecture content://",
+            "Cache hors ligne automatique sur Wi-Fi avec limite de taille, progression et annulation",
+            "Sauvegarde/restauration de plusieurs préréglages EQ et grille de puces de langue fixes (correction d'erreurs de toucher)",
+            "Diagnostic et appareil : libellé « Paroles chargées (session) » en 4 langues"
+          ]
+        },
+        "es": {
+          "round": "Ronda 16",
+          "title": "Pulido de carpetas SAF · Caché automática por Wi-Fi · Copia de varios EQ · Etiquetas en 4 idiomas",
+          "body": [
+            "Carpetas locales SAF: ocultar elementos ocultos, desvincular/cambiar carpeta, reproducción content://",
+            "Caché sin conexión automática por Wi-Fi con límite de tamaño, progreso y cancelación",
+            "Copia/restauración de varios presets de EQ y cuadrícula fija de chips de idioma (corrección de toques erróneos)",
+            "Diagnóstico y dispositivo: etiqueta «Letras cargadas (sesión)» en 4 idiomas"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.221",
+      "version": "v0.6.221",
+      "locales": {
+        "ko": {
+          "round": "15차",
+          "title": "이 앨범만 재생 · 비슷한 곡 박스 · AI 호환(Groq) 키 입력",
+          "body": [
+            "앨범 상세 '이 앨범만 재생' 토글",
+            "'비슷한 곡' 별도 유리 박스(전체 재생·셔플 재생)",
+            "AI 탭 OpenAI 호환(Groq) 단일화·키 발급 링크·바로 입력",
+            "AI 탭 ↔ 설정 AI 키 연결 상태 실시간 동기화"
+          ]
+        },
+        "en": {
+          "round": "Round 15",
+          "title": "Play this album only · Similar songs box · AI-compatible (Groq) key input",
+          "body": [
+            "Album detail \"Play this album only\" toggle",
+            "Separate glass box for \"Similar songs\" (play all / shuffle)",
+            "AI tab unified on OpenAI-compatible (Groq) with key link and inline input",
+            "Live sync of AI key connection status between AI tab and Settings"
+          ]
+        },
+        "ja": {
+          "round": "第15弾",
+          "title": "このアルバムのみ再生・類似曲ボックス・AI互換(Groq)キー入力",
+          "body": [
+            "アルバム詳細「このアルバムのみ再生」トグル",
+            "「類似曲」専用ガラスボックス（全曲再生・シャッフル再生）",
+            "AIタブをOpenAI互換(Groq)に一本化・キー発行リンク・直接入力",
+            "AIタブ ↔ 設定のAIキー接続状態をリアルタイム同期"
+          ]
+        },
+        "zh": {
+          "round": "第15轮",
+          "title": "仅播放此专辑 · 相似歌曲框 · AI 兼容 (Groq) 密钥输入",
+          "body": [
+            "专辑详情“仅播放此专辑”开关",
+            "“相似歌曲”独立玻璃框（全部播放·随机播放）",
+            "AI 标签统一为 OpenAI 兼容 (Groq)·密钥获取链接·直接输入",
+            "AI 标签 ↔ 设置 AI 密钥连接状态实时同步"
+          ]
+        },
+        "zh-TW": {
+          "round": "第15輪",
+          "title": "僅播放此專輯 · 相似歌曲框 · AI 相容 (Groq) 金鑰輸入",
+          "body": [
+            "專輯詳情「僅播放此專輯」開關",
+            "「相似歌曲」獨立玻璃框（全部播放·隨機播放）",
+            "AI 標籤統一為 OpenAI 相容 (Groq)·金鑰取得連結·直接輸入",
+            "AI 標籤 ↔ 設定 AI 金鑰連線狀態即時同步"
+          ]
+        },
+        "de": {
+          "round": "Runde 15",
+          "title": "Nur dieses Album abspielen · Kasten mit ähnlichen Titeln · KI-kompatibler (Groq) Schlüssel",
+          "body": [
+            "Schalter „Nur dieses Album abspielen“ in der Album-Detailansicht",
+            "Eigener Glas-Kasten für „Ähnliche Titel“ (alle abspielen / Zufallswiedergabe)",
+            "KI-Tab vereinheitlicht auf OpenAI-kompatibel (Groq) mit Schlüssel-Link und Inline-Eingabe",
+            "Live-Synchronisierung des KI-Schlüsselstatus zwischen KI-Tab und Einstellungen"
+          ]
+        },
+        "fr": {
+          "round": "Série 15",
+          "title": "Lire cet album uniquement · Encadré Morceaux similaires · Saisie de clé compatible IA (Groq)",
+          "body": [
+            "Bascule « Lire cet album uniquement » sur le détail d'album",
+            "Encadré en verre séparé pour « Morceaux similaires » (tout lire / lecture aléatoire)",
+            "Onglet IA unifié sur OpenAI-compatible (Groq) avec lien de clé et saisie intégrée",
+            "Synchronisation en direct de l'état de connexion de la clé IA entre l'onglet IA et les Paramètres"
+          ]
+        },
+        "es": {
+          "round": "Ronda 15",
+          "title": "Reproducir solo este álbum · Cuadro de canciones similares · Entrada de clave compatible con IA (Groq)",
+          "body": [
+            "Interruptor «Reproducir solo este álbum» en el detalle del álbum",
+            "Cuadro de vidrio independiente para «Canciones similares» (reproducir todo / aleatorio)",
+            "Pestaña IA unificada en OpenAI-compatible (Groq) con enlace a clave y entrada en línea",
+            "Sincronización en vivo del estado de conexión de la clave de IA entre la pestaña IA y Ajustes"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.217",
+      "version": "v0.6.217",
+      "locales": {
+        "ko": {
+          "round": "14차",
+          "title": "폴더블·태블릿 2패널 · SAF 로컬 재생 안정화",
+          "body": [
+            "폴더블·태블릿(720dp+) 폴더 탭 2패널(좌 로컬·우 네트워크)",
+            "폴더블·태블릿(720dp+) AI 탭 2패널(좌 가이드·우 맛보기)",
+            "SAF content:// 트랙 재생·큐·캐시 연동",
+            "SAF content:// 재생 테스트 안정화"
+          ]
+        },
+        "en": {
+          "round": "Round 14",
+          "title": "Foldable/tablet two-panel · SAF local playback stability",
+          "body": [
+            "Foldable/tablet (720dp+) Folders tab two-panel (local left, network right)",
+            "Foldable/tablet (720dp+) AI tab two-panel (guide left, preview right)",
+            "SAF content:// track playback, queue and cache integration",
+            "SAF content:// playback test stabilization"
+          ]
+        },
+        "ja": {
+          "round": "第14弾",
+          "title": "フォルダブル・タブレット2パネル・SAFローカル再生の安定化",
+          "body": [
+            "フォルダブル・タブレット(720dp+)フォルダタブ2パネル（左ローカル・右ネットワーク）",
+            "フォルダブル・タブレット(720dp+)AIタブ2パネル（左ガイド・右プレビュー）",
+            "SAF content:// トラック再生・キュー・キャッシュ連携",
+            "SAF content:// 再生テストの安定化"
+          ]
+        },
+        "zh": {
+          "round": "第14轮",
+          "title": "折叠屏·平板双栏 · SAF 本地播放稳定化",
+          "body": [
+            "折叠屏·平板 (720dp+) 文件夹标签双栏（左本地·右网络）",
+            "折叠屏·平板 (720dp+) AI 标签双栏（左指南·右预览）",
+            "SAF content:// 曲目播放·队列·缓存联动",
+            "SAF content:// 播放测试稳定化"
+          ]
+        },
+        "zh-TW": {
+          "round": "第14輪",
+          "title": "摺疊螢幕·平板雙欄 · SAF 本機播放穩定化",
+          "body": [
+            "摺疊螢幕·平板 (720dp+) 資料夾標籤雙欄（左本機·右網路）",
+            "摺疊螢幕·平板 (720dp+) AI 標籤雙欄（左指南·右預覽）",
+            "SAF content:// 曲目播放·佇列·快取連動",
+            "SAF content:// 播放測試穩定化"
+          ]
+        },
+        "de": {
+          "round": "Runde 14",
+          "title": "Faltgerät/Tablet mit zwei Panels · Stabilität der lokalen SAF-Wiedergabe",
+          "body": [
+            "Faltgerät/Tablet (720dp+): Ordner-Tab mit zwei Panels (lokal links, Netzwerk rechts)",
+            "Faltgerät/Tablet (720dp+): KI-Tab mit zwei Panels (Anleitung links, Vorschau rechts)",
+            "Wiedergabe von SAF-content://-Titeln, Integration in Warteschlange und Cache",
+            "Stabilisierung der Tests für SAF-content://-Wiedergabe"
+          ]
+        },
+        "fr": {
+          "round": "Série 14",
+          "title": "Pliable/tablette deux panneaux · Stabilité de la lecture locale SAF",
+          "body": [
+            "Onglet Dossiers à deux panneaux sur pliable/tablette (720dp+) (local à gauche, réseau à droite)",
+            "Onglet IA à deux panneaux sur pliable/tablette (720dp+) (guide à gauche, aperçu à droite)",
+            "Lecture des morceaux au format content:// SAF, intégration à la file et au cache",
+            "Stabilisation des tests de lecture content:// SAF"
+          ]
+        },
+        "es": {
+          "round": "Ronda 14",
+          "title": "Doble panel en plegable/tableta · Estabilidad de reproducción local SAF",
+          "body": [
+            "Pestaña Carpetas a doble panel en plegable/tableta (720dp+): local a la izquierda, red a la derecha",
+            "Pestaña IA a doble panel en plegable/tableta (720dp+): guía a la izquierda, vista previa a la derecha",
+            "Reproducción, cola y caché de pistas SAF content://",
+            "Estabilización de pruebas de reproducción SAF content://"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.207",
+      "version": "v0.6.207",
+      "locales": {
+        "ko": {
+          "round": "13차",
+          "title": "폴더 탭 4개국어 · SAF 폴더 선택 · Navidrome 폴더 수정",
+          "body": [
+            "폴더 탭 라벨 4개국어(ko/en/ja/zh) 지원",
+            "저장소 권한 없이 시스템 폴더 선택(SAF 단독) — '기기 폴더'",
+            "Navidrome 루트 폴더 'Directory not found' 오류 수정"
+          ]
+        },
+        "en": {
+          "round": "Round 13",
+          "title": "Folders tab in 4 languages · SAF folder picker · Navidrome folder fix",
+          "body": [
+            "Folders tab labels in 4 languages (ko/en/ja/zh)",
+            "Pick a system folder without storage permission (SAF only) — \"Device folder\"",
+            "Fixed Navidrome root folder \"Directory not found\" error"
+          ]
+        },
+        "ja": {
+          "round": "第13弾",
+          "title": "フォルダタブ4言語・SAFフォルダ選択・Navidromeフォルダ修正",
+          "body": [
+            "フォルダタブのラベルを4言語(ko/en/ja/zh)対応",
+            "ストレージ権限なしでシステムフォルダを選択（SAF単独）—「デバイスフォルダ」",
+            "Navidromeルートフォルダ「Directory not found」エラーを修正"
+          ]
+        },
+        "zh": {
+          "round": "第13轮",
+          "title": "文件夹标签四语言 · SAF 文件夹选择 · Navidrome 文件夹修复",
+          "body": [
+            "文件夹标签支持四语言 (ko/en/ja/zh)",
+            "无需存储权限即可选择系统文件夹（仅 SAF）—“设备文件夹”",
+            "修复 Navidrome 根文件夹“Directory not found”错误"
+          ]
+        },
+        "zh-TW": {
+          "round": "第13輪",
+          "title": "資料夾標籤四語言 · SAF 資料夾選擇 · Navidrome 資料夾修復",
+          "body": [
+            "資料夾標籤支援四語言 (ko/en/ja/zh)",
+            "無需儲存權限即可選擇系統資料夾（僅 SAF）—「裝置資料夾」",
+            "修復 Navidrome 根資料夾「Directory not found」錯誤"
+          ]
+        },
+        "de": {
+          "round": "Runde 13",
+          "title": "Ordner-Tab in 4 Sprachen · SAF-Ordnerauswahl · Navidrome-Ordnerkorrektur",
+          "body": [
+            "Beschriftungen des Ordner-Tabs in 4 Sprachen (ko/en/ja/zh)",
+            "Systemordner ohne Speicherberechtigung wählen (nur SAF) – „Geräteordner“",
+            "Fehler „Verzeichnis nicht gefunden“ beim Navidrome-Stammordner behoben"
+          ]
+        },
+        "fr": {
+          "round": "Série 13",
+          "title": "Onglet Dossiers en 4 langues · Sélecteur de dossier SAF · Correction du dossier Navidrome",
+          "body": [
+            "Libellés de l'onglet Dossiers en 4 langues (ko/en/ja/zh)",
+            "Choisir un dossier système sans autorisation de stockage (SAF uniquement) — « Dossier de l'appareil »",
+            "Correction de l'erreur « Répertoire introuvable » du dossier racine Navidrome"
+          ]
+        },
+        "es": {
+          "round": "Ronda 13",
+          "title": "Pestaña Carpetas en 4 idiomas · Selector de carpeta SAF · Corrección de carpetas de Navidrome",
+          "body": [
+            "Etiquetas de la pestaña Carpetas en 4 idiomas (ko/en/ja/zh)",
+            "Elegir una carpeta del sistema sin permiso de almacenamiento (solo SAF): «Carpeta del dispositivo»",
+            "Corregido el error «Directorio no encontrado» en la carpeta raíz de Navidrome"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.203",
+      "version": "v0.6.203",
+      "locales": {
+        "ko": {
+          "round": "12차",
+          "title": "소리포크 뮤직 리브랜딩 · 폴더 탐색기 · 다국어",
+          "body": [
+            "소리포크 뮤직(SoriFork Music) 리브랜딩",
+            "폴더(탐색기) 탭",
+            "다국어(ko/en/ja/zh) 지원",
+            "이미지/스크린샷 플레이리스트",
+            "데모 서버 체험 모드"
+          ]
+        },
+        "en": {
+          "round": "Round 12",
+          "title": "SoriFork Music rebranding · Folder browser · Multilingual",
+          "body": [
+            "Rebranded to SoriFork Music",
+            "Folders (file browser) tab",
+            "4-language support (ko/en/ja/zh)",
+            "Image/screenshot playlists",
+            "Demo server trial mode"
+          ]
+        },
+        "ja": {
+          "round": "第12弾",
+          "title": "SoriFork Musicリブランディング・フォルダエクスプローラー・多言語",
+          "body": [
+            "SoriFork Musicへのリブランディング",
+            "フォルダ（エクスプローラー）タブ",
+            "多言語(ko/en/ja/zh)対応",
+            "画像/スクリーンショットプレイリスト",
+            "デモサーバーお試しモード"
+          ]
+        },
+        "zh": {
+          "round": "第12轮",
+          "title": "SoriFork Music 品牌重塑 · 文件夹浏览器 · 多语言",
+          "body": [
+            "重塑为 SoriFork Music",
+            "文件夹（浏览器）标签",
+            "多语言 (ko/en/ja/zh) 支持",
+            "图片/截图播放列表",
+            "演示服务器体验模式"
+          ]
+        },
+        "zh-TW": {
+          "round": "第12輪",
+          "title": "SoriFork Music 品牌重塑 · 資料夾瀏覽器 · 多語言",
+          "body": [
+            "重塑為 SoriFork Music",
+            "資料夾（瀏覽器）標籤",
+            "多語言 (ko/en/ja/zh) 支援",
+            "圖片/截圖播放清單",
+            "示範伺服器體驗模式"
+          ]
+        },
+        "de": {
+          "round": "Runde 12",
+          "title": "Umbenennung in SoriFork Music · Ordnerbrowser · Mehrsprachigkeit",
+          "body": [
+            "In SoriFork Music umbenannt",
+            "Tab „Ordner“ (Dateibrowser)",
+            "Unterstützung von 4 Sprachen (ko/en/ja/zh)",
+            "Playlists aus Bildern/Screenshots",
+            "Testmodus mit Demo-Server"
+          ]
+        },
+        "fr": {
+          "round": "Série 12",
+          "title": "Rebranding SoriFork Music · Explorateur de dossiers · Multilingue",
+          "body": [
+            "Nouveau nom SoriFork Music",
+            "Onglet Dossiers (explorateur de fichiers)",
+            "Prise en charge de 4 langues (ko/en/ja/zh)",
+            "Playlists à partir d'images/captures d'écran",
+            "Mode d'essai avec serveur de démonstration"
+          ]
+        },
+        "es": {
+          "round": "Ronda 12",
+          "title": "Renombrado a SoriFork Music · Explorador de carpetas · Multilingüe",
+          "body": [
+            "Renombrado a SoriFork Music",
+            "Pestaña Carpetas (explorador de archivos)",
+            "Soporte en 4 idiomas (ko/en/ja/zh)",
+            "Listas de reproducción desde imagen/captura",
+            "Modo de prueba con servidor de demostración"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.183",
+      "version": "v0.6.183",
+      "locales": {
+        "ko": {
+          "round": "11차",
+          "title": "브랜딩 · 검색·앨범 상세 완성",
+          "body": [
+            "튜닝 포크 앱 아이콘·브랜드 로고와 0.85초 스플래시 애니메이션",
+            "Android 홈 화면 위젯(4×1 / 4×2 리퀴드 글래스)",
+            "날씨 추천 프리페치·레이스 수정, OpenRouter 검색 오류 진단",
+            "검색 2패널 분리(미리보기 / 단일 재생)와 소수곡 앨범 유사곡·다른 앨범 섹션",
+            "설정 다크 제목 가독성·재생 실패 디버그 버튼 정리"
+          ]
+        },
+        "en": {
+          "round": "Round 11",
+          "title": "Branding · Search and album detail complete",
+          "body": [
+            "Tuning-fork app icon, brand logo and 0.85s splash animation",
+            "Android home screen widgets (4×1 / 4×2 liquid glass)",
+            "Weather recommendation prefetch and race fix, OpenRouter search error diagnostics",
+            "Search two-panel split (preview / single play) and similar/other-album sections for small albums",
+            "Settings dark title readability and playback-failure debug button cleanup"
+          ]
+        },
+        "ja": {
+          "round": "第11弾",
+          "title": "ブランディング・検索・アルバム詳細の完成",
+          "body": [
+            "チューニングフォークのアプリアイコン・ブランドロゴと0.85秒のスプラッシュアニメーション",
+            "Androidホーム画面ウィジェット(4×1 / 4×2 リキッドグラス)",
+            "天気おすすめのプリフェッチ・レース修正、OpenRouter検索エラー診断",
+            "検索2パネル分離（プレビュー / 単曲再生）と小曲数アルバムの類似曲・他のアルバムセクション",
+            "設定ダークモードのタイトル視認性・再生失敗デバッグボタンの整理"
+          ]
+        },
+        "zh": {
+          "round": "第11轮",
+          "title": "品牌 · 搜索·专辑详情完善",
+          "body": [
+            "音叉应用图标·品牌标志与 0.85 秒启动动画",
+            "Android 主屏幕小部件 (4×1 / 4×2 液态玻璃)",
+            "天气推荐预取·竞争修复，OpenRouter 搜索错误诊断",
+            "搜索双栏分离（预览 / 单曲播放）与少曲专辑的相似歌曲·其他专辑区块",
+            "设置深色标题可读性·播放失败调试按钮整理"
+          ]
+        },
+        "zh-TW": {
+          "round": "第11輪",
+          "title": "品牌 · 搜尋·專輯詳情完善",
+          "body": [
+            "音叉應用圖示·品牌標誌與 0.85 秒啟動動畫",
+            "Android 主畫面小工具 (4×1 / 4×2 液態玻璃)",
+            "天氣推薦預取·競爭修復，OpenRouter 搜尋錯誤診斷",
+            "搜尋雙欄分離（預覽 / 單曲播放）與少曲專輯的相似歌曲·其他專輯區塊",
+            "設定深色標題可讀性·播放失敗除錯按鈕整理"
+          ]
+        },
+        "de": {
+          "round": "Runde 11",
+          "title": "Branding · Suche und Album-Details fertiggestellt",
+          "body": [
+            "Stimmgabel-App-Icon, Markenlogo und 0,85-Sekunden-Splash-Animation",
+            "Android-Startbildschirm-Widgets (4×1 / 4×2 Liquid Glass)",
+            "Vorababruf der Wetterempfehlung und Race-Korrektur, Diagnose von OpenRouter-Suchfehlern",
+            "Zweigeteilte Suchansicht (Vorschau / Einzelwiedergabe) und Bereiche für ähnliche/andere Alben bei kleinen Alben",
+            "Lesbarkeit dunkler Titel in den Einstellungen und Bereinigung der Debug-Schaltfläche bei Wiedergabefehlern"
+          ]
+        },
+        "fr": {
+          "round": "Série 11",
+          "title": "Image de marque · Recherche et détail d'album complets",
+          "body": [
+            "Icône de diapason, logo de la marque et animation d'écran de démarrage de 0,85 s",
+            "Widgets Android pour l'écran d'accueil (4×1 / 4×2 verre liquide)",
+            "Préchargement des recommandations météo et correction de course, diagnostics d'erreur de recherche OpenRouter",
+            "Recherche en deux panneaux (aperçu / lecture unique) et sections similaires/autres albums pour les petits albums",
+            "Lisibilité des titres sombres des paramètres et nettoyage du bouton de débogage d'échec de lecture"
+          ]
+        },
+        "es": {
+          "round": "Ronda 11",
+          "title": "Marca · Búsqueda y detalle de álbum completos",
+          "body": [
+            "Icono de diapasón, logotipo de marca y animación de inicio de 0.85 s",
+            "Widgets de pantalla de inicio de Android (4×1 / 4×2 vidrio líquido)",
+            "Precarga de recomendaciones por clima y corrección de condición de carrera, diagnóstico de errores de búsqueda de OpenRouter",
+            "División en dos paneles de la búsqueda (vista previa / reproducción única) y secciones de similares/otros álbumes para álbumes pequeños",
+            "Legibilidad del título oscuro de Ajustes y limpieza del botón de depuración de fallos de reproducción"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.167",
+      "version": "v0.6.167",
+      "locales": {
+        "ko": {
+          "round": "10차",
+          "title": "UI/UX 대개편 · 리퀴드 글래스",
+          "body": [
+            "라이브러리 리퀴드 글래스 리디자인·앨범 상세 곡 상세 패널",
+            "2패널 가사 자동 로드·곡 상세정보 오버레이",
+            "설정 드릴다운 메뉴·다크 글래스 톤·정보 빌드/커밋 표시",
+            "재생 실패 원인 스낵바와 다시 시도 버튼"
+          ]
+        },
+        "en": {
+          "round": "Round 10",
+          "title": "UI/UX overhaul · Liquid glass",
+          "body": [
+            "Library liquid glass redesign and track detail panel in album detail",
+            "Two-panel lyrics auto load and track info overlay",
+            "Settings drill-down menu, dark glass tone, build/commit shown in About",
+            "Playback failure cause snackbar with retry button"
+          ]
+        },
+        "ja": {
+          "round": "第10弾",
+          "title": "UI/UX大改修・リキッドグラス",
+          "body": [
+            "ライブラリのリキッドグラス再デザイン・アルバム詳細の曲詳細パネル",
+            "2パネル歌詞の自動読み込み・曲詳細情報オーバーレイ",
+            "設定ドリルダウンメニュー・ダークグラストーン・情報画面のビルド/コミット表示",
+            "再生失敗原因のスナックバーと再試行ボタン"
+          ]
+        },
+        "zh": {
+          "round": "第10轮",
+          "title": "UI/UX 大改版 · 液态玻璃",
+          "body": [
+            "音乐库液态玻璃重新设计·专辑详情曲目详情面板",
+            "双栏歌词自动加载·曲目信息浮层",
+            "设置下钻菜单·深色玻璃色调·信息页构建/提交显示",
+            "播放失败原因提示条与重试按钮"
+          ]
+        },
+        "zh-TW": {
+          "round": "第10輪",
+          "title": "UI/UX 大改版 · 液態玻璃",
+          "body": [
+            "音樂庫液態玻璃重新設計·專輯詳情曲目詳情面板",
+            "雙欄歌詞自動載入·曲目資訊浮層",
+            "設定下層選單·深色玻璃色調·資訊頁建置/提交顯示",
+            "播放失敗原因提示條與重試按鈕"
+          ]
+        },
+        "de": {
+          "round": "Runde 10",
+          "title": "UI/UX-Überholung · Liquid Glass",
+          "body": [
+            "Bibliothek im Liquid-Glass-Redesign und Titel-Detailpanel in der Album-Detailansicht",
+            "Automatisches Laden der Songtexte im Zwei-Panel-Modus und Titelinfo-Overlay",
+            "Drilldown-Menü in den Einstellungen, dunkler Glas-Ton, Build/Commit in „Info“",
+            "Snackbar mit Wiedergabefehler-Ursache und Schaltfläche „Erneut versuchen“"
+          ]
+        },
+        "fr": {
+          "round": "Série 10",
+          "title": "Refonte UI/UX · Verre liquide",
+          "body": [
+            "Refonte verre liquide de la bibliothèque et panneau de détail du morceau dans le détail d'album",
+            "Chargement automatique des paroles en deux panneaux et superposition des infos du morceau",
+            "Menu déroulant des paramètres, tonalité verre sombre, build/commit affichés dans À propos",
+            "Barre de notification de cause d'échec de lecture avec bouton Réessayer"
+          ]
+        },
+        "es": {
+          "round": "Ronda 10",
+          "title": "Renovación de UI/UX · Vidrio líquido",
+          "body": [
+            "Rediseño de biblioteca en vidrio líquido y panel de detalle de pista en el detalle del álbum",
+            "Carga automática de letras en dos paneles y superposición de información de la pista",
+            "Menú jerárquico de Ajustes, tono de vidrio oscuro, compilación/commit visibles en Acerca de",
+            "Snackbar con la causa del fallo de reproducción y botón de reintento"
+          ]
+        }
+      }
+    },
+    {
+      "id": "v0.6.155",
+      "version": "v0.6.155",
+      "locales": {
+        "ko": {
+          "round": "9차",
+          "title": "3모드 테마 · 폴더블 2패널",
+          "body": [
+            "라이트·다크·시스템 설정 따름 3모드 테마, 전 탭 리퀴드 글래스",
+            "폴더블·태블릿(600dp+) 2패널 레이아웃",
+            "0:00 정지 버그·어학/오디오북 폴더 설정 버그 수정"
+          ]
+        },
+        "en": {
+          "round": "Round 9",
+          "title": "3-mode theme · Foldable two-panel",
+          "body": [
+            "Light, dark and follow-system 3-mode theme, liquid glass on every tab",
+            "Foldable/tablet (600dp+) two-panel layout",
+            "Fixed 0:00 stop bug and language-learning/audiobook folder setting bug"
+          ]
+        },
+        "ja": {
+          "round": "第9弾",
+          "title": "3モードテーマ・フォルダブル2パネル",
+          "body": [
+            "ライト・ダーク・システム追従の3モードテーマ、全タブリキッドグラス",
+            "フォルダブル・タブレット(600dp+)2パネルレイアウト",
+            "0:00停止バグ・語学/オーディオブックフォルダ設定バグを修正"
+          ]
+        },
+        "zh": {
+          "round": "第9轮",
+          "title": "3 模式主题 · 折叠屏双栏",
+          "body": [
+            "浅色·深色·跟随系统 3 模式主题，所有标签液态玻璃",
+            "折叠屏·平板 (600dp+) 双栏布局",
+            "修复 0:00 停止错误·语言学习/有声书文件夹设置错误"
+          ]
+        },
+        "zh-TW": {
+          "round": "第9輪",
+          "title": "3 模式主題 · 摺疊螢幕雙欄",
+          "body": [
+            "淺色·深色·跟隨系統 3 模式主題，所有標籤液態玻璃",
+            "摺疊螢幕·平板 (600dp+) 雙欄佈局",
+            "修復 0:00 停止錯誤·語言學習/有聲書資料夾設定錯誤"
+          ]
+        },
+        "de": {
+          "round": "Runde 9",
+          "title": "3-Modi-Design · Faltgerät mit zwei Panels",
+          "body": [
+            "Hell-, Dunkel- und Systemmodus als 3-Modi-Design, Liquid Glass auf jedem Tab",
+            "Faltgerät/Tablet (600dp+) mit Zwei-Panel-Layout",
+            "Fehler bei 0:00-Stopp und bei der Ordner-Einstellung für Sprachenlernen/Hörbücher behoben"
+          ]
+        },
+        "fr": {
+          "round": "Série 9",
+          "title": "Thème 3 modes · Deux panneaux sur pliable",
+          "body": [
+            "Thème clair, sombre et suivre le système à 3 modes, verre liquide sur chaque onglet",
+            "Mise en page à deux panneaux sur pliable/tablette (600dp+)",
+            "Correction du bug d'arrêt à 0:00 et du paramètre de dossier d'étude des langues/livres audio"
+          ]
+        },
+        "es": {
+          "round": "Ronda 9",
+          "title": "Tema de 3 modos · Doble panel en plegable",
+          "body": [
+            "Tema de 3 modos: claro, oscuro y seguir el sistema, vidrio líquido en todas las pestañas",
+            "Diseño de doble panel en plegable/tableta (600dp+)",
+            "Corregido el error de parada en 0:00 y el fallo de ajuste de carpeta de estudio de idiomas/audiolibros"
+          ]
+        }
+      }
+    }
+  ]
+}
